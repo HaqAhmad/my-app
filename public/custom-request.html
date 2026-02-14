@@ -9,60 +9,55 @@
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <script id="tailwind-config">
         tailwind.config = {
-            darkMode: "class",
+            darkMode: 'class',
             theme: {
                 extend: {
                     colors: {
-                        "primary": "#135bec",
-                        "background-light": "#f6f6f8",
-                        "background-dark": "#101622",
+                        primary: '#135bec',
+                        'teal-accent': '#2dd4bf',
+                        cobalt: '#1e40af',
+                        'background-light': '#f6f6f8',
+                        'background-dark': '#0f172a',
                     },
-                    fontFamily: {
-                        "display": ["Space Grotesk", "sans-serif"]
-                    },
-                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
-                },
-            },
+                    fontFamily: { display: ['Manrope', 'sans-serif'] },
+                }
+            }
         }
     </script>
-<style>
-        body {
-            font-family: 'Space Grotesk', sans-serif;
-        }
-        .material-symbols-outlined {
-            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-        }
+    <style>
+        .glass-effect { background: rgba(255,255,255,0.06); backdrop-filter: blur(10px); }
+        .frost-bg { background: radial-gradient(circle at top right, #e0f2fe 0%, #f6f6f8 100%); }
+        .dark .frost-bg { background: radial-gradient(circle at top right, #1e293b 0%, #101622 100%); }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .card-shadow { box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05); }
     </style>
 </head>
-<body class="bg-background-light dark:bg-background-dark text-[#0d121b] dark:text-white transition-colors duration-200">
+<body class="frost-bg dark:bg-background-dark font-display text-[#111318] dark:text-white transition-colors duration-300">
 <div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
 <div class="layout-container flex h-full grow flex-col">
 <!-- Top Navigation Bar -->
 <div class="w-full flex justify-center border-b border-solid border-gray-200 dark:border-gray-800 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md sticky top-0 z-50">
-<div class="layout-content-container flex flex-col w-full max-w-[1200px]">
-<header class="flex items-center justify-between px-6 py-4">
-<div class="flex items-center gap-3">
-<a href="/" class="text-primary size-8">
-<svg fill="currentColor" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-<path d="M44 4H30.6666V17.3334H17.3334V30.6666H4V44H44V4Z"></path>
-</svg>
-</a>
-<h2 class="text-xl font-bold tracking-tight">Smilecrafts3d</h2>
-</div>
-<div class="flex flex-1 justify-end gap-8 items-center">
-<nav class="hidden md:flex items-center gap-8">
-<a class="text-sm font-medium hover:text-primary transition-colors" href="/showcase.html">Portfolio</a>
-<a class="text-sm font-medium hover:text-primary transition-colors" href="/premium.html">Services</a>
-<a class="text-sm font-medium hover:text-primary transition-colors" href="/library.html">Shop</a>
-<a class="text-sm font-semibold text-primary" href="/custom-request.html">Custom Requests</a>
-<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Contact</a>
-</nav>
-<button class="bg-primary hover:bg-primary/90 text-white px-5 py-2 rounded-lg text-sm font-bold transition-all">
-                                Hire Me
-                            </button>
-</div>
-</header>
-</div>
+    <div class="layout-content-container flex flex-col w-full max-w-[1200px]">
+        <header class="flex items-center justify-between px-6 py-4">
+            <a href="/" class="flex items-center gap-3 text-primary" aria-label="Go to homepage">
+                <div class="size-8">
+                    <svg fill="currentColor" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path d="M44 4H30.6666V17.3334H17.3334V30.6666H4V44H44V4Z"></path></svg>
+                </div>
+                <h2 class="text-xl font-bold tracking-tight">Smilecrafts3d</h2>
+            </a>
+            <div class="flex flex-1 justify-end gap-8 items-center">
+                <nav class="hidden md:flex items-center gap-8">
+                    <a class="text-sm font-medium hover:text-primary transition-colors" href="/">Home</a>
+                    <a class="text-sm font-medium hover:text-primary transition-colors" href="/about.html">About</a>
+                    <a class="text-sm font-medium hover:text-primary transition-colors" href="/showcase.html">Custom Requests</a>
+                    <a class="text-sm font-medium hover:text-primary transition-colors" href="#">Socials</a>
+                    <a class="text-sm font-medium hover:text-primary transition-colors" href="/library.html">Library</a>
+                </nav>
+                <a href="/library.html" class="bg-primary hover:bg-primary/90 text-white px-5 py-2 rounded-lg text-sm font-bold transition-all">Buy Now</a>
+            </div>
+        </header>
+    </div>
 </div>
 <!-- Main Content Area -->
 <main class="flex flex-col items-center flex-1">
@@ -164,16 +159,53 @@
 </div>
 </main>
 <!-- Footer -->
-<footer class="w-full flex justify-center py-10 border-t border-gray-200 dark:border-gray-800">
-<div class="layout-content-container flex flex-col md:flex-row justify-between items-center w-full max-w-[1200px] px-6 gap-6">
-<div class="flex items-center gap-2 opacity-60">
-<span class="material-symbols-outlined text-sm">copyright</span>
-<p class="text-sm font-medium">2024 Smilecrafts3d. All rights reserved.</p>
+<footer class="bg-primary text-white py-16 px-6 md:px-20 lg:px-40 mt-auto">
+<div class="max-w-[1200px] mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
+<div class="col-span-1 md:col-span-1">
+<div class="flex items-center gap-3 mb-6">
+<div class="size-6 text-white">
+<svg fill="currentColor" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M44 4H30.6666V17.3334H17.3334V30.6666H4V44H44V4Z"></path>
+</svg>
 </div>
-<div class="flex gap-6 opacity-60">
-<a class="text-sm hover:text-primary transition-colors" href="#">Terms</a>
-<a class="text-sm hover:text-primary transition-colors" href="#">Privacy</a>
-<a class="text-sm hover:text-primary transition-colors" href="#">Fiverr Profile</a>
+<h2 class="text-xl font-bold tracking-tight">Smilecrafts3d</h2>
+</div>
+<p class="text-blue-100 text-sm leading-relaxed">
+Bringing high-quality 3D printed collectibles and custom models to your shelves since 2019.
+</p>
+</div>
+<div>
+<h3 class="font-bold mb-6">Quick Links</h3>
+<ul class="space-y-4 text-blue-100 text-sm">
+<li><a class="hover:text-white transition-colors" href="/">Home</a></li>
+<li><a class="hover:text-white transition-colors" href="/about.html">Gallery</a></li>
+<li><a class="hover:text-white transition-colors" href="/library.html">Shop</a></li>
+<li><a class="hover:text-white transition-colors" href="/about.html">About</a></li>
+</ul>
+</div>
+<div>
+<h3 class="font-bold mb-6">Support</h3>
+<ul class="space-y-4 text-blue-100 text-sm">
+<li><a class="hover:text-white transition-colors" href="#">Shipping Policy</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Returns</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Custom Quotes</a></li>
+<li><a class="hover:text-white transition-colors" href="#">FAQ</a></li>
+</ul>
+</div>
+<div>
+<h3 class="font-bold mb-6">Connect</h3>
+<div class="flex gap-4 mb-6">
+<a class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors" href="#">
+<span class="material-symbols-outlined text-sm">alternate_email</span>
+</a>
+<a class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors" href="#">
+<span class="material-symbols-outlined text-sm">share</span>
+</a>
+<a class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors" href="#">
+<span class="material-symbols-outlined text-sm">rss_feed</span>
+</a>
+</div>
+<p class="text-blue-100 text-xs">© 2024 Smilecrafts3d. All rights reserved.</p>
 </div>
 </div>
 </footer>

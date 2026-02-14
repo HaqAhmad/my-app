@@ -41,8 +41,10 @@ function App() {
   return (
     <div className="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
       <div className="layout-container flex h-full grow flex-col items-center">
-        <header className="flex items-center justify-between whitespace-nowrap px-8 py-4 sticky top-4 z-50 glass-effect w-full max-w-[1440px] rounded-2xl mx-4">
-          <div className="flex items-center gap-3 text-cobalt dark:text-teal-accent">
+        <div className="w-full flex justify-center border-b border-solid border-gray-200 dark:border-gray-800 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md sticky top-0 z-50">
+          <div className="layout-content-container flex flex-col w-full max-w-[1200px]">
+            <header className="flex items-center justify-between px-6 py-4">
+              <div className="flex items-center gap-3 text-cobalt dark:text-teal-accent">
             <div className="size-8">
               <svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
                 <path d="M44 4H30.6666V17.3334H17.3334V30.6666H4V44H44V4Z" fill="currentColor"></path>
@@ -69,7 +71,7 @@ function App() {
               </button>
             </div>
           </div>
-        </header>
+        </div>
 
         <main className="flex flex-col gap-12 py-12 px-6 w-full max-w-[1440px]">
           <section className="@container">

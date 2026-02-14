@@ -36,3 +36,16 @@
     transform: rotate(360deg);
   }
 }
+
+/* Translucent glass effect used by navbars and cards */
+.glass-effect {
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(10px);
+}
+.dark .glass-effect {
+  background: rgba(16,23,34,0.36);
+}
+
+.frost-bg { background: radial-gradient(circle at top right, #e0f2fe 0%, #f6f6f8 100%); }
+.hide-scrollbar::-webkit-scrollbar { display: none; }
+.hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
