@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Asset — Smilecrafts3d</title>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      .glass-effect { background: rgba(255,255,255,0.06); backdrop-filter: blur(10px); }
+    </style>
+  </head>
+  <body class="bg-background-light dark:bg-background-dark font-display text-[#0d121b] dark:text-white transition-colors duration-200">
+  <!DOCTYPE html>
+  <html class="light" lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Asset Detail - Smilecrafts3d</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#135bec",
+              "background-light": "#f6f6f8",
+              "background-dark": "#101622",
+            },
+            fontFamily: {
+              "display": ["Space Grotesk"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+    <style type="text/tailwindcss">
+      .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+      .scrollbar-hide::-webkit-scrollbar { display: none; }
+      .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+  </head>
+  <body>
+    <div class="w-full flex justify-center border-b border-solid border-gray-200 dark:border-gray-800 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md sticky top-0 z-50">
+      <div class="layout-content-container flex flex-col w-full max-w-[1200px]">
+        <header class="flex items-center justify-between px-6 py-4">
+          <div class="flex items-center gap-3">
+            <a href="/" class="text-primary size-8">
+              <svg fill="currentColor" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                <path d="M44 4H30.6666V17.3334H17.3334V30.6666H4V44H44V4Z"></path>
+              </svg>
+            </a>
+            <h2 class="text-xl font-bold tracking-tight">Smilecrafts3d</h2>
+          </div>
+          <div class="flex flex-1 justify-end gap-8 items-center">
+            <nav class="hidden md:flex items-center gap-8">
+              <a class="text-sm font-medium hover:text-primary transition-colors" href="/showcase.html">Portfolio</a>
+              <a class="text-sm font-medium hover:text-primary transition-colors" href="/premium.html">Services</a>
+              <a class="text-sm font-medium hover:text-primary transition-colors" href="/library.html">Shop</a>
+              <a class="text-sm font-semibold text-primary" href="/custom-request.html">Custom Requests</a>
+              <a class="text-sm font-medium hover:text-primary transition-colors" href="#">Contact</a>
+            </nav>
+            <button class="bg-primary hover:bg-primary/90 text-white px-5 py-2 rounded-lg text-sm font-bold transition-all">Hire Me</button>
+          </div>
+        </header>
+      </div>
+    </div>
+
+    <main class="max-w-[1200px] mx-auto px-4 md:px-20 lg:px-40 py-8 relative">
+      <nav class="flex flex-wrap gap-2 pb-6 items-center">
+        <a class="text-[#4c669a] dark:text-gray-400 text-sm font-medium hover:text-primary" href="#">Home</a>
+        <span class="text-[#4c669a] dark:text-gray-600 text-sm">/</span>
+        <a class="text-[#4c669a] dark:text-gray-400 text-sm font-medium hover:text-primary" href="#">3D Models</a>
+        <span class="text-[#4c669a] dark:text-gray-600 text-sm">/</span>
+        <span id="breadcrumb-title" class="text-primary text-sm font-semibold">Loading…</span>
+      </nav>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12">
+        <div class="lg:col-span-7 flex flex-col gap-4">
+          <div id="main-image" class="w-full bg-white dark:bg-white/5 rounded-xl overflow-hidden aspect-[4/3] border border-[#e7ebf3] dark:border-white/10 shadow-sm bg-center bg-cover"></div>
+          <div id="thumbs" class="flex overflow-x-auto gap-3 pb-2 scrollbar-hide"></div>
+        </div>
+        <div class="lg:col-span-5">
+          <div id="meta-box" class="bg-white dark:bg-white/5 p-6 md:p-8 rounded-xl border border-[#e7ebf3] dark:border-white/10 shadow-sm sticky top-24">
+            <h1 id="asset-title" class="text-3xl font-bold text-[#0d121b] dark:text-white mb-2 leading-tight">Loading…</h1>
+            <p id="asset-author" class="text-[#4c669a] dark:text-gray-400 mb-8 font-medium">By —</p>
+            <a id="download-btn" class="w-full flex items-center justify-center gap-3 bg-primary hover:bg-primary/90 text-white font-bold py-4 rounded-lg transition-all mb-8 shadow-lg shadow-primary/20" href="#">
+              <span class="material-symbols-outlined">download</span>
+              <span id="download-text">Download</span>
+            </a>
+            <div id="meta-grid" class="grid grid-cols-2 gap-6 pt-6 border-t border-[#e7ebf3] dark:border-white/10"></div>
+          </div>
+        </div>
+      </div>
+      <section class="mb-16 max-w-3xl">
+        <h3 class="text-xl font-bold mb-4 text-[#0d121b] dark:text-white">Model Description</h3>
+        <div id="model-desc" class="text-[#4c669a] dark:text-gray-300 leading-relaxed space-y-4">Loading description…</div>
+      </section>
+      <section class="mb-20">
+        <div class="flex items-center justify-between mb-6">
+          <h3 class="text-xl font-bold text-[#0d121b] dark:text-white">More Assets</h3>
+          <a class="text-primary font-semibold text-sm hover:underline" href="#">View All</a>
+        </div>
+        <div class="relative flex items-center">
+          <div id="more-list" class="flex overflow-x-auto gap-6 pb-4 scrollbar-hide flex-1 pr-16"></div>
+          <div class="absolute right-0 top-1/2 -translate-y-6 flex items-center">
+            <button id="more-next" class="flex items-center justify-center size-12 bg-white dark:bg-background-dark border border-[#e7ebf3] dark:border-white/10 rounded-full shadow-lg text-primary hover:bg-primary hover:text-white transition-all group focus:outline-none focus:ring-2 focus:ring-primary/20">
+              <span class="material-symbols-outlined text-2xl font-bold">arrow_forward</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="bg-white dark:bg-white/5 border-t border-[#e7ebf3] dark:border-white/10 py-10">
+      <div class="max-w-[1200px] mx-auto px-4 md:px-20 lg:px-40 flex flex-col md:flex-row justify-between items-center gap-6">
+        <div class="flex items-center gap-3 text-primary/50">
+          <div class="size-5">
+            <svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+              <path d="M44 4H30.6666V17.3334H17.3334V30.6666H4V44H44V4Z" fill="currentColor"></path>
+            </svg>
+          </div>
+          <span class="font-bold tracking-tight">Smilecrafts3d © 2024</span>
+        </div>
+        <div class="flex gap-8">
+          <a class="text-sm text-[#4c669a] dark:text-gray-400 hover:text-primary transition-colors" href="#">Privacy</a>
+          <a class="text-sm text-[#4c669a] dark:text-gray-400 hover:text-primary transition-colors" href="#">Terms</a>
+          <a class="text-sm text-[#4c669a] dark:text-gray-400 hover:text-primary transition-colors" href="#">Support</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function(){
+        function qs(key){ const u = new URL(window.location.href); return u.searchParams.get(key); }
+        const id = qs('id');
+        function setBg(el, url){ if(!el) return; el.style.backgroundImage = `url("${url}")`; }
+        fetch('/data/assets.json')
+          .then(r=>r.json())
+          .then(list=>{
+            if(!id){ document.getElementById('asset-title').textContent = 'No asset specified'; return; }
+            const asset = list.find(a=>a.id===id);
+            if(!asset){ document.getElementById('asset-title').textContent = 'Asset not found'; return; }
+            document.getElementById('breadcrumb-title').textContent = asset.title;
+            document.getElementById('asset-title').textContent = asset.title;
+            document.getElementById('asset-author').textContent = asset.author ? ('By ' + asset.author) : 'By Smilecrafts3d';
+            setBg(document.getElementById('main-image'), asset.image);
+            // thumbnails
+            const thumbs = document.getElementById('thumbs'); thumbs.innerHTML = '';
+            const thumbsSrc = asset.thumbs && asset.thumbs.length ? asset.thumbs : [asset.image];
+            thumbsSrc.forEach(src=>{
+              const t = document.createElement('div');
+              t.className = 'flex-shrink-0 w-24 h-24 rounded-lg border border-[#e7ebf3] dark:border-white/10 overflow-hidden cursor-pointer hover:border-primary transition-colors bg-white dark:bg-white/5';
+              t.innerHTML = `<div class="w-full h-full bg-center bg-cover" style='background-image: url("${src}")'></div>`;
+              t.addEventListener('click', ()=> setBg(document.getElementById('main-image'), src));
+              thumbs.appendChild(t);
+            });
+
+            // metadata grid
+            const meta = document.getElementById('meta-grid'); meta.innerHTML = '';
+            const rows = [
+              ['Print Time', asset.printTime || '~N/A'],
+              ['Material', asset.material || '—'],
+              ['Polygons', asset.polyCount ? asset.polyCount.toLocaleString() : '—'],
+              ['Dimensions', asset.dimensions || '—']
+            ];
+            rows.forEach(r=>{
+              const el = document.createElement('div'); el.className='flex items-center gap-3';
+              el.innerHTML = `<span class="material-symbols-outlined text-primary bg-primary/10 p-2 rounded-lg">circle</span><div><p class="text-[10px] uppercase tracking-wider text-[#4c669a] dark:text-gray-500 font-bold">${r[0]}</p><p class="text-sm font-semibold text-[#0d121b] dark:text-white">${r[1]}</p></div>`;
+              meta.appendChild(el);
+            });
+
+            // description
+            document.getElementById('model-desc').innerHTML = asset.description ? `<p>${asset.description}</p>` : `<p>${asset.shortDesc || ''}</p>`;
+
+            // download
+            const dl = document.getElementById('download-btn'); dl.href = `/downloads/${asset.id}.txt`; document.getElementById('download-text').textContent = 'Download STL File';
+
+            // more assets
+            const more = document.getElementById('more-list'); more.innerHTML='';
+            list.filter(a=>a.id!==asset.id).slice(0,12).forEach(o=>{
+              const el = document.createElement('a'); el.href = `/asset.html?id=${encodeURIComponent(o.id)}`; el.className='flex-shrink-0 w-64 group cursor-pointer';
+              el.innerHTML = `<div class="aspect-square rounded-xl overflow-hidden mb-3 bg-white dark:bg-white/5 border border-[#e7ebf3] dark:border-white/10"><div class="w-full h-full bg-center bg-cover" style='background-image: url("${o.image}")'></div></div><h4 class="font-bold text-[#0d121b] dark:text-white group-hover:text-primary transition-colors">${o.title}</h4><p class="text-sm text-[#4c669a] dark:text-gray-500">${o.category}</p>`;
+              more.appendChild(el);
+            });
+
+            // next button scroll
+            document.getElementById('more-next').addEventListener('click', ()=>{ more.scrollBy({left: 300, behavior: 'smooth'}); });
+          }).catch(err=>{ console.error(err); document.getElementById('asset-title').textContent='Failed to load'; });
+      })();
+    </script>
+  </body>
+  </html>

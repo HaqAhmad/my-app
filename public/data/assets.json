@@ -1,0 +1,102 @@
+[
+  {
+    "id": "wolverine",
+    "title": "The Wolverine",
+    "category": "Character Art",
+    "image": "https://images.unsplash.com/photo-1602524811150-0f0d1a6f6d4a?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=aaa111",
+    "format": "STL / OBJ",
+    "material": "PLA (recommended)",
+    "polyCount": 34500,
+    "dimensions": "120×80×200 mm",
+    "tags": ["character","collectible","printable"],
+    "shortDesc": "High-detail character bust inspired by classic comic art.",
+  "description": "Add printing notes here: recommended supports, orientation, tolerances, and finishing tips. This is a short summary — expand as needed for production releases.",
+  "featured": true
+  },
+  {
+    "id": "retro-robot",
+    "title": "Retro Robot",
+    "category": "Tabletop",
+    "image": "https://images.unsplash.com/photo-1612831455544-89ef2d6a6b1f?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=bbbb22",
+    "format": "STL",
+    "material": "PETG",
+    "polyCount": 12800,
+    "dimensions": "60×60×90 mm",
+    "tags": ["robot","tabletop","miniature"],
+    "shortDesc": "Cute retro robot model made for tabletop scale.",
+    "featured": false
+  },
+  {
+    "id": "dragon-bust",
+    "title": "Dragon Bust",
+    "category": "Decor",
+    "image": "https://images.unsplash.com/photo-1526318472351-c75fcf0701f4?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=cccc33",
+    "format": "OBJ",
+    "material": "Resin (SLA)",
+    "polyCount": 92000,
+    "dimensions": "150×120×180 mm",
+    "tags": ["dragon","decor","high-detail"],
+    "shortDesc": "A decorative dragon bust with intricate scales.",
+    "featured": false
+  },
+  {
+    "id": "space-suit",
+    "title": "Astronaut Suit",
+    "category": "Character Art",
+    "image": "https://images.unsplash.com/photo-1532298229144-0ec0c57515c7?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=dddd44",
+    "format": "STL",
+    "featured": false
+  },
+  {
+    "id": "vintage-car",
+    "title": "Vintage Car",
+    "category": "Decor",
+    "image": "https://images.unsplash.com/photo-1519638399535-1b036603ac77?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=eeee55",
+    "format": "OBJ",
+    "material": "PLA",
+    "polyCount": 22000,
+    "dimensions": "200×80×70 mm",
+    "tags": ["vehicle","decor","display"],
+    "shortDesc": "Stylized vintage car model for display stands.",
+    "featured": false
+  },
+  {
+    "id": "mini-drone",
+    "title": "Mini Drone",
+    "category": "Tabletop",
+    "image": "https://images.unsplash.com/photo-1518779578993-ec3579fee39f?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=ffff66",
+    "format": "STL",
+    "material": "ABS",
+    "polyCount": 7600,
+    "dimensions": "45×45×20 mm",
+    "tags": ["drone","mechanical","miniature"],
+    "shortDesc": "Small drone model suitable for desk displays.",
+    "featured": false
+  },
+  {
+    "id": "fairy-house",
+    "title": "Fairy House",
+    "category": "Decor",
+    "image": "https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=gggg77",
+    "format": "OBJ",
+    "material": "PLA",
+    "polyCount": 15400,
+    "dimensions": "90×90×130 mm",
+    "tags": ["fantasy","decor","miniature"],
+    "shortDesc": "Charming fairy house with modular parts for printing.",
+    "featured": false
+  },
+  {
+    "id": "mech-head",
+    "title": "Mech Head",
+    "category": "Character Art",
+    "image": "https://images.unsplash.com/photo-1549887534-56f39b3266b6?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=hhhh88",
+    "format": "STL / OBJ",
+    "material": "Resin",
+    "polyCount": 48000,
+    "dimensions": "140×120×160 mm",
+    "tags": ["mech","scifi","high-detail"],
+    "shortDesc": "A high-fidelity mech head sculpt for enthusiasts.",
+    "featured": true
+  }
+]

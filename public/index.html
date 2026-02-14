@@ -1,43 +1,265 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
-    <meta
-      name="description"
-      content="Web site created using create-react-app"
-    />
-    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
-    <!--
-      manifest.json provides metadata used when your web app is installed on a
-      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-    -->
-    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-    <!--
-      Notice the use of %PUBLIC_URL% in the tags above.
-      It will be replaced with the URL of the `public` folder during the build.
-      Only files inside the `public` folder can be referenced from the HTML.
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Smilecrafts3d — Asset Library</title>
+        <!-- Google Fonts -->
+        <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+        <!-- Tailwind CDN (good for prototypes) -->
+        <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+        <script id="tailwind-config">
+            tailwind.config = {
+                darkMode: 'class',
+                theme: {
+                    extend: {
+                        colors: {
+                            primary: '#135bec',
+                            'teal-accent': '#2dd4bf',
+                            cobalt: '#1e40af',
+                            'background-light': '#f6f6f8',
+                            'background-dark': '#0f172a',
+                        },
+                        fontFamily: { display: ['Manrope', 'sans-serif'] },
+                    }
+                }
+            }
+        </script>
+        <style>
+            .glass-effect { background: rgba(255,255,255,0.06); backdrop-filter: blur(10px); }
+            .frost-bg { background: radial-gradient(circle at top right, #e0f2fe 0%, #f6f6f8 100%); }
+            .dark .frost-bg { background: radial-gradient(circle at top right, #1e293b 0%, #101622 100%); }
+        </style>
+    </head>
+    <body class="frost-bg dark:bg-background-dark font-display text-[#111318] dark:text-white transition-colors duration-300">
+        <div class="min-h-screen">
+            <!-- Header -->
+            <div class="w-full flex justify-center border-b border-solid border-gray-200 dark:border-gray-800 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md sticky top-0 z-50">
+                <div class="layout-content-container flex flex-col w-full max-w-[1200px]">
+                    <header class="flex items-center justify-between px-6 py-4">
+                        <div class="flex items-center gap-3">
+                            <a href="/" class="text-primary size-8">
+                                <svg fill="currentColor" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M44 4H30.6666V17.3334H17.3334V30.6666H4V44H44V4Z"></path>
+                                </svg>
+                            </a>
+                            <h2 class="text-xl font-bold tracking-tight">Smilecrafts3d</h2>
+                        </div>
+                        <div class="flex flex-1 justify-end gap-8 items-center">
+                            <nav class="hidden md:flex items-center gap-8">
+                                <a class="text-sm font-medium hover:text-primary transition-colors" href="/showcase.html">Portfolio</a>
+                                <a class="text-sm font-medium hover:text-primary transition-colors" href="/premium.html">Services</a>
+                                <a class="text-sm font-medium hover:text-primary transition-colors" href="/library.html">Shop</a>
+                                <a class="text-sm font-semibold text-primary" href="/custom-request.html">Custom Requests</a>
+                                <a class="text-sm font-medium hover:text-primary transition-colors" href="#">Contact</a>
+                            </nav>
+                            <button class="bg-primary hover:bg-primary/90 text-white px-5 py-2 rounded-lg text-sm font-bold transition-all">Hire Me</button>
+                        </div>
+                    </header>
+                </div>
+            </div>
 
-      Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-      work correctly both with client-side routing and a non-root public URL.
-      Learn how to configure a non-root public URL by running `npm run build`.
-    -->
-    <title>React App</title>
-  </head>
-  <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
-    <div id="root"></div>
-    <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
+            <!-- Main -->
+            <main class="flex flex-col gap-12 py-12 px-6 w-full max-w-[1440px] mx-auto">
+                <!-- Hero -->
+                <section>
+                    <div id="hero" class="flex min-h-[480px] flex-col gap-8 bg-cover bg-center bg-no-repeat rounded-3xl items-center justify-center p-12 relative overflow-hidden shadow-2xl" style="background-image: linear-gradient(rgba(15,23,42,0.4), rgba(15,23,42,0.7)), url('/screen.png');">
+                        <div class="flex flex-col gap-6 text-center max-w-3xl z-10">
+                            <div class="inline-flex self-center px-4 py-1.5 rounded-full bg-teal-accent/20 border border-teal-accent/30 text-teal-accent text-xs font-bold uppercase tracking-widest">Comprehensive 3D Asset Library</div>
+                            <h1 class="text-white text-5xl md:text-7xl font-extrabold leading-[1.05] tracking-tight">Your Ultimate 3D <span class="text-teal-accent">Toy &amp; Model</span> Resource</h1>
+                            <p class="text-white/80 text-lg md:text-xl">A curated vault of high-fidelity 3D assets, custom sculptures, and printable files. Ready to download, print, and bring to life.</p>
+                        </div>
 
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
+                        <div class="flex flex-wrap justify-center gap-6 z-10 w-full mt-4">
+                            <div class="relative w-full max-w-xl group">
+                                <span class="absolute left-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-slate-400">search</span>
+                                <input class="w-full h-16 pl-12 pr-6 rounded-2xl bg-white/10 backdrop-blur-xl border border-white/20 text-white placeholder:text-white/50 focus:bg-white focus:text-slate-900 focus:outline-none focus:ring-4 focus:ring-primary/20 transition-all text-lg shadow-2xl" placeholder="Search 5,000+ printable assets..." type="text" />
+                            </div>
+                        </div>
+                    </div>
 
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
-    -->
-  </body>
+                </section>
+
+                <!-- Stats -->
+                <section class="grid grid-cols-2 md:grid-cols-4 gap-4 px-2">
+                    <div class="glass-effect p-6 rounded-2xl flex flex-col items-center justify-center text-center gap-1 border-b-4 border-b-primary shadow-sm">
+                        <span class="text-3xl font-black text-cobalt dark:text-teal-accent">1.2k+</span>
+                        <span class="text-xs font-bold uppercase tracking-tighter text-slate-500">Free Models</span>
+                    </div>
+                    <div class="glass-effect p-6 rounded-2xl flex flex-col items-center justify-center text-center gap-1 border-b-4 border-b-teal-accent shadow-sm">
+                        <span class="text-3xl font-black text-cobalt dark:text-teal-accent">850+</span>
+                        <span class="text-xs font-bold uppercase tracking-tighter text-slate-500">STL Files</span>
+                    </div>
+                    <div class="glass-effect p-6 rounded-2xl flex flex-col items-center justify-center text-center gap-1 border-b-4 border-b-primary shadow-sm">
+                        <span class="text-3xl font-black text-cobalt dark:text-teal-accent">24/7</span>
+                        <span class="text-xs font-bold uppercase tracking-tighter text-slate-500">Live Support</span>
+                    </div>
+                    <div class="glass-effect p-6 rounded-2xl flex flex-col items-center justify-center text-center gap-1 border-b-4 border-b-teal-accent shadow-sm">
+                        <span class="text-3xl font-black text-cobalt dark:text-teal-accent">4.9/5</span>
+                        <span class="text-xs font-bold uppercase tracking-tighter text-slate-500">User Rating</span>
+                    </div>
+                </section>
+
+                <!-- Asset grid (sample cards) -->
+                <section>
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <h4 class="text-primary dark:text-teal-accent text-xs font-extrabold uppercase tracking-[0.2em] mb-2">Latest Additions</h4>
+                            <h2 class="text-4xl font-black tracking-tight">Downloadable 3D Toys</h2>
+                        </div>
+                        <div class="flex gap-2 bg-white/50 dark:bg-slate-800/50 p-1.5 rounded-xl border border-slate-200 dark:border-slate-700">
+                            <button class="px-4 py-2 bg-white dark:bg-slate-700 shadow-sm rounded-lg text-xs font-bold">All</button>
+                            <button class="px-4 py-2 hover:bg-white/50 dark:hover:bg-slate-700/50 rounded-lg text-xs font-bold text-slate-500">Action Figures</button>
+                            <button class="px-4 py-2 hover:bg-white/50 dark:hover:bg-slate-700/50 rounded-lg text-xs font-bold text-slate-500">Tabletop</button>
+                            <button class="px-4 py-2 hover:bg-white/50 dark:hover:bg-slate-700/50 rounded-lg text-xs font-bold text-slate-500">Decor</button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                        <!-- card 1 -->
+                        <div class="group flex flex-col glass-effect rounded-[2rem] overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 border border-white/40">
+                            <div class="relative aspect-square overflow-hidden bg-slate-200">
+                                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQjmJNhhLC1WFI-p0q4sMwnSMAVczSfgf2hyEiSjazee10_1rLatB8FpwaRwZuFW-zCu70mdg-wr1V-qTJr94BJG9GO6z3tvb5gMiXNWrkA3YjFEB-FWs2cYEjbpZtvuD0wOH5X8DSFHrhfq73l7i63Rdvt3ipFQ2EBbAF0iPAZt-m9SJ_7oXJ97KfSx-_jeeon66KhOjdJcGNdFo4RdkigBWbSOlyX9DHy6xfQCCaDnb-IJTXAxCC_tyKMGDn0tyn6_YoE7UjZBc" alt="The Wolverine" class="object-cover w-full h-full group-hover:scale-110 transition-transform duration-700" />
+                                <div class="absolute top-4 right-4 bg-primary text-white text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-widest shadow-lg">Featured</div>
+                                <div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-white text-5xl">visibility</span>
+                                </div>
+                            </div>
+                            <div class="p-6 flex flex-col gap-4">
+                                <div class="flex flex-col">
+                                    <span class="text-[10px] font-bold text-primary dark:text-teal-accent uppercase tracking-widest">Character Art</span>
+                                    <h3 class="text-xl font-extrabold leading-tight">The Wolverine</h3>
+                                </div>
+                                <div class="flex items-center justify-between gap-3 pt-2 border-t border-slate-200 dark:border-slate-800">
+                                    <div class="flex flex-col">
+                                        <span class="text-[10px] text-slate-400 font-bold uppercase">Format</span>
+                                        <span class="text-xs font-bold">STL / OBJ</span>
+                                    </div>
+                                    <button class="flex items-center gap-2 bg-primary text-white px-5 py-3 rounded-xl font-black text-xs hover:bg-cobalt transition-colors shadow-lg">
+                                        <span class="material-symbols-outlined text-sm">download</span>
+                                        DOWNLOAD
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- more sample cards can be added here; kept static for now -->
+                    </div>
+
+                    <div class="w-full flex justify-center mt-8">
+                        <a href="/library.html" class="bg-primary text-white px-8 py-3 rounded-2xl font-extrabold hover:shadow-2xl transition-all">View more</a>
+                    </div>
+                </section>
+
+                <!-- Services -->
+                <section class="py-8">
+                    <div class="flex flex-col items-center mb-8 text-center">
+                        <h4 class="text-cobalt dark:text-teal-accent text-xs font-extrabold uppercase tracking-[0.2em] mb-2">Our Services</h4>
+                        <h2 class="text-3xl font-black">Professional 3D Solutions</h2>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="flex flex-col gap-6 glass-effect p-10 rounded-3xl hover:border-teal-accent border-2 border-transparent transition-all group relative overflow-hidden">
+                            <div class="absolute -right-4 -top-4 text-slate-100 dark:text-slate-800/20 group-hover:text-teal-accent/10 transition-colors">
+                                <span class="material-symbols-outlined text-[120px] leading-none">print</span>
+                            </div>
+                            <div class="text-primary dark:text-teal-accent group-hover:scale-110 transition-transform w-fit bg-white/80 dark:bg-slate-800 p-4 rounded-2xl shadow-sm">
+                                <span class="material-symbols-outlined text-4xl">print</span>
+                            </div>
+                            <div class="flex flex-col gap-3">
+                                <h2 class="text-2xl font-black leading-tight">3D Printing</h2>
+                                <p class="text-slate-500 dark:text-slate-400 text-sm font-normal leading-relaxed">Precision resin and FDM prints with industrial-grade finishing ready for professional use.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col gap-6 glass-effect p-10 rounded-3xl hover:border-teal-accent border-2 border-transparent transition-all group relative overflow-hidden">
+                            <div class="absolute -right-4 -top-4 text-slate-100 dark:text-slate-800/20 group-hover:text-teal-accent/10 transition-colors">
+                                <span class="material-symbols-outlined text-[120px] leading-none">view_in_ar</span>
+                            </div>
+                            <div class="text-primary dark:text-teal-accent group-hover:scale-110 transition-transform w-fit bg-white/80 dark:bg-slate-800 p-4 rounded-2xl shadow-sm">
+                                <span class="material-symbols-outlined text-4xl">view_in_ar</span>
+                            </div>
+                            <div class="flex flex-col gap-3">
+                                <h2 class="text-2xl font-black leading-tight">Custom Sculpting</h2>
+                                <p class="text-slate-500 dark:text-slate-400 text-sm font-normal leading-relaxed">High-poly character design and anatomical sculpting from your concepts or references.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col gap-6 glass-effect p-10 rounded-3xl hover:border-teal-accent border-2 border-transparent transition-all group relative overflow-hidden">
+                            <div class="absolute -right-4 -top-4 text-slate-100 dark:text-slate-800/20 group-hover:text-teal-accent/10 transition-colors">
+                                <span class="material-symbols-outlined text-[120px] leading-none">palette</span>
+                            </div>
+                            <div class="text-primary dark:text-teal-accent group-hover:scale-110 transition-transform w-fit bg-white/80 dark:bg-slate-800 p-4 rounded-2xl shadow-sm">
+                                <span class="material-symbols-outlined text-4xl">palette</span>
+                            </div>
+                            <div class="flex flex-col gap-3">
+                                <h2 class="text-2xl font-black leading-tight">Master Painting</h2>
+                                <p class="text-slate-500 dark:text-slate-400 text-sm font-normal leading-relaxed">Expert hand-painting, airbrushing, and weathering for collectors and display pieces.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- CTA -->
+                <section class="relative glass-effect rounded-[3rem] p-16 text-center overflow-hidden border border-white/50 shadow-2xl">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary via-teal-accent to-primary"></div>
+                    <div class="relative z-10 flex flex-col items-center gap-6">
+                        <h2 class="text-4xl md:text-5xl font-black mb-2 tracking-tight">Need a Bespoke Asset?</h2>
+                        <p class="text-slate-600 dark:text-slate-400 mb-6 max-w-2xl mx-auto text-lg">Our library is just the beginning. We offer custom design services for gaming, manufacturing, and collectors.</p>
+                        <div class="flex flex-wrap justify-center gap-6">
+                            <button class="bg-primary text-white px-10 py-5 rounded-2xl font-black text-lg hover:shadow-2xl hover:shadow-primary/40 hover:-translate-y-1 transition-all">Commission Project</button>
+                            <button class="bg-white dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 px-10 py-5 rounded-2xl font-black text-lg hover:bg-slate-50 transition-all">View Pricing</button>
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <!-- Footer -->
+            <footer class="w-full max-w-[1440px] mx-auto border-t border-slate-200 dark:border-slate-800 mt-12 py-16 px-8 flex flex-col gap-12">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
+                    <div class="col-span-1 md:col-span-1 flex flex-col gap-4">
+                        <div class="flex items-center gap-3 text-cobalt dark:text-teal-accent">
+                            <div class="w-8 h-8 flex items-center justify-center bg-white/5 rounded-md">
+                                <svg width="22" height="22" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M44 4H30.6666V17.3334H17.3334V30.6666H4V44H44V4Z" fill="currentColor"/></svg>
+                            </div>
+                            <span class="text-lg font-black uppercase">Smilecrafts3d</span>
+                        </div>
+                        <p class="text-sm text-slate-500 leading-relaxed">The premier destination for high-fidelity 3D assets and professional production services.</p>
+                    </div>
+                    <div class="flex flex-col gap-4">
+                        <h5 class="font-black text-sm uppercase tracking-widest">Library</h5>
+                        <a class="text-slate-500 hover:text-primary transition-colors text-sm font-medium" href="#">Browse All</a>
+                        <a class="text-slate-500 hover:text-primary transition-colors text-sm font-medium" href="#">Free Assets</a>
+                        <a class="text-slate-500 hover:text-primary transition-colors text-sm font-medium" href="#">Premium Vault</a>
+                        <a class="text-slate-500 hover:text-primary transition-colors text-sm font-medium" href="#">Tutorials</a>
+                    </div>
+                    <div class="flex flex-col gap-4">
+                        <h5 class="font-black text-sm uppercase tracking-widest">Connect</h5>
+                        <a class="text-slate-500 hover:text-primary transition-colors text-sm font-medium" href="#">Twitter</a>
+                        <a class="text-slate-500 hover:text-primary transition-colors text-sm font-medium" href="#">Instagram</a>
+                        <a class="text-slate-500 hover:text-primary transition-colors text-sm font-medium" href="#">ArtStation</a>
+                        <a class="text-slate-500 hover:text-primary transition-colors text-sm font-medium" href="#">Discord Community</a>
+                    </div>
+                    <div class="flex flex-col gap-4">
+                        <h5 class="font-black text-sm uppercase tracking-widest">Newsletter</h5>
+                        <div class="flex gap-2">
+                            <input class="w-full px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border-none focus:ring-2 focus:ring-primary text-sm" placeholder="Email" type="email" />
+                            <button class="bg-primary text-white p-2 rounded-xl"><span class="material-symbols-outlined">send</span></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col md:flex-row justify-between items-center gap-6 text-slate-400 border-t border-slate-100 dark:border-slate-800 pt-8">
+                    <p class="text-xs font-bold uppercase tracking-wider">© 2024 Smilecrafts3d Asset Library. All rights reserved.</p>
+                    <div class="flex gap-8 text-[10px] font-black uppercase tracking-[0.2em]">
+                        <a class="hover:text-primary" href="#">Terms of Service</a>
+                        <a class="hover:text-primary" href="#">Privacy Policy</a>
+                        <a class="hover:text-primary" href="#">Licensing</a>
+                    </div>
+                </div>
+            </footer>
+        </div>
+
+        <script src="/main.js"></script>
+    </body>
 </html>
