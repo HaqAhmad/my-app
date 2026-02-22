@@ -1,0 +1,10 @@
+# Redirect /showcase to /custom-request.html
+/showcase /custom-request.html 301
+/showcase.html /custom-request.html 301
+
+# Redirect /premium to /buy.html
+/premium /buy.html 301
+/premium.html /buy.html 301
+
+# 404 redirect to home
+/* /index.html 404

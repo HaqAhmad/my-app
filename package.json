@@ -14,7 +14,8 @@
   },
   "scripts": {
     "start": "npx http-server ./public -p 3000 -c-1",
-    "build": "react-scripts build",
+    "build": "echo 'No build needed - static site ready in public/ folder'",
+    "deploy": "echo 'Deploy the public/ folder to Cloudflare Pages'",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
   },
