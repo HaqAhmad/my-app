@@ -33,33 +33,31 @@
       .card-shadow { box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05); }
     </style>
   </head>
-  <body class="frost-bg dark:bg-background-dark font-display text-[#111318] dark:text-white transition-colors duration-300">
-    <div class="w-full flex justify-center border-b border-solid border-gray-200 dark:border-gray-800 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md sticky top-0 z-50">
-      <div class="layout-content-container flex flex-col w-full max-w-[1200px]">
-        <header class="flex items-center justify-between px-6 py-4">
-          <a href="/" class="flex items-center gap-3 text-primary" aria-label="Go to homepage">
-            <div class="size-8">
-              <svg fill="currentColor" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-                <path d="M44 4H30.6666V17.3334H17.3334V30.6666H4V44H44V4Z"></path>
-              </svg>
-            </div>
-            <h2 class="text-xl font-bold tracking-tight">Smilecrafts3d</h2>
-          </a>
-          <div class="flex flex-1 justify-end gap-8 items-center">
-            <nav class="hidden md:flex items-center gap-8">
-              <a class="text-sm font-medium hover:text-primary transition-colors" href="/">Home</a>
-              <a class="text-sm font-medium hover:text-primary transition-colors" href="/about.html">About</a>
-              <a class="text-sm font-medium hover:text-primary transition-colors" href="/showcase.html">Custom Requests</a>
-              <a class="text-sm font-medium hover:text-primary transition-colors" href="#">Socials</a>
-              <a class="text-sm font-medium hover:text-primary transition-colors" href="/library.html">Library</a>
-            </nav>
-            <a href="/library.html" class="bg-primary hover:bg-primary/90 text-white px-5 py-2 rounded-lg text-sm font-bold transition-all">Buy Now</a>
-          </div>
-        </header>
-      </div>
-    </div>
+    <body class="text-slate-900 min-h-screen flex flex-col">
+        <header class="bg-white px-10 py-4 sticky top-0 z-50 shadow-sm border-b border-blue-50">
+<div class="max-w-[1200px] mx-auto flex items-center justify-between whitespace-nowrap">
+<a href="/" class="flex items-center gap-2 hover:opacity-80 transition-opacity">
+<div class="size-6 text-primary">
+<svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M44 4H30.6666V17.3334H17.3334V30.6666H4V44H44V4Z" fill="currentColor"></path>
+</svg>
+</div>
+<h2 class="text-xl font-bold leading-tight tracking-tight text-primary">Smilecrafts3d</h2>
+</a>
+<div class="hidden md:flex items-center gap-10">
+<a class="text-sm font-medium text-slate-600 hover:text-primary transition-colors" href="/">Home</a>
+<a class="text-sm font-medium text-slate-600 hover:text-primary transition-colors" href="/about.html">About</a>
+<a class="text-sm font-medium text-slate-600 hover:text-primary transition-colors" href="/showcase.html">Custom Requests</a>
+<a class="text-sm font-medium text-slate-600 hover:text-primary transition-colors" href="#">Socials</a>
+<a class="text-sm font-medium text-slate-600 hover:text-primary transition-colors" href="/library.html">Library</a>
+<a href="/buy.html" class="bg-primary text-white px-6 py-2 rounded-lg text-sm font-bold hover:bg-blue-700 transition-colors shadow-lg shadow-blue-200">
+                    Buy Now
+                </a>
+</div>
+</div>
+</header>
 
-    <main class="max-w-[1200px] mx-auto px-6 py-12">
+    <main class="max-w-[1200px] mx-auto px-6 py-12 flex-grow">
       <h2 class="text-4xl font-black mb-4">Library</h2>
       <p class="text-slate-600 mb-8">Browse all assets. (This is a placeholder page — asset filtering and listing will be added.)</p>
 

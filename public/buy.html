@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Shop Preview &amp; Links - Smilecrafts3d</title>
+        <!-- Google Fonts -->
+        <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+        <!-- Tailwind CDN (good for prototypes) -->
+        <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+        <script id="tailwind-config">
+            tailwind.config = {
+                darkMode: 'class',
+                theme: {
+                    extend: {
+                        colors: {
+                            primary: '#135bec',
+                            'teal-accent': '#2dd4bf',
+                            cobalt: '#1e40af',
+                            'background-light': '#f6f6f8',
+                            'background-dark': '#0f172a',
+                        },
+                        fontFamily: { display: ['Manrope', 'sans-serif'] },
+                    }
+                }
+            }
+        </script>
+        <style>
+            .glass-effect { background: rgba(255,255,255,0.06); backdrop-filter: blur(10px); }
+            .frost-bg { background: radial-gradient(circle at top right, #e0f2fe 0%, #f6f6f8 100%); }
+            .dark .frost-bg { background: radial-gradient(circle at top right, #1e293b 0%, #101622 100%); }
+            .hide-scrollbar::-webkit-scrollbar { display: none; }
+            .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+            .card-shadow { box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05); }
+            /* Prevent card scaling from affecting other cards - use wrapper pattern */
+            .card-wrapper {
+                position: relative;
+                width: 300px;
+                flex-shrink: 0;
+            }
+            .card-inner {
+                transition: transform 0.3s ease, box-shadow 0.3s ease;
+                will-change: transform;
+            }
+            .card-inner:hover {
+                transform: translateY(-8px) scale(1.02);
+                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+                z-index: 5;
+                position: relative;
+            }
+            .preview-card:hover .preview-image-1 { transform: translateY(-8px) rotate(-2deg); }
+            .preview-card:hover .preview-image-2 { transform: translateY(-12px) rotate(2deg); }
+            .preview-card:hover .preview-image-3 { transform: translateY(-4px) rotate(-1deg); }
+        </style>
+    </head>
+    <body class="text-slate-900 min-h-screen flex flex-col">
+        <header class="bg-white px-10 py-4 sticky top-0 z-50 shadow-sm border-b border-blue-50">
+<div class="max-w-[1200px] mx-auto flex items-center justify-between whitespace-nowrap">
+<a href="/" class="flex items-center gap-2 hover:opacity-80 transition-opacity">
+<div class="size-6 text-primary">
+<svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M44 4H30.6666V17.3334H17.3334V30.6666H4V44H44V4Z" fill="currentColor"></path>
+</svg>
+</div>
+<h2 class="text-xl font-bold leading-tight tracking-tight text-primary">Smilecrafts3d</h2>
+</a>
+<div class="hidden md:flex items-center gap-10">
+<a class="text-sm font-medium text-slate-600 hover:text-primary transition-colors" href="/">Home</a>
+<a class="text-sm font-medium text-slate-600 hover:text-primary transition-colors" href="/about.html">About</a>
+<a class="text-sm font-medium text-slate-600 hover:text-primary transition-colors" href="/showcase.html">Custom Requests</a>
+<a class="text-sm font-medium text-slate-600 hover:text-primary transition-colors" href="#">Socials</a>
+<a class="text-sm font-medium text-slate-600 hover:text-primary transition-colors" href="/library.html">Library</a>
+<a href="/buy.html" class="bg-primary text-white px-6 py-2 rounded-lg text-sm font-bold hover:bg-blue-700 transition-colors shadow-lg shadow-blue-200">
+                    Buy Now
+                </a>
+</div>
+</div>
+</header>
+<main class="flex-grow">
+<div class="max-w-[1200px] mx-auto px-4 md:px-10 py-16">
+<div class="max-w-2xl mb-16">
+<h1 class="text-5xl font-bold tracking-tight text-slate-900 mb-6">Where to Buy</h1>
+<p class="text-lg text-slate-500 leading-relaxed">Choose your destination. Whether you're looking for professional custom modeling, high-quality physical prints, or digital files for your own printer.</p>
+</div>
+<div class="space-y-12">
+<section class="preview-card bg-white rounded-3xl border border-blue-100 shadow-sm overflow-hidden flex flex-col md:flex-row hover:shadow-xl hover:shadow-blue-100/50 transition-all duration-500">
+<div class="md:w-1/2 p-8 md:p-12 flex flex-col justify-center">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-primary bg-blue-50 p-2 rounded-lg">design_services</span>
+<span class="text-sm font-bold text-primary tracking-widest uppercase">Fiverr Store</span>
+</div>
+<h2 class="text-4xl font-bold text-slate-900 mb-6">Custom Requests &amp; 3D Modeling</h2>
+<p class="text-slate-500 text-lg mb-8 leading-relaxed">Need something unique? I offer professional 3D sculpting and modeling services. From character concepts to mechanical parts, get a bespoke digital model tailored to your exact specifications.</p>
+<a class="inline-flex items-center justify-center bg-primary text-white px-8 py-4 rounded-xl font-bold tracking-wide hover:bg-blue-700 transition-all w-fit group" href="#">
+                            Visit Fiverr Shop
+                            <span class="material-symbols-outlined ml-2 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+<div class="md:w-1/2 bg-blue-50/50 relative min-h-[300px] md:min-h-full overflow-hidden flex items-center justify-center p-12">
+<div class="relative w-full max-w-[400px] aspect-square">
+<img alt="3D Sculpt Preview" class="preview-image-1 absolute inset-0 w-full h-full object-cover rounded-2xl shadow-2xl transition-transform duration-500 z-10 border-4 border-white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmgxQa0tewITF1ViCYS_pLGIUwpjTCtXahUmzl2Z24hYzS7ItH3t29w1tU8f7A2U566fPR4NUkOJghjb6Boo5CG5o8I77-Vgrj0JCxwJbMh9WgDIpgNF4H9Th1yp-FPIiQnapTVhYDUPbRf8kq_n1ReHw6IFrvrNNTxIJ0o86aeki9YkOnurWm_jQTTSjcZVGmaClSV0WGfVTAQXNFhy5szZAuROtJ8XRe2vjWh1CIY6LM3mFQQWKO_Y_KVE-Kiz4G4HDyyNqfvA4"/>
+<img alt="Modeling Process" class="preview-image-2 absolute top-4 -right-8 w-2/3 h-2/3 object-cover rounded-2xl shadow-2xl transition-transform duration-500 z-0 opacity-80 border-4 border-white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAJgB4E-Fbv-KbK-APuUv5jjoXn65ZOt9RfLupyUr7FfapgoOvDMJx9rgG0OvJN1inUDySu9wJ89LpWZMSnLIHoVGxgn0DQ4m5HvKZTSILOo9v44WVKH2ZTB3R0DBKQEE_oldzg-X-6gWXSF-1yTw2FjHB6lasr_11Qq5z6uHYWmXqLzymp2jrDATubINaB6iDOPuiDbYKsx5cQgaGrjO2NFws8x2NbU0rPL2uqS4j4CXlyMlZanhEs5bYUZl1RvRWbuBKa8bQKPk"/>
+</div>
+</div>
+</section>
+<section class="preview-card bg-white rounded-3xl border border-blue-100 shadow-sm overflow-hidden flex flex-col md:flex-row-reverse hover:shadow-xl hover:shadow-blue-100/50 transition-all duration-500">
+<div class="md:w-1/2 p-8 md:p-12 flex flex-col justify-center">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-primary bg-blue-50 p-2 rounded-lg">inventory_2</span>
+<span class="text-sm font-bold text-primary tracking-widest uppercase">Etsy Store</span>
+</div>
+<h2 class="text-4xl font-bold text-slate-900 mb-6">Printed &amp; Painted Figures</h2>
+<p class="text-slate-500 text-lg mb-8 leading-relaxed">Don't have a printer? No problem. Our Etsy shop features high-quality physical prints, including fan favorites like our detailed Wolverine sculpt, professionally cleaned and ready for display or painting.</p>
+<a class="inline-flex items-center justify-center bg-primary text-white px-8 py-4 rounded-xl font-bold tracking-wide hover:bg-blue-700 transition-all w-fit group" href="#">
+                            Visit Etsy Shop
+                            <span class="material-symbols-outlined ml-2 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+<div class="md:w-1/2 bg-blue-50/50 relative min-h-[300px] md:min-h-full overflow-hidden flex items-center justify-center p-12">
+<div class="relative w-full max-w-[400px] aspect-square">
+<img alt="Wolverine Figure" class="preview-image-1 absolute inset-0 w-full h-full object-cover rounded-2xl shadow-2xl transition-transform duration-500 z-10 border-4 border-white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxjGopHbOe2CNgVkP_9pkGQARgNZjmMei2uK5BD4wH-d0WFVNOZxvQifMG8d5isjiTWdtjHkH5xbTKfP2-zLsZhwElm2VRGmMweEX_izAybgx0PZXhcXnU8YXwJWU72mrXF18MlU5hYKNQUpemb8GCkw4tr0aInr6Xag80cJh6D8l607VHXps-vW6gNry4_z44l3cHMb5gpa1ayeQ4EFk1jFp5ftPCahn9AbWQETdAvV9Q7IVgD6PHwby3tzchgOB9tCYxVLUIgUY"/>
+<img alt="Painted Figure" class="preview-image-3 absolute -bottom-4 -left-8 w-2/3 h-2/3 object-cover rounded-2xl shadow-2xl transition-transform duration-500 z-20 border-4 border-white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLHoklFdWEI8utldb8ocOFFexmy8ZgiEXez2POesrYP9R4dQ6BZOTm2gJQQ1iqnEYO4-3g1KNJSWvSzsOOqoqw07tqgzNRoBTCU3OTCNglGY8v0YBVDFWGbo1ue-UgLfLguDd-uwE-K9vu8K4ySxGja9SJI8meVVthBjLo3Cy5MOHZEPUIfc0Q-yUrtwYsFhB6X1R-8AY5WGLLiVcEb8Ic7fEP_pJCRtFiCYtUHuGdW0kMWvF-5VoCXMYSUw4X9FQ9JtiC4HP0Mp8"/>
+</div>
+</div>
+</section>
+<section class="preview-card bg-white rounded-3xl border border-blue-100 shadow-sm overflow-hidden flex flex-col md:flex-row hover:shadow-xl hover:shadow-blue-100/50 transition-all duration-500">
+<div class="md:w-1/2 p-8 md:p-12 flex flex-col justify-center">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-primary bg-blue-50 p-2 rounded-lg">download_for_offline</span>
+<span class="text-sm font-bold text-primary tracking-widest uppercase">Cults3D Store</span>
+</div>
+<h2 class="text-4xl font-bold text-slate-900 mb-6">Downloadable STL Files</h2>
+<p class="text-slate-500 text-lg mb-8 leading-relaxed">The ultimate hub for makers. Download our library of STL files, featuring our famous articulating toys, functional prints, and complex dioramas optimized for FDM and Resin printing.</p>
+<a class="inline-flex items-center justify-center bg-primary text-white px-8 py-4 rounded-xl font-bold tracking-wide hover:bg-blue-700 transition-all w-fit group" href="#">
+                            Visit Cults3D Shop
+                            <span class="material-symbols-outlined ml-2 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+<div class="md:w-1/2 bg-blue-50/50 relative min-h-[300px] md:min-h-full overflow-hidden flex items-center justify-center p-12">
+<div class="relative w-full max-w-[400px] aspect-square">
+<img alt="Articulating Toy" class="preview-image-1 absolute inset-0 w-full h-full object-cover rounded-2xl shadow-2xl transition-transform duration-500 z-10 border-4 border-white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsuHo0OFCqP_EDnvN0_HWy-srntSMLVngEA4HoNll2fZYGNPoa5vbeo-ZzvXKQz1YESakSNMqPqYuHfhDTE_Q8Qhuw-I3ujL_Si-TWyn96F2Rdoh7kk4bAcLPMsVlb3MBIvfKMu0c-ySnYZk1YSonB_0jAzFD4ncUptTaqfb6aixG3NKMJfD3uFI_QB_WlN5_WqIdZW12qXglb_Q5eFoKJqw1qQhH2f_BQN-QYF7U37KC7u2wke5xr3cgbk-WWyQWUU6s80OrzwAY"/>
+<img alt="3D Printed Asset" class="preview-image-2 absolute -top-4 -right-4 w-3/4 h-3/4 object-cover rounded-2xl shadow-2xl transition-transform duration-500 z-0 opacity-90 border-4 border-white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfYT28yQLBHwIW2eHOYlwTTXiu6vhqEEH3wouvr7MoEZNpOOV_TS-jDYVG6bJaZmJ7urMTkQIrlBUByIS7glpSKeSDP0l4zxHOWDNS95I-ec_dgPddyIqlIGOZ05nXxByj-TwJjZfq5mEjf-AsfL4UTlxHiSl3-Zt1aFRfhtWwcIGt-rNILBeQD0XPPoVdu9XMb0kHc2wSqYKorMsEHgUYNqFR_tR_0Pp_4d-4L8yaahgAfd1DBlRkB5Yc8c7mZcZA6k8CZfOLN9I"/>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-primary text-white py-16 px-6 md:px-20 lg:px-40 mt-auto">
+    <div class="max-w-[1200px] mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
+        <div class="col-span-1 md:col-span-1">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="size-6 text-white">
+                    <svg fill="currentColor" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M44 4H30.6666V17.3334H17.3334V30.6666H4V44H44V4Z"></path>
+                    </svg>
+                </div>
+                <h2 class="text-xl font-bold tracking-tight">Smilecrafts3d</h2>
+            </div>
+            <p class="text-blue-100 text-sm leading-relaxed">
+                Bringing high-quality 3D printed collectibles and custom models to your shelves since 2019.
+            </p>
+        </div>
+        <div>
+            <h3 class="font-bold mb-6">Quick Links</h3>
+            <ul class="space-y-4 text-blue-100 text-sm">
+                <li><a class="hover:text-white transition-colors" href="/">Home</a></li>
+                <li><a class="hover:text-white transition-colors" href="/about.html">Gallery</a></li>
+                <li><a class="hover:text-white transition-colors" href="/library.html">Shop</a></li>
+                <li><a class="hover:text-white transition-colors" href="/about.html">About</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3 class="font-bold mb-6">Support</h3>
+            <ul class="space-y-4 text-blue-100 text-sm">
+                <li><a class="hover:text-white transition-colors" href="#">Shipping Policy</a></li>
+                <li><a class="hover:text-white transition-colors" href="#">Returns</a></li>
+                <li><a class="hover:text-white transition-colors" href="#">Custom Quotes</a></li>
+                <li><a class="hover:text-white transition-colors" href="#">FAQ</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3 class="font-bold mb-6">Connect</h3>
+            <div class="flex gap-4 mb-6">
+                <a class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors" href="#">
+                    <span class="material-symbols-outlined text-sm">alternate_email</span>
+                </a>
+                <a class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors" href="#">
+                    <span class="material-symbols-outlined text-sm">share</span>
+                </a>
+                <a class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors" href="#">
+                    <span class="material-symbols-outlined text-sm">rss_feed</span>
+                </a>
+            </div>
+            <p class="text-blue-100 text-xs">© 2024 Smilecrafts3d. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+</body></html>

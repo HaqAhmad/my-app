@@ -33,40 +33,47 @@
             .hide-scrollbar::-webkit-scrollbar { display: none; }
             .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
             .card-shadow { box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05); }
-            /* Prevent card scaling from affecting other cards */
-            [class*="snap-start"]:hover {
+            /* Prevent card scaling from affecting other cards - use wrapper pattern */
+            .card-wrapper {
                 position: relative;
+                width: 300px;
+                flex-shrink: 0;
+            }
+            .card-inner {
+                transition: transform 0.3s ease, box-shadow 0.3s ease;
+                will-change: transform;
+            }
+            .card-inner:hover {
+                transform: translateY(-8px) scale(1.02);
+                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
                 z-index: 5;
+                position: relative;
             }
         </style>
     </head>
-    <body class="frost-bg dark:bg-background-dark font-display text-[#111318] dark:text-white transition-colors duration-300">
-        <div class="min-h-screen">
-            <!-- Header -->
-            <div class="w-full flex justify-center border-b border-solid border-gray-200 dark:border-gray-800 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md sticky top-0 z-50">
-                <div class="layout-content-container flex flex-col w-full max-w-[1200px]">
-                    <header class="flex items-center justify-between px-6 py-4">
-                        <a href="/" class="flex items-center gap-3 text-primary" aria-label="Go to homepage">
-                            <div class="size-8">
-                                <svg fill="currentColor" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M44 4H30.6666V17.3334H17.3334V30.6666H4V44H44V4Z"></path>
-                                </svg>
-                            </div>
-                            <h2 class="text-xl font-bold tracking-tight">Smilecrafts3d</h2>
-                        </a>
-                        <div class="flex flex-1 justify-end gap-8 items-center">
-                            <nav class="hidden md:flex items-center gap-8">
-                                <a class="text-sm font-medium hover:text-primary transition-colors" href="/">Home</a>
-                                <a class="text-sm font-medium hover:text-primary transition-colors" href="/about.html">About</a>
-                                <a class="text-sm font-medium hover:text-primary transition-colors" href="/showcase.html">Custom Requests</a>
-                                <a class="text-sm font-medium hover:text-primary transition-colors" href="#">Socials</a>
-                                <a class="text-sm font-medium hover:text-primary transition-colors" href="/library.html">Library</a>
-                            </nav>
-                            <a href="/library.html" class="bg-primary hover:bg-primary/90 text-white px-5 py-2 rounded-lg text-sm font-bold transition-all">Buy Now</a>
-                        </div>
-                    </header>
-                </div>
-            </div>
+    <body class="text-slate-900 min-h-screen flex flex-col">
+        <header class="bg-white px-10 py-4 sticky top-0 z-50 shadow-sm border-b border-blue-50">
+<div class="max-w-[1200px] mx-auto flex items-center justify-between whitespace-nowrap">
+<a href="/" class="flex items-center gap-2 hover:opacity-80 transition-opacity">
+<div class="size-6 text-primary">
+<svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M44 4H30.6666V17.3334H17.3334V30.6666H4V44H44V4Z" fill="currentColor"></path>
+</svg>
+</div>
+<h2 class="text-xl font-bold leading-tight tracking-tight text-primary">Smilecrafts3d</h2>
+</a>
+<div class="hidden md:flex items-center gap-10">
+<a class="text-sm font-medium text-slate-600 hover:text-primary transition-colors" href="/">Home</a>
+<a class="text-sm font-medium text-slate-600 hover:text-primary transition-colors" href="/about.html">About</a>
+<a class="text-sm font-medium text-slate-600 hover:text-primary transition-colors" href="/showcase.html">Custom Requests</a>
+<a class="text-sm font-medium text-slate-600 hover:text-primary transition-colors" href="#">Socials</a>
+<a class="text-sm font-medium text-slate-600 hover:text-primary transition-colors" href="/library.html">Library</a>
+<a href="/buy.html" class="bg-primary text-white px-6 py-2 rounded-lg text-sm font-bold hover:bg-blue-700 transition-colors shadow-lg shadow-blue-200">
+                    Buy Now
+                </a>
+</div>
+</div>
+</header>
 
             <!-- Main -->
             <main class="flex flex-col gap-12 py-12 px-6 w-full max-w-[1440px] mx-auto">
@@ -102,7 +109,8 @@
                             <span class="material-symbols-outlined">chevron_left</span>
                         </button>
                         <div id="slider-1" class="flex overflow-x-auto gap-2 hide-scrollbar pb-4 pt-4 px-2 snap-x w-full">
-                            <div class="min-w-[300px] flex-shrink-0 bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden snap-start transition-transform hover:scale-[1.02]">
+                            <div class="card-wrapper snap-start">
+                                <div class="card-inner bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden">
                                 <div class="relative h-64 bg-slate-200">
                                     <img alt="The Wolverine" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQjmJNhhLC1WFI-p0q4sMwnSMAVczSfgf2hyEiSjazee10_1rLatB8FpwaRwZuFW-zCu70mdg-wr1V-qTJr94BJG9GO6z3tvb5gMiXNWrkA3YjFEB-FWs2cYEjbpZtvuD0wOH5X8DSFHrhfq73l7i63Rdvt3ipFQ2EBbAF0iPAZt-m9SJ_7oXJ97KfSx-_jeeon66KhOjdJcGNdFo4RdkigBWbSOlyX9DHy6xfQCCaDnb-IJTXAxCC_tyKMGDn0tyn6_YoE7UjZBc" />
                                     <span class="absolute top-4 right-4 bg-primary text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">Featured</span>
@@ -121,7 +129,9 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="min-w-[300px] flex-shrink-0 bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden snap-start transition-transform hover:scale-[1.02]">
+                        </div>
+                            <div class="card-wrapper snap-start">
+                                <div class="card-inner bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden">
                                 <div class="relative h-64 bg-slate-200">
                                     <img alt="Retro Robot" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDc8SZvrXGRe9iseiL1RcW-RiQwGw22C4cImFVNl0mppbIp3X2AQ5FdVHalLYSbg3vUZAGKBl2gBksunRnVUk0lD_Megg-X3ppm8Cz7j6_yyqS6Y6dJfceFhBezoqA3Ptp7fx6mnwl4A5zheCYAUpVIqAKMSYsJ5HEFg8_dRscEy4zya5Tnqu06yDjbuT3TRGmuRHpPK32oXnWp-7mMOxrY1qpLJjse11eI6eo0pMLq4JrQEAlmdrhtw-s-S3XzBFsXqfUyhg4Tt2Y" />
                                 </div>
@@ -139,7 +149,9 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="min-w-[300px] flex-shrink-0 bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden snap-start transition-transform hover:scale-[1.02]">
+                        </div>
+                            <div class="card-wrapper snap-start">
+                                <div class="card-inner bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden">
                                 <div class="relative h-64 bg-slate-200">
                                     <img alt="Dragon Bust" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjEgzU5pHzLGvYZv6F_PU_xd_cQKiP8sHvH3_x5d8FMm3yf0TK3VgBCHbBLQe_B-Jw2L_JxCfNLJILMM7O2TaKkzaF1qNqzjxPTFBrKLgqCKP2Qgvk38dDDpS5gOSq5OaMp2yLdbS8F_G0x0AKr3c9Xc4V8-eK9jEYrXYD3_5D0yF0YwMw63MvXajg8xyJU1cFcE-32_dWOT1h6q92b9Q9hvZc_C3hQrJqBHmUvCu3f7KqPXqBHe0YPuJqLxmDt5HnPBc" />
                                 </div>
@@ -157,7 +169,9 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="min-w-[300px] flex-shrink-0 bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden snap-start transition-transform hover:scale-[1.02]">
+                        </div>
+                            <div class="card-wrapper snap-start">
+                                <div class="card-inner bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden">
                                 <div class="relative h-64 bg-slate-200">
                                     <img alt="Space Suit" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPkKx7J5KzqSN9vQzZGGWgYzJfVjN5-J_hBzJ6h_qE1Jqd9Q0D-UhJsYP0qVzCZ7D0K8qJ-6mQq7bxLNfE4s9S0GVuZ0L7UF4VzBzZTMJ2VsOBxiEqVWcZvLqKfE8S9n0eYlK_k8h9JKwBj8cZmMn_YYO9Kz5oHzFHaSmN6qHM5Qq2X6VzD0FBxNqVs6x_7UkV5Y" />
                                 </div>
@@ -175,7 +189,9 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="min-w-[300px] flex-shrink-0 bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden snap-start transition-transform hover:scale-[1.02]">
+                        </div>
+                            <div class="card-wrapper snap-start">
+                                <div class="card-inner bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden">
                                 <div class="relative h-64 bg-slate-200">
                                     <img alt="Vintage Car" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvN7xKK9QlZQR5PZDjKz5lJkSqLvN0nF6T9aKzrwK5YzCmNg5H7j7cJqXd_7xQ3VGdVzN_KzVqH9lC4K0FxC5pN0mZ1J5U0BgLxR4bj_pJ6H0lQrV0JKl5V5q7_d5j5B9m5Z0KlL2R" />
                                 </div>
@@ -193,7 +209,9 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="min-w-[300px] flex-shrink-0 bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden snap-start transition-transform hover:scale-[1.02]">
+                        </div>
+                            <div class="card-wrapper snap-start">
+                                <div class="card-inner bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden">
                                 <div class="relative h-64 bg-slate-200">
                                     <img alt="Mech Head" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1L2M3N4O5P6Q7R8S9T0U1V2W3X4Y5Z6A7B8C9D0E1F2G3H4I5J6K7" />
                                 </div>
@@ -211,7 +229,9 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="min-w-[300px] flex-shrink-0 bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden snap-start transition-transform hover:scale-[1.02]">
+                        </div>
+                            <div class="card-wrapper snap-start">
+                                <div class="card-inner bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden">
                                 <div class="relative h-64 bg-slate-200">
                                     <img alt="Mini Drone" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8L9M0N1O2P3Q4R5S6T7U8V9W0X1Y2Z3A4B5C6D7E8F9G0H1I2J3K4" />
                                 </div>
@@ -229,7 +249,9 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="min-w-[300px] flex-shrink-0 bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden snap-start transition-transform hover:scale-[1.02]">
+                        </div>
+                            <div class="card-wrapper snap-start">
+                                <div class="card-inner bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden">
                                 <div class="relative h-64 bg-slate-200">
                                     <img alt="Fairy House" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuE2L3M4N5O6P7Q8R9S0T1U2V3W4X5Y6Z7A8B9C0D1E2F3G4H5I6J7K8" />
                                 </div>
@@ -247,6 +269,7 @@
                                     </div>
                                 </div>
                             </div>
+                        </div>
                         </div>
                         <button type="button" data-scroll-target="slider-1" data-direction="right" class="scroll-chevron absolute -right-6 top-1/2 -translate-y-1/2 w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center shadow-xl hover:scale-110 transition-transform hidden lg:flex z-10">
                             <span class="material-symbols-outlined">chevron_right</span>
@@ -269,7 +292,8 @@
                             <span class="material-symbols-outlined">chevron_left</span>
                         </button>
                         <div id="slider-2" class="flex overflow-x-auto gap-2 hide-scrollbar pb-4 pt-4 px-2 snap-x w-full">
-                            <div class="min-w-[300px] flex-shrink-0 bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden snap-start transition-transform hover:scale-[1.02]">
+                            <div class="card-wrapper snap-start">
+                                <div class="card-inner bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden">
                                 <div class="relative h-64 bg-slate-200">
                                     <img alt="Cyberpunk Figurine" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlGtMyMJCc7Px7SVwTh2tNpncW46sQD06fEl-5i9Di1D7yC8RpuxB2XwOCuBoBFb2d-drnzuZvHuaqgjP93LMaE7-xJptRFrlQjCcMP5PqDoaFJKYW5GaorOMJVr6sI3dkxxRYR5roYg9geRRGgUsJSn7Qop86EGijRQx3aS6I0U55-vG8vLysCjba892LOUlQ-OcqarrfXdQqD0AB4466HIzQ-YxCTo-b1fJezO4VBqzn2cPy0Szlg2fxmu1NlwYSPeG5DFT3olc" />
                                 </div>
@@ -287,7 +311,9 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="min-w-[300px] flex-shrink-0 bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden snap-start transition-transform hover:scale-[1.02]">
+                        </div>
+                            <div class="card-wrapper snap-start">
+                                <div class="card-inner bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden">
                                 <div class="relative h-64 bg-slate-200">
                                     <img alt="Mythical Warrior" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxCGJhdeHpfw4nqHxeciizG1NHPp756VpoeEnXX4szdPG2r9Pxa40McwlJZWfUKDJJ3V3Yu-eEmHkHR4xsPCzVIfjAiao5Q4HGCucyk6c9IA-8sfJT2XzAV5QgN9gRji_cBZ98XuZTTGKK5p8ieoN0rcnpTH5SASDC5OfTfMOS6We-YdjxPorV_qV6w5jaTstHWifX0pwIkGDEF9zTXIWZcMxYcCEXiclfjg8YzRU8wDiIX0HCl0bf4zryldg1xnWNUcwOYVtccPQ" />
                                 </div>
@@ -305,7 +331,9 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="min-w-[300px] flex-shrink-0 bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden snap-start transition-transform hover:scale-[1.02]">
+                        </div>
+                            <div class="card-wrapper snap-start">
+                                <div class="card-inner bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden">
                                 <div class="relative h-64 bg-slate-200">
                                     <img alt="Knight Statue" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfNQJ_5D3wX5UIFHi0x78rGyh8BplmjwHc3HfGbsj6yEb-04Lg1X5JR3kEBY6LvOHHLq25hlDC_p5FMy8usYad-LQUg5s7ELGyaom3YKTryorDz8sd-R5t3kXtaI8FTDkqnw_6NDwMh8tPBsd1x4k-NQ7ojB6uInti3QT03-k4Vk-PwXRHFXI5xgcUtsbD8XLgd7mkkTi-6OCWXYxSPutUeEeaGLMhdLU0dQhW8Mc8pY1WYJMXMxWVxW2F-_fBIjWjVzv-xqhxGB8" />
                                 </div>
@@ -323,7 +351,9 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="min-w-[300px] flex-shrink-0 bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden snap-start transition-transform hover:scale-[1.02]">
+                        </div>
+                            <div class="card-wrapper snap-start">
+                                <div class="card-inner bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden">
                                 <div class="relative h-64 bg-slate-200">
                                     <img alt="Anime Character" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqT7Z6J4gxL7Lq5lL1P5R3M2nN8zKqH9D4bQ5C6X7_8Y9Z0A1B2C3D4E5F" />
                                 </div>
@@ -341,7 +371,9 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="min-w-[300px] flex-shrink-0 bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden snap-start transition-transform hover:scale-[1.02]">
+                        </div>
+                            <div class="card-wrapper snap-start">
+                                <div class="card-inner bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden">
                                 <div class="relative h-64 bg-slate-200">
                                     <img alt="Phoenix Statue" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuF1K2L3M4N5O6P7Q8R9S0T1U2V3W4X5Y6Z7A8B9C0D1E2F3G4H5I6" />
                                 </div>
@@ -359,7 +391,9 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="min-w-[300px] flex-shrink-0 bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden snap-start transition-transform hover:scale-[1.02]">
+                        </div>
+                            <div class="card-wrapper snap-start">
+                                <div class="card-inner bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden">
                                 <div class="relative h-64 bg-slate-200">
                                     <img alt="Gothic Vampire" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuG5L6M7N8O9P0Q1R2S3T4U5V6W7X8Y9Z0A1B2C3D4E5F6G7H8I9J0K1" />
                                 </div>
@@ -377,7 +411,9 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="min-w-[300px] flex-shrink-0 bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden snap-start transition-transform hover:scale-[1.02]">
+                        </div>
+                            <div class="card-wrapper snap-start">
+                                <div class="card-inner bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden">
                                 <div class="relative h-64 bg-slate-200">
                                     <img alt="Dragon King" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuH6L7M8N9O0P1Q2R3S4T5U6V7W8X9Y0Z1A2B3C4D5E6F7G8H9I0J1K2" />
                                 </div>
@@ -395,7 +431,9 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="min-w-[300px] flex-shrink-0 bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden snap-start transition-transform hover:scale-[1.02]">
+                        </div>
+                            <div class="card-wrapper snap-start">
+                                <div class="card-inner bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden">
                                 <div class="relative h-64 bg-slate-200">
                                     <img alt="Space Knight" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuI7L8M9N0O1P2Q3R4S5T6U7V8W9X0Y1Z2A3B4C5D6E7F8G9H0I1J2K3" />
                                 </div>
@@ -413,6 +451,7 @@
                                     </div>
                                 </div>
                             </div>
+                        </div>
                         </div>
                         <button type="button" data-scroll-target="slider-2" data-direction="right" class="scroll-chevron absolute -right-6 top-1/2 -translate-y-1/2 w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center shadow-xl hover:scale-110 transition-transform hidden lg:flex z-10">
                             <span class="material-symbols-outlined">chevron_right</span>
@@ -435,7 +474,8 @@
                             <span class="material-symbols-outlined">chevron_left</span>
                         </button>
                         <div id="slider-3" class="flex overflow-x-auto gap-2 hide-scrollbar pb-4 pt-4 px-2 snap-x w-full">
-                            <div class="min-w-[300px] flex-shrink-0 bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden snap-start transition-transform hover:scale-[1.02]">
+                            <div class="card-wrapper snap-start">
+                                <div class="card-inner bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden">
                                 <div class="relative h-64 bg-slate-200">
                                     <img alt="Mechanical Part" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-VoWjJD2aqY7EUt5VVR8yJEbwkPmsCZa7tcpuNNW4_95xSZGw4CYfpQKAtxjhre_h-lkmWHsdEcjiSZ5nnCn4asiilkN2yigSM2DKFm5wdAJm6WsX-TWEXV9mJ5zdHA7I9rm8HA0Na9G4ssrfafzi4MddgrFg4Lv0Bpa3waVJxac3k6MJ7rT5jLPxzWqlbA_ax5pvmuv5pA-gSqUGm1xR58yxe0PRjOtqiHCHjQo4xcJGIPxGaceRSQnUrzGECXT4mTynEsrpyPw" />
                                 </div>
@@ -453,7 +493,9 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="min-w-[300px] flex-shrink-0 bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden snap-start transition-transform hover:scale-[1.02]">
+                        </div>
+                            <div class="card-wrapper snap-start">
+                                <div class="card-inner bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden">
                                 <div class="relative h-64 bg-slate-200">
                                     <img alt="Architectural Model" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2rtNthvlUO3g0WfQGQERVDYZlJm1Olzks0Evd1hsIvRyq4FsGsd0Etyfm45JpidJGL-h2XEIIusNzgnhytIZpV79ch_jaOC8S-rCoQtyM3du_jPTcN4ZtDINqHsui9uqT9dX0aE5oPw7wFIfxGSh7eBtVxWtgysHqa9vPiPs57sJ8J-TvPSK7NCkMiYIHMkTEE9f0fajF-ekVOGeJVNg2joQwUOQMHEmm-qCItE4JAa_CdEEST3-OJ9-CGGccg4kEWYu3uTB920Y" />
                                 </div>
@@ -471,7 +513,9 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="min-w-[300px] flex-shrink-0 bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden snap-start transition-transform hover:scale-[1.02]">
+                        </div>
+                            <div class="card-wrapper snap-start">
+                                <div class="card-inner bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden">
                                 <div class="relative h-64 bg-slate-200">
                                     <img alt="Mechanical Robot" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmN3O4P5Q6R7S8T9U0V1W2X3Y4Z5A6B7C8D9E0F1G2H3I4J5K6L" />
                                 </div>
@@ -489,7 +533,9 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="min-w-[300px] flex-shrink-0 bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden snap-start transition-transform hover:scale-[1.02]">
+                        </div>
+                            <div class="card-wrapper snap-start">
+                                <div class="card-inner bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden">
                                 <div class="relative h-64 bg-slate-200">
                                     <img alt="Steampunk Engine" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuEpM7N8O9P0Q1R2S3T4U5V6W7X8Y9Z0A1B2C3D4E5F6G7H8I9J0K1L2" />
                                 </div>
@@ -507,7 +553,9 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="min-w-[300px] flex-shrink-0 bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden snap-start transition-transform hover:scale-[1.02]">
+                        </div>
+                            <div class="card-wrapper snap-start">
+                                <div class="card-inner bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden">
                                 <div class="relative h-64 bg-slate-200">
                                     <img alt="Quantum Core" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuJ8M9N0O1P2Q3R4S5T6U7V8W9X0Y1Z2A3B4C5D6E7F8G9H0I1J2K3L4" />
                                 </div>
@@ -525,7 +573,9 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="min-w-[300px] flex-shrink-0 bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden snap-start transition-transform hover:scale-[1.02]">
+                        </div>
+                            <div class="card-wrapper snap-start">
+                                <div class="card-inner bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden">
                                 <div class="relative h-64 bg-slate-200">
                                     <img alt="Crystal Monument" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuK9N0O1P2Q3R4S5T6U7V8W9X0Y1Z2A3B4C5D6E7F8G9H0I1J2K3L4M5" />
                                 </div>
@@ -543,7 +593,9 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="min-w-[300px] flex-shrink-0 bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden snap-start transition-transform hover:scale-[1.02]">
+                        </div>
+                            <div class="card-wrapper snap-start">
+                                <div class="card-inner bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden">
                                 <div class="relative h-64 bg-slate-200">
                                     <img alt="Nexus Station" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuL0O1P2Q3R4S5T6U7V8W9X0Y1Z2A3B4C5D6E7F8G9H0I1J2K3L4M5N6" />
                                 </div>
@@ -561,6 +613,7 @@
                                     </div>
                                 </div>
                             </div>
+                        </div>
                         </div>
                         <button type="button" data-scroll-target="slider-3" data-direction="right" class="scroll-chevron absolute -right-6 top-1/2 -translate-y-1/2 w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center shadow-xl hover:scale-110 transition-transform hidden lg:flex z-10">
                             <span class="material-symbols-outlined">chevron_right</span>
@@ -636,7 +689,6 @@
                     </div>
                 </div>
             </footer>
-        </div>
 
         <script>
             // Improved card-linking: robustly match titles, image names, and substrings
@@ -722,6 +774,9 @@
         </script>
 
         <script>
+            // Track which sliders have had their right arrow clicked
+            const sliderRightClicked = new Set();
+            
             // Handle scroll button visibility
             function initScrollButtonVisibility() {
                 document.querySelectorAll('[id^="slider-"]').forEach(slider => {
@@ -742,8 +797,8 @@
                         const isAtStart = scrollLeft === 0;
                         const isAtEnd = scrollLeft >= slider.scrollWidth - slider.clientWidth - 10;
                         
-                        // Show/hide left button based on scroll position
-                        if (isAtStart) {
+                        // Show/hide left button based on scroll position AND if right arrow was clicked
+                        if (isAtStart || !sliderRightClicked.has(slider.id)) {
                             leftBtn.classList.add('opacity-0', 'pointer-events-none');
                         } else {
                             leftBtn.classList.remove('opacity-0', 'pointer-events-none');
@@ -775,6 +830,11 @@
                     const direction = button.getAttribute('data-direction');
                     const container = document.getElementById(targetId);
                     if (container) {
+                        // Track when right arrow is clicked
+                        if (direction === 'right') {
+                            sliderRightClicked.add(targetId);
+                        }
+                        
                         const scrollAmount = direction === 'left' ? -320 : 320;
                         container.scrollBy({
                             left: scrollAmount,
