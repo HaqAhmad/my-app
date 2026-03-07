@@ -2,6 +2,7 @@
   "name": "my-app",
   "version": "0.1.0",
   "private": true,
+  "homepage": "https://HaqAhmad.github.io/Smilecrafts3D",
   "dependencies": {
     "@testing-library/dom": "^10.4.1",
     "@testing-library/jest-dom": "^6.9.1",
@@ -14,8 +15,9 @@
   },
   "scripts": {
     "start": "npx http-server ./public -p 3000 -c-1",
-    "build": "echo 'No build needed - static site ready in public/ folder'",
-    "deploy": "echo 'Deploy the public/ folder to Cloudflare Pages'",
+    "build": "echo 'No build step needed — static site is ready in public/ folder'",
+    "predeploy": "echo 'Deploying static site to GitHub Pages...'",
+    "deploy": "gh-pages -d public",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
   },
@@ -36,5 +38,8 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
+  },
+  "devDependencies": {
+    "gh-pages": "^6.3.0"
   }
 }
