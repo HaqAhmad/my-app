@@ -53,11 +53,12 @@
             .preview-card:hover .preview-image-2 { transform: translateY(-12px) rotate(2deg); }
             .preview-card:hover .preview-image-3 { transform: translateY(-4px) rotate(-1deg); }
         </style>
+        <link rel="stylesheet" href="responsive.css">
     </head>
     <body class="text-slate-900 min-h-screen flex flex-col">
-        <header class="bg-white px-10 py-4 sticky top-0 z-50 shadow-sm border-b border-blue-50">
-<div class="max-w-[1200px] mx-auto flex items-center justify-between whitespace-nowrap">
-<a href="index.html" class="flex items-center gap-2 hover:opacity-80 transition-opacity">
+        <header class="bg-white px-4 md:px-10 py-4 sticky top-0 z-50 shadow-sm border-b border-blue-50">
+<div class="max-w-[1200px] mx-auto flex items-center justify-between">
+<a href="index.html" class="flex items-center gap-2 hover:opacity-80 transition-opacity flex-shrink-0">
 <div class="size-6 text-primary">
 <svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
 <path d="M44 4H30.6666V17.3334H17.3334V30.6666H4V44H44V4Z" fill="currentColor"></path>
@@ -72,16 +73,28 @@
 <a class="text-sm font-medium text-slate-600 hover:text-primary transition-colors" href="socials.html">Socials</a>
 <a class="text-sm font-medium text-slate-600 hover:text-primary transition-colors" href="library.html">Library</a>
 <a class="text-sm font-medium text-slate-600 hover:text-primary transition-colors" href="gallery.html">Gallery</a>
-<a href="buy.html" class="bg-primary text-white px-6 py-2 rounded-lg text-sm font-bold hover:bg-blue-700 transition-colors shadow-lg shadow-blue-200">
-                    Buy Now
-                </a>
+<a href="buy.html" class="bg-primary text-white px-6 py-2 rounded-lg text-sm font-bold hover:bg-blue-700 transition-colors shadow-lg shadow-blue-200">Buy Now</a>
+</div>
+<button class="md:hidden flex items-center justify-center w-10 h-10 text-slate-600 hover:text-primary transition-colors" id="mobile-menu-btn" aria-label="Toggle menu">
+<span class="material-symbols-outlined text-[28px]">menu</span>
+</button>
+</div>
+<div class="hidden md:hidden border-t border-blue-50 mt-2" id="mobile-nav">
+<div class="max-w-[1200px] mx-auto px-2 pt-2 pb-4 flex flex-col gap-1">
+                <a class="text-sm font-medium text-slate-600 py-2 px-3 rounded-lg hover:bg-blue-50 hover:text-primary transition-colors" href="index.html">Home</a>
+                <a class="text-sm font-medium text-slate-600 py-2 px-3 rounded-lg hover:bg-blue-50 hover:text-primary transition-colors" href="about.html">About</a>
+                <a class="text-sm font-medium text-slate-600 py-2 px-3 rounded-lg hover:bg-blue-50 hover:text-primary transition-colors" href="custom-request.html">Custom Requests</a>
+                <a class="text-sm font-medium text-slate-600 py-2 px-3 rounded-lg hover:bg-blue-50 hover:text-primary transition-colors" href="socials.html">Socials</a>
+                <a class="text-sm font-medium text-slate-600 py-2 px-3 rounded-lg hover:bg-blue-50 hover:text-primary transition-colors" href="library.html">Library</a>
+                <a class="text-sm font-medium text-slate-600 py-2 px-3 rounded-lg hover:bg-blue-50 hover:text-primary transition-colors" href="gallery.html">Gallery</a>
+                <a href="buy.html" class="bg-primary text-white px-4 py-3 rounded-lg text-sm font-bold hover:bg-blue-700 transition-colors text-center mt-1">Buy Now</a>
 </div>
 </div>
 </header>
 <main class="flex-grow">
 <div class="max-w-[1200px] mx-auto px-4 md:px-10 py-16">
 <div class="max-w-2xl mb-16">
-<h1 class="text-5xl font-bold tracking-tight text-slate-900 mb-6">Where to Buy</h1>
+<h1 class="text-2xl sm:text-3xl md:text-5xl font-bold tracking-tight text-slate-900 mb-6">Where to Buy</h1>
 <p class="text-lg text-slate-500 leading-relaxed">Choose your destination. Whether you're looking for professional custom modeling, high-quality physical prints, or digital files for your own printer.</p>
 </div>
 <div class="space-y-12">
@@ -91,7 +104,7 @@
 <span class="material-symbols-outlined text-primary bg-blue-50 p-2 rounded-lg">design_services</span>
 <span class="text-sm font-bold text-primary tracking-widest uppercase">Fiverr Store</span>
 </div>
-<h2 class="text-4xl font-bold text-slate-900 mb-6">Custom Requests &amp; 3D Modeling</h2>
+<h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 mb-6">Custom Requests &amp; 3D Modeling</h2>
 <p class="text-slate-500 text-lg mb-8 leading-relaxed">Need something unique? I offer professional 3D sculpting and modeling services. From character concepts to mechanical parts, get a bespoke digital model tailored to your exact specifications.</p>
 <a class="inline-flex items-center justify-center bg-primary text-white px-8 py-4 rounded-xl font-bold tracking-wide hover:bg-blue-700 transition-all w-fit group" href="#">
                             Visit Fiverr Shop
@@ -111,7 +124,7 @@
 <span class="material-symbols-outlined text-primary bg-blue-50 p-2 rounded-lg">inventory_2</span>
 <span class="text-sm font-bold text-primary tracking-widest uppercase">Etsy Store</span>
 </div>
-<h2 class="text-4xl font-bold text-slate-900 mb-6">Printed &amp; Painted Figures</h2>
+<h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 mb-6">Printed &amp; Painted Figures</h2>
 <p class="text-slate-500 text-lg mb-8 leading-relaxed">Don't have a printer? No problem. Our Etsy shop features high-quality physical prints, including fan favorites like our detailed Wolverine sculpt, professionally cleaned and ready for display or painting.</p>
 <a class="inline-flex items-center justify-center bg-primary text-white px-8 py-4 rounded-xl font-bold tracking-wide hover:bg-blue-700 transition-all w-fit group" href="#">
                             Visit Etsy Shop
@@ -131,7 +144,7 @@
 <span class="material-symbols-outlined text-primary bg-blue-50 p-2 rounded-lg">download_for_offline</span>
 <span class="text-sm font-bold text-primary tracking-widest uppercase">Cults3D Store</span>
 </div>
-<h2 class="text-4xl font-bold text-slate-900 mb-6">Downloadable STL Files</h2>
+<h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 mb-6">Downloadable STL Files</h2>
 <p class="text-slate-500 text-lg mb-8 leading-relaxed">The ultimate hub for makers. Download our library of STL files, featuring our famous articulating toys, functional prints, and complex dioramas optimized for FDM and Resin printing.</p>
 <a class="inline-flex items-center justify-center bg-primary text-white px-8 py-4 rounded-xl font-bold tracking-wide hover:bg-blue-700 transition-all w-fit group" href="#">
                             Visit Cults3D Shop
@@ -174,4 +187,17 @@
 </div>
 </footer>
 
+    <script>
+    (function() {
+        var btn = document.getElementById('mobile-menu-btn');
+        var nav = document.getElementById('mobile-nav');
+        if (!btn || !nav) return;
+        btn.addEventListener('click', function() {
+            var isHidden = nav.classList.contains('hidden');
+            nav.classList.toggle('hidden');
+            var icon = btn.querySelector('.material-symbols-outlined');
+            if (icon) icon.textContent = isHidden ? 'close' : 'menu';
+        });
+    })();
+    </script>
 </body></html>
