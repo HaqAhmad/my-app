@@ -1,42 +1,44 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Asset — Smilecrafts3d</title>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <script id="tailwind-config">
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Wolverine V2 - Product Detail - Smilecrafts3d</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
         tailwind.config = {
-            darkMode: 'class',
             theme: {
                 extend: {
                     colors: {
-                        primary: '#135bec',
-                        'teal-accent': '#2dd4bf',
-                        cobalt: '#1e40af',
-                        'background-light': '#f6f6f8',
-                        'background-dark': '#0f172a',
+                        "primary": "#135bec",
+                        "background-light": "#f8fbff",
                     },
-                    fontFamily: { display: ['Manrope', 'sans-serif'] },
-                }
-            }
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1.5rem", "3xl": "2rem", "full": "9999px"},
+                },
+            },
         }
     </script>
-    <style>
-      .glass-effect { background: rgba(255,255,255,0.06); backdrop-filter: blur(10px); }
-      .frost-bg { background: radial-gradient(circle at top right, #e0f2fe 0%, #f6f6f8 100%); }
-      .dark .frost-bg { background: radial-gradient(circle at top right, #1e293b 0%, #101622 100%); }
-      .hide-scrollbar::-webkit-scrollbar { display: none; }
-      .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-      .card-shadow { box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05); }
+<style type="text/tailwindcss">
+        body {
+            font-family: 'Manrope', sans-serif;
+            background: linear-gradient(180deg, #f8fbff 0%, #e8f2fe 100%);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .thumbnail-active {
+            @apply border-primary ring-2 ring-primary/20;
+        }
     </style>
-  </head>
-  <body class="text-slate-900 min-h-screen flex flex-col">
-    <header class="bg-white px-10 py-4 sticky top-0 z-50 shadow-sm border-b border-blue-50">
+</head>
+<body class="text-slate-900 min-h-screen flex flex-col">
+<header class="bg-white px-10 py-4 sticky top-0 z-50 shadow-sm border-b border-blue-50">
 <div class="max-w-[1200px] mx-auto flex items-center justify-between whitespace-nowrap">
-<a href="/" class="flex items-center gap-2 hover:opacity-80 transition-opacity">
+<a href="/" class="flex items-center gap-2">
 <div class="size-6 text-primary">
 <svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
 <path d="M44 4H30.6666V17.3334H17.3334V30.6666H4V44H44V4Z" fill="currentColor"></path>
@@ -45,138 +47,234 @@
 <h2 class="text-xl font-bold leading-tight tracking-tight text-primary">Smilecrafts3d</h2>
 </a>
 <div class="hidden md:flex items-center gap-10">
-<a class="text-sm font-medium text-slate-600 hover:text-primary transition-colors" href="/">Home</a>
+<a class="text-sm font-medium text-slate-600 hover:text-primary transition-colors" href="/index.html">Home</a>
 <a class="text-sm font-medium text-slate-600 hover:text-primary transition-colors" href="/about.html">About</a>
-<a class="text-sm font-medium text-slate-600 hover:text-primary transition-colors" href="/showcase.html">Custom Requests</a>
-<a class="text-sm font-medium text-slate-600 hover:text-primary transition-colors" href="#">Socials</a>
-<a class="text-sm font-medium text-slate-600 hover:text-primary transition-colors" href="/library.html">Library</a>
+<a class="text-sm font-medium text-slate-600 hover:text-primary transition-colors" href="/custom-request.html">Custom Requests</a>
+<a class="text-sm font-medium text-slate-600 hover:text-primary transition-colors" href="/socials.html">Socials</a>
+<a class="text-sm font-bold text-primary transition-colors" href="/library.html">Library</a>
+<a class="text-sm font-medium text-slate-600 hover:text-primary transition-colors" href="/gallery.html">Gallery</a>
 <a href="/buy.html" class="bg-primary text-white px-6 py-2 rounded-lg text-sm font-bold hover:bg-blue-700 transition-colors shadow-lg shadow-blue-200">
                     Buy Now
                 </a>
 </div>
 </div>
 </header>
+<main class="flex-grow">
+<div class="max-w-[1200px] mx-auto px-4 md:px-10 py-12">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 mb-20">
+<div class="lg:col-span-7 space-y-4">
+<div class="aspect-[4/5] bg-white rounded-3xl overflow-hidden border border-blue-50 shadow-xl shadow-blue-100/50">
+<img alt="Wolverine V2 Model" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxjGopHbOe2CNgVkP_9pkGQARgNZjmMei2uK5BD4wH-d0WFVNOZxvQifMG8d5isjiTWdtjHkH5xbTKfP2-zLsZhwElm2VRGmMweEX_izAybgx0PZXhcXnU8YXwJWU72mrXF18MlU5hYKNQUpemb8GCkw4tr0aInr6Xag80cJh6D8l607VHXps-vW6gNry4_z44l3cHMb5gpa1ayeQ4EFk1jFp5ftPCahn9AbWQETdAvV9Q7IVgD6PHwby3tzchgOB9tCYxVLUIgUY"/>
+</div>
+<div class="grid grid-cols-4 gap-4">
+<div class="thumbnail-active aspect-square bg-white rounded-xl overflow-hidden border cursor-pointer">
+<img alt="View 1" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxjGopHbOe2CNgVkP_9pkGQARgNZjmMei2uK5BD4wH-d0WFVNOZxvQifMG8d5isjiTWdtjHkH5xbTKfP2-zLsZhwElm2VRGmMweEX_izAybgx0PZXhcXnU8YXwJWU72mrXF18MlU5hYKNQUpemb8GCkw4tr0aInr6Xag80cJh6D8l607VHXps-vW6gNry4_z44l3cHMb5gpa1ayeQ4EFk1jFp5ftPCahn9AbWQETdAvV9Q7IVgD6PHwby3tzchgOB9tCYxVLUIgUY"/>
+</div>
+<div class="aspect-square bg-white rounded-xl overflow-hidden border border-blue-50 cursor-pointer hover:border-primary/50 transition-colors">
+<img alt="View 2" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAJgB4E-Fbv-KbK-APuUv5jjoXn65ZOt9RfLupyUr7FfapgoOvDMJx9rgG0OvJN1inUDySu9wJ89LpWZMSnLIHoVGxgn0DQ4m5HvKZTSILOo9v44WVKH2ZTB3R0DBKQEE_oldzg-X-6gWXSF-1yTw2FjHB6lasr_11Qq5z6uHYWmXqLzymp2jrDATubINaB6iDOPuiDbYKsx5cQgaGrjO2NFws8x2NbU0rPL2uqS4j4CXlyMlZanhEs5bYUZl1RvRWbuBKa8bQKPk"/>
+</div>
+<div class="aspect-square bg-white rounded-xl overflow-hidden border border-blue-50 cursor-pointer hover:border-primary/50 transition-colors">
+<img alt="View 3" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsuHo0OFCqP_EDnvN0_HWy-srntSMLVngEA4HoNll2fZYGNPoa5vbeo-ZzvXKQz1YESakSNMqPqYuHfhDTE_Q8Qhuw-I3ujL_Si-TWyn96F2Rdoh7kk4bAcLPMsVlb3MBIvfKMu0c-ySnYZk1YSonB_0jAzFD4ncUptTaqfb6aixG3NKMJfD3uFI_QB_WlN5_WqIdZW12qXglb_Q5eFoKJqw1qQhH2f_BQN-QYF7U37KC7u2wke5xr3cgbk-WWyQWUU6s80OrzwAY"/>
+</div>
+<div class="aspect-square bg-white rounded-xl overflow-hidden border border-blue-50 cursor-pointer hover:border-primary/50 transition-colors">
+<img alt="View 4" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmgxQa0tewITF1ViCYS_pLGIUwpjTCtXahUmzl2Z24hYzS7ItH3t29w1tU8f7A2U566fPR4NUkOJghjb6Boo5CG5o8I77-Vgrj0JCxwJbMh9WgDIpgNF4H9Th1yp-FPIiQnapTVhYDUPbRf8kq_n1ReHw6IFrvrNNTxIJ0o86aeki9YkOnurWm_jQTTSjcZVGmaClSV0WGfVTAQXNFhy5szZAuROtJ8XRe2vjWh1CIY6LM3mFQQWKO_Y_KVE-Kiz4G4HDyyNqfvA4"/>
+</div>
+</div>
+</div>
+<div class="lg:col-span-5 space-y-8">
+<div>
+<span class="text-[11px] font-bold text-primary uppercase tracking-[0.2em] mb-2 block">Premium Asset</span>
+<h1 class="text-4xl md:text-5xl font-bold text-slate-900 mb-4">Wolverine V2</h1>
+<div class="flex items-center gap-3 py-2 px-4 bg-white border border-blue-50 rounded-xl inline-flex">
+<span class="text-[10px] font-bold text-slate-400 tracking-widest">FORMAT</span>
+<span class="text-xs font-bold text-primary">STL / OBJ</span>
+</div>
+</div>
+<div class="text-slate-500 leading-relaxed text-lg">
+                        A highly detailed 1/6 scale collectible statue of Wolverine. This version 2 features a dynamic battle-worn base, interchangeable masked and unmasked portraits, and enhanced anatomical details optimized for high-resolution resin printing.
+                    </div>
+<div class="space-y-6 pt-6 border-t border-blue-100">
+<h3 class="text-xs font-bold text-slate-900 uppercase tracking-widest">GET THIS MODEL</h3>
+<div class="flex flex-wrap gap-6 items-center">
+<a class="flex items-center gap-2 group" href="#">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">shopping_bag</span>
+<span class="text-sm font-bold text-primary border-b border-primary/20 group-hover:border-primary">Etsy</span>
+</a>
+<a class="flex items-center gap-2 group" href="#">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">cloud_download</span>
+<span class="text-sm font-bold text-primary border-b border-primary/20 group-hover:border-primary">Cults3D</span>
+</a>
+<a class="flex items-center gap-2 group" href="#">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">work</span>
+<span class="text-sm font-bold text-primary border-b border-primary/20 group-hover:border-primary">Fiverr</span>
+</a>
+</div>
+<div class="space-y-4">
+<button class="w-full bg-primary text-white py-5 rounded-2xl font-bold text-base tracking-widest hover:bg-blue-700 transition-all shadow-xl shadow-blue-200 flex items-center justify-center gap-3">
+                                BUY NOW
+                                <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<div class="bg-white/50 border border-blue-100 rounded-2xl p-6 space-y-4">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-slate-400 text-sm">payments</span>
+<span class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Manual Payment Options</span>
+</div>
+<div class="grid grid-cols-1 gap-3">
+<div class="flex items-center gap-4 p-3 bg-white rounded-xl border border-blue-50">
+<div class="size-10 bg-green-50 rounded-lg flex items-center justify-center text-green-600">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+</div>
+<div>
+<p class="text-xs font-bold text-slate-900 uppercase tracking-tight">Easypaisa</p>
+<p class="text-[10px] text-slate-500">Scan QR or send to: 03XX-XXXXXXX</p>
+</div>
+</div>
+<div class="flex items-center gap-4 p-3 bg-white rounded-xl border border-blue-50">
+<div class="size-10 bg-blue-50 rounded-lg flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">account_balance</span>
+</div>
+<div>
+<p class="text-xs font-bold text-slate-900 uppercase tracking-tight">Bank Transfer</p>
+<p class="text-[10px] text-slate-500">Meezan Bank - 1234 5678 9012</p>
+</div>
+</div>
+</div>
+<p class="text-[10px] text-center text-slate-400 italic">Please share proof of payment via Instagram DM for file access.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="space-y-8">
+<div class="flex items-center justify-between">
+<h2 class="text-2xl font-bold text-slate-900">Similar Projects</h2>
+<div class="flex gap-2">
+<button class="size-10 flex items-center justify-center rounded-full border border-blue-100 bg-white text-slate-400 hover:text-primary hover:border-primary transition-all">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="size-10 flex items-center justify-center rounded-full border border-blue-100 bg-white text-slate-400 hover:text-primary hover:border-primary transition-all">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="group bg-white rounded-3xl border border-blue-50 overflow-hidden hover:shadow-xl transition-all">
+<div class="aspect-square overflow-hidden">
+<img alt="Project" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAJgB4E-Fbv-KbK-APuUv5jjoXn65ZOt9RfLupyUr7FfapgoOvDMJx9rgG0OvJN1inUDySu9wJ89LpWZMSnLIHoVGxgn0DQ4m5HvKZTSILOo9v44WVKH2ZTB3R0DBKQEE_oldzg-X-6gWXSF-1yTw2FjHB6lasr_11Qq5z6uHYWmXqLzymp2jrDATubINaB6iDOPuiDbYKsx5cQgaGrjO2NFws8x2NbU0rPL2uqS4j4CXlyMlZanhEs5bYUZl1RvRWbuBKa8bQKPk"/>
+</div>
+<div class="p-5">
+<h3 class="font-bold text-slate-900 mb-1">Elite Guard</h3>
+<p class="text-xs text-slate-500">Character Art</p>
+</div>
+</div>
+<div class="group bg-white rounded-3xl border border-blue-50 overflow-hidden hover:shadow-xl transition-all">
+<div class="aspect-square overflow-hidden">
+<img alt="Project" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsuHo0OFCqP_EDnvN0_HWy-srntSMLVngEA4HoNll2fZYGNPoa5vbeo-ZzvXKQz1YESakSNMqPqYuHfhDTE_Q8Qhuw-I3ujL_Si-TWyn96F2Rdoh7kk4bAcLPMsVlb3MBIvfKMu0c-ySnYZk1YSonB_0jAzFD4ncUptTaqfb6aixG3NKMJfD3uFI_QB_WlN5_WqIdZW12qXglb_Q5eFoKJqw1qQhH2f_BQN-QYF7U37KC7u2wke5xr3cgbk-WWyQWUU6s80OrzwAY"/>
+</div>
+<div class="p-5">
+<h3 class="font-bold text-slate-900 mb-1">Mech Knight</h3>
+<p class="text-xs text-slate-500">Tabletop</p>
+</div>
+</div>
+<div class="group bg-white rounded-3xl border border-blue-50 overflow-hidden hover:shadow-xl transition-all">
+<div class="aspect-square overflow-hidden">
+<img alt="Project" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAJgB4E-Fbv-KbK-APuUv5jjoXn65ZOt9RfLupyUr7FfapgoOvDMJx9rgG0OvJN1inUDySu9wJ89LpWZMSnLIHoVGxgn0DQ4m5HvKZTSILOo9v44WVKH2ZTB3R0DBKQEE_oldzg-X-6gWXSF-1yTw2FjHB6lasr_11Qq5z6uHYWmXqLzymp2jrDATubINaB6iDOPuiDbYKsx5cQgaGrjO2NFws8x2NbU0rPL2uqS4j4CXlyMlZanhEs5bYUZl1RvRWbuBKa8bQKPk"/>
+</div>
+<div class="p-5">
+<h3 class="font-bold text-slate-900 mb-1">Cyber Hunter</h3>
+<p class="text-xs text-slate-500">Character Art</p>
+</div>
+</div>
+<div class="group bg-white rounded-3xl border border-blue-50 overflow-hidden hover:shadow-xl transition-all">
+<div class="aspect-square overflow-hidden">
+<img alt="Project" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmgxQa0tewITF1ViCYS_pLGIUwpjTCtXahUmzl2Z24hYzS7ItH3t29w1tU8f7A2U566fPR4NUkOJghjb6Boo5CG5o8I77-Vgrj0JCxwJbMh9WgDIpgNF4H9Th1yp-FPIiQnapTVhYDUPbRf8kq_n1ReHw6IFrvrNNTxIJ0o86aeki9YkOnurWm_jQTTSjcZVGmaClSV0WGfVTAQXNFhy5szZAuROtJ8XRe2vjWh1CIY6LM3mFQQWKO_Y_KVE-Kiz4G4HDyyNqfvA4"/>
+</div>
+<div class="p-5">
+<h3 class="font-bold text-slate-900 mb-1">Dragon Bust</h3>
+<p class="text-xs text-slate-500">Tabletop</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<footer class="bg-white border-t border-blue-50 py-8 mt-auto">
+<div class="max-w-[1200px] mx-auto px-4 md:px-10 flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="flex items-center gap-2">
+<div class="size-5 text-primary">
+<svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M44 4H30.6666V17.3334H17.3334V30.6666H4V44H44V4Z" fill="currentColor"></path>
+</svg>
+</div>
+<h2 class="text-lg font-bold text-primary">Smilecrafts3d</h2>
+</div>
+<div class="flex items-center gap-6">
+<a class="text-slate-400 hover:text-primary transition-colors flex items-center gap-1.5" href="#">
+<svg class="size-5" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path></svg>
+</a>
+<a class="text-slate-400 hover:text-primary transition-colors flex items-center gap-1.5" href="#">
+<svg class="size-5" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1 .05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.04-.1z"></path></svg>
+</a>
+<a class="text-slate-400 hover:text-primary transition-colors flex items-center gap-1.5" href="#">
+<svg class="size-4" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+</a>
+</div>
+<p class="text-xs text-slate-400">© 2024 Smilecrafts3d</p>
+</div>
+</footer>
 
-    <main class="max-w-[1200px] mx-auto px-4 md:px-20 lg:px-40 py-8 relative flex-grow">
-      <nav class="flex flex-wrap gap-2 pb-6 items-center">
-        <a class="text-[#4c669a] dark:text-gray-400 text-sm font-medium hover:text-primary" href="#">Home</a>
-        <span class="text-[#4c669a] dark:text-gray-600 text-sm">/</span>
-        <a class="text-[#4c669a] dark:text-gray-400 text-sm font-medium hover:text-primary" href="#">3D Models</a>
-        <span class="text-[#4c669a] dark:text-gray-600 text-sm">/</span>
-        <span id="breadcrumb-title" class="text-primary text-sm font-semibold">Loading…</span>
-      </nav>
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12">
-        <div class="lg:col-span-7 flex flex-col gap-4">
-          <div id="main-image" class="w-full bg-white dark:bg-white/5 rounded-xl overflow-hidden aspect-[4/3] border border-[#e7ebf3] dark:border-white/10 shadow-sm bg-center bg-cover"></div>
-          <div id="thumbs" class="flex overflow-x-auto gap-3 pb-2 scrollbar-hide"></div>
-        </div>
-        <div class="lg:col-span-5">
-          <div id="meta-box" class="bg-white dark:bg-white/5 p-6 md:p-8 rounded-xl border border-[#e7ebf3] dark:border-white/10 shadow-sm sticky top-24">
-            <h1 id="asset-title" class="text-3xl font-bold text-[#0d121b] dark:text-white mb-2 leading-tight">Loading…</h1>
-            <p id="asset-author" class="text-[#4c669a] dark:text-gray-400 mb-8 font-medium">By —</p>
-            <a id="download-btn" class="w-full flex items-center justify-center gap-3 bg-primary hover:bg-primary/90 text-white font-bold py-4 rounded-lg transition-all mb-8 shadow-lg shadow-primary/20" href="#">
-              <span class="material-symbols-outlined">download</span>
-              <span id="download-text">Download</span>
-            </a>
-            <div id="meta-grid" class="grid grid-cols-2 gap-6 pt-6 border-t border-[#e7ebf3] dark:border-white/10"></div>
-          </div>
-        </div>
-      </div>
-      <section class="mb-16 max-w-3xl">
-        <h3 class="text-xl font-bold mb-4 text-[#0d121b] dark:text-white">Model Description</h3>
-        <div id="model-desc" class="text-[#4c669a] dark:text-gray-300 leading-relaxed space-y-4">Loading description…</div>
-      </section>
-      <section class="mb-20">
-        <div class="flex items-center justify-between mb-6">
-          <h3 class="text-xl font-bold text-[#0d121b] dark:text-white">More Assets</h3>
-          <a class="text-primary font-semibold text-sm hover:underline" href="#">View All</a>
-        </div>
-        <div class="relative flex items-center">
-          <div id="more-list" class="flex overflow-x-auto gap-6 pb-4 scrollbar-hide flex-1 pr-16"></div>
-          <div class="absolute right-0 top-1/2 -translate-y-6 flex items-center">
-            <button id="more-next" class="flex items-center justify-center size-12 bg-white dark:bg-background-dark border border-[#e7ebf3] dark:border-white/10 rounded-full shadow-lg text-primary hover:bg-primary hover:text-white transition-all group focus:outline-none focus:ring-2 focus:ring-primary/20">
-              <span class="material-symbols-outlined text-2xl font-bold">arrow_forward</span>
-            </button>
-          </div>
-        </div>
-      </section>
-    </main>
-    <footer class="bg-white dark:bg-white/5 border-t border-[#e7ebf3] dark:border-white/10 py-10">
-      <div class="max-w-[1200px] mx-auto px-4 md:px-20 lg:px-40 flex flex-col md:flex-row justify-between items-center gap-6">
-        <div class="flex items-center gap-3 text-primary/50">
-          <div class="size-5">
-            <svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-              <path d="M44 4H30.6666V17.3334H17.3334V30.6666H4V44H44V4Z" fill="currentColor"></path>
-            </svg>
-          </div>
-          <span class="font-bold tracking-tight">Smilecrafts3d © 2024</span>
-        </div>
-        <div class="flex gap-8">
-          <a class="text-sm text-[#4c669a] dark:text-gray-400 hover:text-primary transition-colors" href="#">Privacy</a>
-          <a class="text-sm text-[#4c669a] dark:text-gray-400 hover:text-primary transition-colors" href="#">Terms</a>
-          <a class="text-sm text-[#4c669a] dark:text-gray-400 hover:text-primary transition-colors" href="#">Support</a>
-        </div>
-      </div>
-    </footer>
+<script>
+// Dynamically load content based on URL parameters
+document.addEventListener('DOMContentLoaded', function() {
+    const params = new URLSearchParams(window.location.search);
+    const title = params.get('title');
+    const category = params.get('category');
+    const format = params.get('format');
+    
+    if (title && category && format) {
+        // Update page title
+        document.title = `${title} - Product Detail - Smilecrafts3d`;
+        
+        // Update main heading
+        const mainHeading = document.querySelector('h1');
+        if (mainHeading) mainHeading.textContent = title;
+        
+        // Update category
+        const categorySpan = document.querySelector('.text-primary.uppercase');
+        if (categorySpan) categorySpan.textContent = category;
+        
+        // Update format
+        const formatSpan = document.querySelector('.text-primary:not(.uppercase)');
+        if (formatSpan) formatSpan.textContent = format;
+        
+        // Update description based on category with more varied content
+        const description = document.querySelector('.text-slate-500.leading-relaxed');
+        if (description) {
+            const descriptions = {
+                'Character Art': `A highly detailed character model of ${title}. Features exceptional surface detail, optimized topology, and multiple pose options. Perfect for display, collection, or creative projects.`,
+                'Tabletop': `An engaging tabletop miniature featuring ${title}. Designed for gaming with balanced proportions and excellent detail retention at 28-32mm scale. Pre-supported version available.`,
+                'Decor': `A stunning decorative piece showcasing ${title}. Combines artistic design with structural integrity, ideal for home or office display. Features intricate detailing and a stable base.`,
+                'Character': `A premium character design of ${title}. Created with attention to anatomy, costume, and personality. Includes multiple file formats for maximum compatibility.`,
+                'Vehicles': `A meticulously crafted vehicle model: ${title}. Features authentic details, moving parts compatibility, and scale accuracy. Ideal for display or diorama building.`,
+                'Robotics': `An advanced robotic design featuring ${title}. Engineered with mechanical accuracy and futuristic aesthetics. Includes articulation points for poseable display.`,
+                'Drones': `A precision drone model: ${title}. Designed with aerodynamic considerations and authentic tech details. Perfect for sci-fi collections or technical displays.`,
+                'Miniatures': `A charming miniature design of ${title}. Scaled perfectly for tabletop gaming or collectible displays. Features crisp details that print beautifully at small scales.`,
+                'Premium': `An exclusive premium asset: ${title}. Features ultra-high polygon count, advanced surface details, and professional-grade topology. Includes high-res textures and multiple formats.`,
+                'Fantasy': `An enchanting fantasy design featuring ${title}. Combines mythical elements with artistic craftsmanship. Perfect for fantasy collections, gaming, or creative projects.`,
+                'Historical': `An authentic historical piece: ${title}. Researched for period accuracy with attention to costume, armor, and era-specific details. Ideal for educational displays or collections.`,
+                'Anime': `A stylized anime character: ${title}. Captures distinctive anime aesthetics with expressive features and dynamic poses. Optimized for resin printing with crisp line details.`,
+                'Mythical': `A legendary mythical design: ${title}. Brings ancient legends to life with majestic proportions and epic detailing. Features dramatic poses and symbolic elements.`,
+                'Horror': `A chilling horror design featuring ${title}. Created with atmospheric tension and unsettling details. Perfect for creating spine-tingling displays and dark collections.`,
+                'Sci-Fi': `A futuristic sci-fi model: ${title}. Features advanced technology aesthetics, sleek lines, and imaginative engineering. Ideal for science fiction enthusiasts and collectors.`,
+                'Engineering': `A technical engineering model: ${title}. Designed with mechanical precision and functional geometry. Includes accurate measurements and assembly-ready components.`,
+                'Architecture': `An architectural masterpiece: ${title}. Features structural accuracy, scale-appropriate details, and authentic design elements. Perfect for architectural visualization or model building.`,
+                'Steampunk': `A vintage steampunk creation: ${title}. Combines Victorian aesthetics with industrial machinery. Features gears, pipes, and brass-inspired details throughout.`,
+                'Sculpture': `An artistic sculpture: ${title}. Created with classical sculpting techniques translated to digital form. Features flowing forms and museum-quality aesthetics.`
+            };
+            description.textContent = descriptions[category] || `A detailed 3D model of ${title}. High-quality asset perfect for printing, rendering, or creative projects. Includes optimized geometry and clean topology.`;
+        }
+    }
+});
+</script>
 
-    <script>
-      (function(){
-        function qs(key){ const u = new URL(window.location.href); return u.searchParams.get(key); }
-        const id = qs('id');
-        function setBg(el, url){ if(!el) return; el.style.backgroundImage = `url("${url}")`; }
-        fetch('/data/assets.json')
-          .then(r=>r.json())
-          .then(list=>{
-            if(!id){ document.getElementById('asset-title').textContent = 'No asset specified'; return; }
-            const asset = list.find(a=>a.id===id);
-            if(!asset){ document.getElementById('asset-title').textContent = 'Asset not found'; return; }
-            document.getElementById('breadcrumb-title').textContent = asset.title;
-            document.getElementById('asset-title').textContent = asset.title;
-            document.getElementById('asset-author').textContent = asset.author ? ('By ' + asset.author) : 'By Smilecrafts3d';
-            setBg(document.getElementById('main-image'), asset.image);
-            // thumbnails
-            const thumbs = document.getElementById('thumbs'); thumbs.innerHTML = '';
-            const thumbsSrc = asset.thumbs && asset.thumbs.length ? asset.thumbs : [asset.image];
-            thumbsSrc.forEach(src=>{
-              const t = document.createElement('div');
-              t.className = 'flex-shrink-0 w-24 h-24 rounded-lg border border-[#e7ebf3] dark:border-white/10 overflow-hidden cursor-pointer hover:border-primary transition-colors bg-white dark:bg-white/5';
-              t.innerHTML = `<div class="w-full h-full bg-center bg-cover" style='background-image: url("${src}")'></div>`;
-              t.addEventListener('click', ()=> setBg(document.getElementById('main-image'), src));
-              thumbs.appendChild(t);
-            });
-
-            // metadata grid
-            const meta = document.getElementById('meta-grid'); meta.innerHTML = '';
-            const rows = [
-              ['Print Time', asset.printTime || '~N/A'],
-              ['Material', asset.material || '—'],
-              ['Polygons', asset.polyCount ? asset.polyCount.toLocaleString() : '—'],
-              ['Dimensions', asset.dimensions || '—']
-            ];
-            rows.forEach(r=>{
-              const el = document.createElement('div'); el.className='flex items-center gap-3';
-              el.innerHTML = `<span class="material-symbols-outlined text-primary bg-primary/10 p-2 rounded-lg">circle</span><div><p class="text-[10px] uppercase tracking-wider text-[#4c669a] dark:text-gray-500 font-bold">${r[0]}</p><p class="text-sm font-semibold text-[#0d121b] dark:text-white">${r[1]}</p></div>`;
-              meta.appendChild(el);
-            });
-
-            // description
-            document.getElementById('model-desc').innerHTML = asset.description ? `<p>${asset.description}</p>` : `<p>${asset.shortDesc || ''}</p>`;
-
-            // download
-            const dl = document.getElementById('download-btn'); dl.href = `/downloads/${asset.id}.txt`; document.getElementById('download-text').textContent = 'Download STL File';
-
-            // more assets
-            const more = document.getElementById('more-list'); more.innerHTML='';
-            list.filter(a=>a.id!==asset.id).slice(0,12).forEach(o=>{
-              const el = document.createElement('a'); el.href = `/asset.html?id=${encodeURIComponent(o.id)}`; el.className='flex-shrink-0 w-64 group cursor-pointer';
-              el.innerHTML = `<div class="aspect-square rounded-xl overflow-hidden mb-3 bg-white dark:bg-white/5 border border-[#e7ebf3] dark:border-white/10"><div class="w-full h-full bg-center bg-cover" style='background-image: url("${o.image}")'></div></div><h4 class="font-bold text-[#0d121b] dark:text-white group-hover:text-primary transition-colors">${o.title}</h4><p class="text-sm text-[#4c669a] dark:text-gray-500">${o.category}</p>`;
-              more.appendChild(el);
-            });
-
-            // next button scroll
-            document.getElementById('more-next').addEventListener('click', ()=>{ more.scrollBy({left: 300, behavior: 'smooth'}); });
-          }).catch(err=>{ console.error(err); document.getElementById('asset-title').textContent='Failed to load'; });
-      })();
-    </script>
-  </body>
-  </html>
+</body></html>

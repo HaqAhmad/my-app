@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Gallery | Smilecrafts3d</title>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#135bec',
+                        'teal-accent': '#2dd4bf',
+                        cobalt: '#1e40af',
+                        'background-light': '#f6f6f8',
+                    },
+                    fontFamily: { display: ['Manrope', 'sans-serif'] },
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Manrope', sans-serif; }
+        header nav a, header a {
+            font-family: ui-sans-serif, system-ui, sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 20px;
+            color: rgb(26, 90, 218);
+        }
+
+        /* Masonry grid */
+        .masonry {
+            columns: 3;
+            column-gap: 1.25rem;
+        }
+        @media (max-width: 1024px) { .masonry { columns: 2; } }
+        @media (max-width: 640px)  { .masonry { columns: 1; } }
+
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 1.25rem;
+        }
+
+        /* Gallery card hover */
+        .gallery-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1.5rem;
+            cursor: pointer;
+            transition: transform 0.3s cubic-bezier(.4,0,.2,1), box-shadow 0.3s;
+        }
+        .gallery-card:hover {
+            transform: translateY(-4px) scale(1.01);
+            box-shadow: 0 24px 60px rgba(19, 91, 236, 0.18);
+        }
+        .gallery-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s cubic-bezier(.4,0,.2,1);
+        }
+        .gallery-card:hover img {
+            transform: scale(1.07);
+        }
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(15,23,42,0.85) 0%, rgba(15,23,42,0) 55%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 1.5rem;
+        }
+        .gallery-card:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        /* Filter pills */
+        .filter-pill {
+            padding: 0.4rem 1.1rem;
+            border-radius: 9999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.2s;
+            letter-spacing: 0.03em;
+            background: #fff;
+            color: #475569;
+            border-color: #e2e8f0;
+        }
+        .filter-pill:hover, .filter-pill.active {
+            background: #135bec;
+            color: #fff;
+            border-color: #135bec;
+            box-shadow: 0 4px 16px rgba(19,91,236,0.2);
+        }
+
+        /* Lightbox */
+        #lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: rgba(10,15,30,0.92);
+            backdrop-filter: blur(12px);
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+        #lightbox.open { display: flex; }
+        #lightbox-img {
+            max-width: min(90vw, 900px);
+            max-height: 80vh;
+            border-radius: 1.5rem;
+            object-fit: contain;
+            box-shadow: 0 32px 80px rgba(0,0,0,0.5);
+        }
+        #lightbox-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            width: 3rem;
+            height: 3rem;
+            border-radius: 9999px;
+            background: rgba(255,255,255,0.12);
+            border: 1.5px solid rgba(255,255,255,0.2);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        #lightbox-close:hover { background: rgba(255,255,255,0.25); }
+        #lightbox-caption {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            backdrop-filter: blur(8px);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            white-space: nowrap;
+            max-width: 80vw;
+            text-align: center;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+    </style>
+</head>
+<body class="text-slate-900 min-h-screen flex flex-col" style="background: linear-gradient(180deg, #f8fbff 0%, #e8f2fe 100%);">
+
+    <!-- Header -->
+    <header class="bg-white px-10 py-4 sticky top-0 z-50 shadow-sm border-b border-blue-50">
+        <div class="max-w-[1200px] mx-auto flex items-center justify-between whitespace-nowrap">
+            <a href="/" class="flex items-center gap-2 hover:opacity-80 transition-opacity">
+                <div class="size-6 text-primary">
+                    <svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M44 4H30.6666V17.3334H17.3334V30.6666H4V44H44V4Z" fill="currentColor"></path>
+                    </svg>
+                </div>
+                <h2 class="text-xl font-bold leading-tight tracking-tight text-primary">Smilecrafts3d</h2>
+            </a>
+            <div class="hidden md:flex items-center gap-10">
+                <a class="text-sm font-medium text-slate-600 hover:text-primary transition-colors" href="/">Home</a>
+                <a class="text-sm font-medium text-slate-600 hover:text-primary transition-colors" href="/about.html">About</a>
+                <a class="text-sm font-medium text-slate-600 hover:text-primary transition-colors" href="/custom-request.html">Custom Requests</a>
+                <a class="text-sm font-medium text-slate-600 hover:text-primary transition-colors" href="/socials.html">Socials</a>
+                <a class="text-sm font-medium text-slate-600 hover:text-primary transition-colors" href="/library.html">Library</a>
+                <a class="text-sm font-bold text-primary hover:text-primary transition-colors" href="/gallery.html">Gallery</a>
+                <a href="/buy.html" class="bg-primary text-white px-6 py-2 rounded-lg text-sm font-bold hover:bg-blue-700 transition-colors shadow-lg shadow-blue-200">
+                    Buy Now
+                </a>
+            </div>
+            <button class="md:hidden flex items-center gap-2 text-slate-600" id="mobile-menu-btn">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+        </div>
+        <div class="hidden md:hidden" id="mobile-nav">
+            <div class="max-w-[1200px] mx-auto px-2 pt-2 pb-4 flex flex-col gap-2 border-t border-blue-50 mt-2">
+                <a class="text-sm font-medium text-slate-600 py-2 px-3 rounded-lg hover:bg-blue-50 hover:text-primary transition-colors" href="/">Home</a>
+                <a class="text-sm font-medium text-slate-600 py-2 px-3 rounded-lg hover:bg-blue-50 hover:text-primary transition-colors" href="/about.html">About</a>
+                <a class="text-sm font-medium text-slate-600 py-2 px-3 rounded-lg hover:bg-blue-50 hover:text-primary transition-colors" href="/custom-request.html">Custom Requests</a>
+                <a class="text-sm font-medium text-slate-600 py-2 px-3 rounded-lg hover:bg-blue-50 hover:text-primary transition-colors" href="/socials.html">Socials</a>
+                <a class="text-sm font-medium text-slate-600 py-2 px-3 rounded-lg hover:bg-blue-50 hover:text-primary transition-colors" href="/library.html">Library</a>
+                <a class="text-sm font-bold text-primary py-2 px-3 rounded-lg bg-blue-50" href="/gallery.html">Gallery</a>
+                <a href="/buy.html" class="bg-primary text-white px-4 py-2 rounded-lg text-sm font-bold hover:bg-blue-700 transition-colors text-center mt-1">Buy Now</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex flex-col gap-14 py-12 px-6 w-full max-w-[1200px] mx-auto flex-1">
+
+        <!-- Hero -->
+        <section class="text-center flex flex-col items-center gap-5 pt-4">
+            <div class="inline-flex self-center px-4 py-1.5 rounded-full bg-teal-accent/20 border border-teal-accent/30 text-teal-400 text-xs font-bold uppercase tracking-widest">
+                My Portfolio
+            </div>
+            <h1 class="text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.08] text-slate-900 max-w-3xl">
+                Crafted with <span class="text-primary">Precision</span> &amp; Passion
+            </h1>
+            <p class="text-slate-500 text-lg max-w-xl">
+                A showcase of original 3D prints, character sculpts, mechanical assemblies, and custom commissions — straight from the studio.
+            </p>
+        </section>
+
+        <!-- Filters -->
+        <section>
+            <div class="flex flex-wrap gap-3 justify-center" id="filter-bar">
+                <button class="filter-pill active" data-filter="all">All Work</button>
+                <button class="filter-pill" data-filter="characters">Characters</button>
+                <button class="filter-pill" data-filter="figurines">Figurines</button>
+                <button class="filter-pill" data-filter="vehicles">Vehicles</button>
+                <button class="filter-pill" data-filter="architecture">Architecture</button>
+                <button class="filter-pill" data-filter="engineering">Engineering</button>
+                <button class="filter-pill" data-filter="fantasy">Fantasy</button>
+                <button class="filter-pill" data-filter="decor">Decor</button>
+            </div>
+        </section>
+
+        <!-- Masonry Gallery -->
+        <section>
+            <div class="masonry" id="gallery-grid">
+
+                <!-- Characters -->
+                <div class="masonry-item gallery-card" data-category="characters" data-title="The Wolverine" data-sub="Character Art">
+                    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQjmJNhhLC1WFI-p0q4sMwnSMAVczSfgf2hyEiSjazee10_1rLatB8FpwaRwZuFW-zCu70mdg-wr1V-qTJr94BJG9GO6z3tvb5gMiXNWrkA3YjFEB-FWs2cYEjbpZtvuD0wOH5X8DSFHrhfq73l7i63Rdvt3ipFQ2EBbAF0iPAZt-m9SJ_7oXJ97KfSx-_jeeon66KhOjdJcGNdFo4RdkigBWbSOlyX9DHy6xfQCCaDnb-IJTXAxCC_tyKMGDn0tyn6_YoE7UjZBc" alt="The Wolverine" style="aspect-ratio:4/3;" loading="lazy"/>
+                    <div class="gallery-overlay">
+                        <span class="text-teal-300 text-[10px] font-bold uppercase tracking-widest mb-1">Character Art</span>
+                        <h3 class="text-white font-bold text-lg leading-tight">The Wolverine</h3>
+                    </div>
+                    <span class="absolute top-3 right-3 bg-primary text-white text-[9px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">Featured</span>
+                </div>
+
+                <!-- Figurines -->
+                <div class="masonry-item gallery-card" data-category="figurines" data-title="Cyber Hunter" data-sub="Premium Figurine">
+                    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlGtMyMJCc7Px7SVwTh2tNpncW46sQD06fEl-5i9Di1D7yC8RpuxB2XwOCuBoBFb2d-drnzuZvHuaqgjP93LMaE7-xJptRFrlQjCcMP5PqDoaFJKYW5GaorOMJVr6sI3dkxxRYR5roYg9geRRGgUsJSn7Qop86EGijRQx3aS6I0U55-vG8vLysCjba892LOUlQ-OcqarrfXdQqD0AB4466HIzQ-YxCTo-b1fJezO4VBqzn2cPy0Szlg2fxmu1NlwYSPeG5DFT3olc" alt="Cyber Hunter" style="aspect-ratio:3/4;" loading="lazy"/>
+                    <div class="gallery-overlay">
+                        <span class="text-teal-300 text-[10px] font-bold uppercase tracking-widest mb-1">Premium Figurine</span>
+                        <h3 class="text-white font-bold text-lg leading-tight">Cyber Hunter</h3>
+                    </div>
+                </div>
+
+                <!-- Engineering -->
+                <div class="masonry-item gallery-card" data-category="engineering" data-title="Gear Assembly" data-sub="Engineering">
+                    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-VoWjJD2aqY7EUt5VVR8yJEbwkPmsCZa7tcpuNNW4_95xSZGw4CYfpQKAtxjhre_h-lkmWHsdEcjiSZ5nnCn4asiilkN2yigSM2DKFm5wdAJm6WsX-TWEXV9mJ5zdHA7I9rm8HA0Na9G4ssrfafzi4MddgrFg4Lv0Bpa3waVJxac3k6MJ7rT5jLPxzWqlbA_ax5pvmuv5pA-gSqUGm1xR58yxe0PRjOtqiHCHjQo4xcJGIPxGaceRSQnUrzGECXT4mTynEsrpyPw" alt="Gear Assembly" style="aspect-ratio:4/3;" loading="lazy"/>
+                    <div class="gallery-overlay">
+                        <span class="text-teal-300 text-[10px] font-bold uppercase tracking-widest mb-1">Engineering</span>
+                        <h3 class="text-white font-bold text-lg leading-tight">Gear Assembly</h3>
+                    </div>
+                </div>
+
+                <!-- Characters -->
+                <div class="masonry-item gallery-card" data-category="characters" data-title="Retro Robot" data-sub="Tabletop Character">
+                    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDc8SZvrXGRe9iseiL1RcW-RiQwGw22C4cImFVNl0mppbIp3X2AQ5FdVHalLYSbg3vUZAGKBl2gBksunRnVUk0lD_Megg-X3ppm8Cz7j6_yyqS6Y6dJfceFhBezoqA3Ptp7fx6mnwl4A5zheCYAUpVIqAKMSYsJ5HEFg8_dRscEy4zya5Tnqu06yDjbuT3TRGmuRHpPK32oXnWp-7mMOxrY1qpLJjse11eI6eo0pMLq4JrQEAlmdrhtw-s-S3XzBFsXqfUyhg4Tt2Y" alt="Retro Robot" style="aspect-ratio:4/3;" loading="lazy"/>
+                    <div class="gallery-overlay">
+                        <span class="text-teal-300 text-[10px] font-bold uppercase tracking-widest mb-1">Tabletop Character</span>
+                        <h3 class="text-white font-bold text-lg leading-tight">Retro Robot</h3>
+                    </div>
+                </div>
+
+                <!-- Architecture -->
+                <div class="masonry-item gallery-card" data-category="architecture" data-title="Modern Villa" data-sub="Architecture">
+                    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2rtNthvlUO3g0WfQGQERVDYZlJm1Olzks0Evd1hsIvRyq4FsGsd0Etyfm45JpidJGL-h2XEIIusNzgnhytIZpV79ch_jaOC8S-rCoQtyM3du_jPTcN4ZtDINqHsui9uqT9dX0aE5oPw7wFIfxGSh7eBtVxWtgysHqa9vPiPs57sJ8J-TvPSK7NCkMiYIHMkTEE9f0fajF-ekVOGeJVNg2joQwUOQMHEmm-qCItE4JAa_CdEEST3-OJ9-CGGccg4kEWYu3uTB920Y" alt="Modern Villa" style="aspect-ratio:16/10;" loading="lazy"/>
+                    <div class="gallery-overlay">
+                        <span class="text-teal-300 text-[10px] font-bold uppercase tracking-widest mb-1">Architecture</span>
+                        <h3 class="text-white font-bold text-lg leading-tight">Modern Villa</h3>
+                    </div>
+                </div>
+
+                <!-- Decor -->
+                <div class="masonry-item gallery-card" data-category="decor" data-title="Dragon Bust" data-sub="Decorative Sculpture">
+                    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjEgzU5pHzLGvYZv6F_PU_xd_cQKiP8sHvH3_x5d8FMm3yf0TK3VgBCHbBLQe_B-Jw2L_JxCfNLJILMM7O2TaKkzaF1qNqzjxPTFBrKLgqCKP2Qgvk38dDDpS5gOSq5OaMp2yLdbS8F_G0x0AKr3c9Xc4V8-eK9jEYrXYD3_5D0yF0YwMw63MvXajg8xyJU1cFcE-32_dWOT1h6q92b9Q9hvZc_C3hQrJqBHmUvCu3f7KqPXqBHe0YPuJqLxmDt5HnPBc" alt="Dragon Bust" style="aspect-ratio:3/4;" loading="lazy"/>
+                    <div class="gallery-overlay">
+                        <span class="text-teal-300 text-[10px] font-bold uppercase tracking-widest mb-1">Decorative Sculpture</span>
+                        <h3 class="text-white font-bold text-lg leading-tight">Dragon Bust</h3>
+                    </div>
+                </div>
+
+                <!-- Fantasy -->
+                <div class="masonry-item gallery-card" data-category="fantasy" data-title="Elven Archer" data-sub="Fantasy">
+                    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxCGJhdeHpfw4nqHxeciizG1NHPp756VpoeEnXX4szdPG2r9Pxa40McwlJZWfUKDJJ3V3Yu-eEmHkHR4xsPCzVIfjAiao5Q4HGCucyk6c9IA-8sfJT2XzAV5QgN9gRji_cBZ98XuZTTGKK5p8ieoN0rcnpTH5SASDC5OfTfMOS6We-YdjxPorV_qV6w5jaTstHWifX0pwIkGDEF9zTXIWZcMxYcCEXiclfjg8YzRU8wDiIX0HCl0bf4zryldg1xnWNUcwOYVtccPQ" alt="Elven Archer" style="aspect-ratio:4/3;" loading="lazy"/>
+                    <div class="gallery-overlay">
+                        <span class="text-teal-300 text-[10px] font-bold uppercase tracking-widest mb-1">Fantasy</span>
+                        <h3 class="text-white font-bold text-lg leading-tight">Elven Archer</h3>
+                    </div>
+                </div>
+
+                <!-- Fantasy -->
+                <div class="masonry-item gallery-card" data-category="fantasy" data-title="Dark Knight" data-sub="Historical Fantasy">
+                    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfNQJ_5D3wX5UIFHi0x78rGyh8BplmjwHc3HfGbsj6yEb-04Lg1X5JR3kEBY6LvOHHLq25hlDC_p5FMy8usYad-LQUg5s7ELGyaom3YKTryorDz8sd-R5t3kXtaI8FTDkqnw_6NDwMh8tPBsd1x4k-NQ7ojB6uInti3QT03-k4Vk-PwXRHFXI5xgcUtsbD8XLgd7mkkTi-6OCWXYxSPutUeEeaGLMhdLU0dQhW8Mc8pY1WYJMXMxWVxW2F-_fBIjWjVzv-xqhxGB8" alt="Dark Knight" style="aspect-ratio:3/4;" loading="lazy"/>
+                    <div class="gallery-overlay">
+                        <span class="text-teal-300 text-[10px] font-bold uppercase tracking-widest mb-1">Historical Fantasy</span>
+                        <h3 class="text-white font-bold text-lg leading-tight">Dark Knight</h3>
+                    </div>
+                </div>
+
+                <!-- Vehicles -->
+                <div class="masonry-item gallery-card" data-category="vehicles" data-title="Vintage Car" data-sub="Vehicles">
+                    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPkKx7J5KzqSN9vQzZGGWgYzJfVjN5-J_hBzJ6h_qE1Jqd9Q0D-UhJsYP0qVzCZ7D0K8qJ-6mQq7bxLNfE4s9S0GVuZ0L7UF4VzBzZTMJ2VsOBxiEqVWcZvLqKfE8S9n0eYlK_k8h9JKwBj8cZmMn_YYO9Kz5oHzFHaSmN6qHM5Qq2X6VzD0FBxNqVs6x_7UkV5Y" alt="Vintage Car" style="aspect-ratio:16/9;" loading="lazy"/>
+                    <div class="gallery-overlay">
+                        <span class="text-teal-300 text-[10px] font-bold uppercase tracking-widest mb-1">Vehicles</span>
+                        <h3 class="text-white font-bold text-lg leading-tight">Vintage Car</h3>
+                    </div>
+                </div>
+
+                <!-- Figurines -->
+                <div class="masonry-item gallery-card" data-category="figurines" data-title="Space Knight" data-sub="Sci-Fi Figurine">
+                    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvN7xKK9QlZQR5PZDjKz5lJkSqLvN0nF6T9aKzrwK5YzCmNg5H7j7cJqXd_7xQ3VGdVzN_KzVqH9lC4K0FxC5pN0mZ1J5U0BgLxR4bj_pJ6H0lQrV0JKl5V5q7_d5j5B9m5Z0KlL2R" alt="Space Knight" style="aspect-ratio:3/4;" loading="lazy"/>
+                    <div class="gallery-overlay">
+                        <span class="text-teal-300 text-[10px] font-bold uppercase tracking-widest mb-1">Sci-Fi Figurine</span>
+                        <h3 class="text-white font-bold text-lg leading-tight">Space Knight</h3>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Empty state (hidden by default) -->
+            <div id="empty-state" class="hidden flex-col items-center gap-4 py-24 text-center">
+                <span class="material-symbols-outlined text-slate-300" style="font-size:64px;">image_search</span>
+                <p class="text-slate-400 font-semibold text-lg">No items in this category yet.</p>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="relative bg-white rounded-[3rem] p-12 md:p-16 text-center overflow-hidden border border-white/50 shadow-2xl">
+            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary via-teal-accent to-primary"></div>
+            <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full opacity-10" style="background:radial-gradient(circle,#135bec,transparent);"></div>
+            <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full opacity-10" style="background:radial-gradient(circle,#2dd4bf,transparent);"></div>
+            <div class="relative z-10 flex flex-col items-center gap-6">
+                <h2 class="text-4xl md:text-5xl font-black tracking-tight">Like What You See?</h2>
+                <p class="text-slate-600 max-w-xl text-lg">Browse the full library of downloadable assets, or commission a bespoke piece built just for you.</p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a href="/library.html" class="bg-primary text-white px-10 py-4 rounded-2xl font-black text-lg hover:shadow-2xl hover:shadow-primary/40 hover:-translate-y-1 transition-all inline-block">
+                        Browse Library
+                    </a>
+                    <a href="/custom-request.html" class="bg-white border-2 border-slate-200 px-10 py-4 rounded-2xl font-black text-lg hover:bg-slate-50 transition-all inline-block">
+                        Custom Request
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-blue-50 py-8 mt-auto">
+        <div class="max-w-[1200px] mx-auto px-4 md:px-10 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-2">
+                <div class="size-5 text-primary">
+                    <svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M44 4H30.6666V17.3334H17.3334V30.6666H4V44H44V4Z" fill="currentColor"></path>
+                    </svg>
+                </div>
+                <h2 class="text-lg font-bold text-primary">Smilecrafts3d</h2>
+            </div>
+            <div class="flex items-center gap-6">
+                <a class="text-slate-400 hover:text-primary transition-colors" href="https://instagram.com/smilecrafts3d" target="_blank">
+                    <svg class="size-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path></svg>
+                </a>
+                <a class="text-slate-400 hover:text-primary transition-colors" href="/socials.html">
+                    <span class="material-symbols-outlined text-[20px]">hub</span>
+                </a>
+            </div>
+            <p class="text-xs text-slate-400">© 2024 Smilecrafts3d</p>
+        </div>
+    </footer>
+
+    <!-- Lightbox -->
+    <div id="lightbox" role="dialog" aria-modal="true">
+        <button id="lightbox-close" aria-label="Close">
+            <span class="material-symbols-outlined">close</span>
+        </button>
+        <img id="lightbox-img" src="" alt=""/>
+        <div id="lightbox-caption"></div>
+    </div>
+
+    <script>
+        // Mobile menu
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            document.getElementById('mobile-nav').classList.toggle('hidden');
+        });
+
+        // Filter logic
+        const filterBar = document.getElementById('filter-bar');
+        const grid = document.getElementById('gallery-grid');
+        const empty = document.getElementById('empty-state');
+
+        filterBar.addEventListener('click', function(e) {
+            const pill = e.target.closest('.filter-pill');
+            if (!pill) return;
+            filterBar.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+            pill.classList.add('active');
+            const filter = pill.dataset.filter;
+            let visible = 0;
+            grid.querySelectorAll('.masonry-item').forEach(item => {
+                const match = filter === 'all' || item.dataset.category === filter;
+                item.style.display = match ? '' : 'none';
+                if (match) visible++;
+            });
+            empty.classList.toggle('hidden', visible > 0);
+            grid.style.display = visible > 0 ? '' : 'none';
+        });
+
+        // Lightbox
+        const lightbox = document.getElementById('lightbox');
+        const lbImg = document.getElementById('lightbox-img');
+        const lbCap = document.getElementById('lightbox-caption');
+
+        document.getElementById('gallery-grid').addEventListener('click', function(e) {
+            const card = e.target.closest('.gallery-card');
+            if (!card) return;
+            const img = card.querySelector('img');
+            lbImg.src = img.src;
+            lbImg.alt = img.alt;
+            lbCap.textContent = card.dataset.sub + ' — ' + card.dataset.title;
+            lightbox.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        });
+
+        document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+        lightbox.addEventListener('click', function(e) {
+            if (e.target === lightbox) closeLightbox();
+        });
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeLightbox();
+        });
+
+        function closeLightbox() {
+            lightbox.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+    </script>
+</body>
+</html>

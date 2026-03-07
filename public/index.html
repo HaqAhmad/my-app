@@ -33,25 +33,25 @@
             .hide-scrollbar::-webkit-scrollbar { display: none; }
             .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
             .card-shadow { box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05); }
+            header nav a, header a {
+                font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+                font-size: 14px;
+                font-weight: 500;
+                line-height: 20px;
+                color: rgb(26, 90, 218);
+            }
             /* Prevent card scaling from affecting other cards - use wrapper pattern */
             .card-wrapper {
                 position: relative;
                 width: 300px;
                 flex-shrink: 0;
             }
-            .card-inner {
-                transition: transform 0.3s ease, box-shadow 0.3s ease;
-                will-change: transform;
-            }
-            .card-inner:hover {
-                transform: translateY(-8px) scale(1.02);
-                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
-                z-index: 5;
-                position: relative;
+            .asset-card:hover .asset-image {
+                transform: scale(1.05);
             }
         </style>
     </head>
-    <body class="text-slate-900 min-h-screen flex flex-col">
+    <body class="text-slate-900 min-h-screen flex flex-col" style="background: linear-gradient(180deg, #f8fbff 0%, #e8f2fe 100%);">
         <header class="bg-white px-10 py-4 sticky top-0 z-50 shadow-sm border-b border-blue-50">
 <div class="max-w-[1200px] mx-auto flex items-center justify-between whitespace-nowrap">
 <a href="/" class="flex items-center gap-2 hover:opacity-80 transition-opacity">
@@ -63,11 +63,12 @@
 <h2 class="text-xl font-bold leading-tight tracking-tight text-primary">Smilecrafts3d</h2>
 </a>
 <div class="hidden md:flex items-center gap-10">
-<a class="text-sm font-medium text-slate-600 hover:text-primary transition-colors" href="/">Home</a>
+<a class="text-sm font-bold text-primary hover:text-primary transition-colors" href="/">Home</a>
 <a class="text-sm font-medium text-slate-600 hover:text-primary transition-colors" href="/about.html">About</a>
-<a class="text-sm font-medium text-slate-600 hover:text-primary transition-colors" href="/showcase.html">Custom Requests</a>
-<a class="text-sm font-medium text-slate-600 hover:text-primary transition-colors" href="#">Socials</a>
+<a class="text-sm font-medium text-slate-600 hover:text-primary transition-colors" href="/custom-request.html">Custom Requests</a>
+<a class="text-sm font-medium text-slate-600 hover:text-primary transition-colors" href="/socials.html">Socials</a>
 <a class="text-sm font-medium text-slate-600 hover:text-primary transition-colors" href="/library.html">Library</a>
+<a class="text-sm font-medium text-slate-600 hover:text-primary transition-colors" href="/gallery.html">Gallery</a>
 <a href="/buy.html" class="bg-primary text-white px-6 py-2 rounded-lg text-sm font-bold hover:bg-blue-700 transition-colors shadow-lg shadow-blue-200">
                     Buy Now
                 </a>
@@ -79,18 +80,27 @@
             <main class="flex flex-col gap-12 py-12 px-6 w-full max-w-[1440px] mx-auto">
                 <!-- Hero -->
                 <section>
-                    <div id="hero" class="flex min-h-[480px] flex-col gap-8 bg-cover bg-center bg-no-repeat rounded-3xl items-center justify-center p-12 relative overflow-hidden shadow-2xl" style="background-image: linear-gradient(rgba(15,23,42,0.4), rgba(15,23,42,0.7)), url('/screen.png');">
+                    <div id="hero" class="flex min-h-[480px] flex-col gap-8 rounded-3xl items-center justify-center p-12 relative overflow-hidden shadow-2xl" style="background: linear-gradient(135deg, #0f2b8a 0%, #135bec 45%, #0e9b87 100%);">
+                        <!-- Decorative blobs -->
+                        <div class="absolute -top-20 -left-20 w-80 h-80 rounded-full opacity-20" style="background: radial-gradient(circle, #2dd4bf, transparent);"></div>
+                        <div class="absolute -bottom-24 -right-16 w-96 h-96 rounded-full opacity-15" style="background: radial-gradient(circle, #fff, transparent);"></div>
+                        <div class="absolute top-1/2 left-1/4 w-64 h-64 rounded-full opacity-10" style="background: radial-gradient(circle, #a5f3fc, transparent);"></div>
+
                         <div class="flex flex-col gap-6 text-center max-w-3xl z-10">
-                            <div class="inline-flex self-center px-4 py-1.5 rounded-full bg-teal-accent/20 border border-teal-accent/30 text-teal-accent text-xs font-bold uppercase tracking-widest">Comprehensive 3D Asset Library</div>
-                            <h1 class="text-white text-5xl md:text-7xl font-extrabold leading-[1.05] tracking-tight">Your Ultimate 3D <span class="text-teal-accent">Toy &amp; Model</span> Resource</h1>
+                            <div class="inline-flex self-center px-4 py-1.5 rounded-full bg-white/15 border border-white/25 text-teal-200 text-xs font-bold uppercase tracking-widest">Comprehensive 3D Asset Library</div>
+                            <h1 class="text-white text-5xl md:text-7xl font-extrabold leading-[1.05] tracking-tight">Your Ultimate 3D <span class="text-teal-300">Toy &amp; Model</span> Resource</h1>
                             <p class="text-white/80 text-lg md:text-xl">A curated vault of high-fidelity 3D assets, custom sculptures, and printable files. Ready to download, print, and bring to life.</p>
                         </div>
 
-                        <div class="flex flex-wrap justify-center gap-6 z-10 w-full mt-4">
-                            <div class="relative w-full max-w-xl group">
-                                <span class="absolute left-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-slate-400">search</span>
-                                <input class="w-full h-16 pl-12 pr-6 rounded-2xl bg-white/10 backdrop-blur-xl border border-white/20 text-white placeholder:text-white/50 focus:bg-white focus:text-slate-900 focus:outline-none focus:ring-4 focus:ring-primary/20 transition-all text-lg shadow-2xl" placeholder="Search 5,000+ printable assets..." type="text" />
-                            </div>
+                        <div class="flex flex-wrap justify-center gap-4 z-10 mt-2">
+                            <a href="/library.html" class="inline-flex items-center gap-2 bg-white text-primary px-8 py-4 rounded-2xl font-black text-base hover:bg-blue-50 hover:shadow-2xl hover:-translate-y-1 transition-all shadow-xl">
+                                <span class="material-symbols-outlined text-[20px]">grid_view</span>
+                                Browse Library
+                            </a>
+                            <a href="/custom-request.html" class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/30 text-white px-8 py-4 rounded-2xl font-black text-base hover:bg-white/20 hover:-translate-y-1 transition-all">
+                                <span class="material-symbols-outlined text-[20px]">draw</span>
+                                Custom Request
+                            </a>
                         </div>
                     </div>
 
@@ -108,165 +118,157 @@
                         <button type="button" data-scroll-target="slider-1" data-direction="left" class="scroll-chevron absolute -left-6 top-1/2 -translate-y-1/2 w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center shadow-xl hover:scale-110 transition-transform hidden lg:flex z-10">
                             <span class="material-symbols-outlined">chevron_left</span>
                         </button>
-                        <div id="slider-1" class="flex overflow-x-auto gap-2 hide-scrollbar pb-4 pt-4 px-2 snap-x w-full">
+                        <div id="slider-1" class="flex overflow-x-auto gap-2 hide-scrollbar pb-4 pt-4 snap-x w-full">
                             <div class="card-wrapper snap-start">
-                                <div class="card-inner bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden">
-                                <div class="relative h-64 bg-slate-200">
-                                    <img alt="The Wolverine" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQjmJNhhLC1WFI-p0q4sMwnSMAVczSfgf2hyEiSjazee10_1rLatB8FpwaRwZuFW-zCu70mdg-wr1V-qTJr94BJG9GO6z3tvb5gMiXNWrkA3YjFEB-FWs2cYEjbpZtvuD0wOH5X8DSFHrhfq73l7i63Rdvt3ipFQ2EBbAF0iPAZt-m9SJ_7oXJ97KfSx-_jeeon66KhOjdJcGNdFo4RdkigBWbSOlyX9DHy6xfQCCaDnb-IJTXAxCC_tyKMGDn0tyn6_YoE7UjZBc" />
+                                <div class="asset-card group bg-white rounded-[2rem] border border-blue-50 overflow-hidden hover:shadow-2xl hover:shadow-blue-200/40 transition-all duration-300">
+                                <div class="aspect-[4/3] overflow-hidden bg-slate-100 relative">
+                                    <img alt="The Wolverine" class="asset-image w-full h-full object-cover transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQjmJNhhLC1WFI-p0q4sMwnSMAVczSfgf2hyEiSjazee10_1rLatB8FpwaRwZuFW-zCu70mdg-wr1V-qTJr94BJG9GO6z3tvb5gMiXNWrkA3YjFEB-FWs2cYEjbpZtvuD0wOH5X8DSFHrhfq73l7i63Rdvt3ipFQ2EBbAF0iPAZt-m9SJ_7oXJ97KfSx-_jeeon66KhOjdJcGNdFo4RdkigBWbSOlyX9DHy6xfQCCaDnb-IJTXAxCC_tyKMGDn0tyn6_YoE7UjZBc" />
                                     <span class="absolute top-4 right-4 bg-primary text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">Featured</span>
                                 </div>
                                 <div class="p-6">
-                                    <span class="text-[10px] font-bold text-primary uppercase tracking-wider mb-1 block">Character Art</span>
-                                    <h3 class="text-xl font-bold mb-4 dark:text-white">The Wolverine</h3>
-                                    <div class="flex items-center justify-between">
-                                        <div>
-                                            <span class="text-[10px] text-slate-400 font-bold uppercase block">Format</span>
-                                            <span class="text-sm font-bold text-slate-700 dark:text-slate-300">STL / OBJ</span>
-                                        </div>
-                                        <button class="bg-primary hover:bg-cobalt text-white px-5 py-2.5 rounded-xl flex items-center gap-2 text-sm font-bold transition-all shadow-lg active:scale-95">
-                                            <span class="material-symbols-outlined text-sm">download</span> DOWNLOAD
-                                        </button>
+                                    <span class="text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-1 block">Character Art</span>
+                                    <h3 class="text-xl font-bold text-slate-900 mb-2">The Wolverine</h3>
+                                    <div class="flex items-center gap-2 mb-6">
+                                        <span class="text-[10px] font-bold text-slate-400 tracking-wider">FORMAT</span>
+                                        <span class="text-[10px] font-bold text-slate-600 bg-slate-50 px-2 py-0.5 rounded">STL / OBJ</span>
                                     </div>
+                                    <button class="w-full flex items-center justify-center gap-2 bg-primary text-white py-4 rounded-xl font-bold text-[11px] tracking-widest hover:bg-blue-700 transition-colors shadow-lg shadow-blue-100 uppercase">
+                                        <span class="material-symbols-outlined text-[18px]">visibility</span>
+                                        VIEW DETAILS
+                                    </button>
                                 </div>
                             </div>
                         </div>
                             <div class="card-wrapper snap-start">
-                                <div class="card-inner bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden">
-                                <div class="relative h-64 bg-slate-200">
-                                    <img alt="Retro Robot" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDc8SZvrXGRe9iseiL1RcW-RiQwGw22C4cImFVNl0mppbIp3X2AQ5FdVHalLYSbg3vUZAGKBl2gBksunRnVUk0lD_Megg-X3ppm8Cz7j6_yyqS6Y6dJfceFhBezoqA3Ptp7fx6mnwl4A5zheCYAUpVIqAKMSYsJ5HEFg8_dRscEy4zya5Tnqu06yDjbuT3TRGmuRHpPK32oXnWp-7mMOxrY1qpLJjse11eI6eo0pMLq4JrQEAlmdrhtw-s-S3XzBFsXqfUyhg4Tt2Y" />
+                                <div class="asset-card group bg-white rounded-[2rem] border border-blue-50 overflow-hidden hover:shadow-2xl hover:shadow-blue-200/40 transition-all duration-300">
+                                <div class="aspect-[4/3] overflow-hidden bg-slate-100">
+                                    <img alt="Retro Robot" class="asset-image w-full h-full object-cover transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDc8SZvrXGRe9iseiL1RcW-RiQwGw22C4cImFVNl0mppbIp3X2AQ5FdVHalLYSbg3vUZAGKBl2gBksunRnVUk0lD_Megg-X3ppm8Cz7j6_yyqS6Y6dJfceFhBezoqA3Ptp7fx6mnwl4A5zheCYAUpVIqAKMSYsJ5HEFg8_dRscEy4zya5Tnqu06yDjbuT3TRGmuRHpPK32oXnWp-7mMOxrY1qpLJjse11eI6eo0pMLq4JrQEAlmdrhtw-s-S3XzBFsXqfUyhg4Tt2Y" />
                                 </div>
                                 <div class="p-6">
-                                    <span class="text-[10px] font-bold text-primary uppercase tracking-wider mb-1 block">Tabletop</span>
-                                    <h3 class="text-xl font-bold mb-4 dark:text-white">Retro Robot</h3>
-                                    <div class="flex items-center justify-between">
-                                        <div>
-                                            <span class="text-[10px] text-slate-400 font-bold uppercase block">Format</span>
-                                            <span class="text-sm font-bold text-slate-700 dark:text-slate-300">STL</span>
-                                        </div>
-                                        <button class="bg-primary hover:bg-cobalt text-white px-5 py-2.5 rounded-xl flex items-center gap-2 text-sm font-bold transition-all shadow-lg active:scale-95">
-                                            <span class="material-symbols-outlined text-sm">download</span> DOWNLOAD
-                                        </button>
+                                    <span class="text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-1 block">Tabletop</span>
+                                    <h3 class="text-xl font-bold text-slate-900 mb-2">Retro Robot</h3>
+                                    <div class="flex items-center gap-2 mb-6">
+                                        <span class="text-[10px] font-bold text-slate-400 tracking-wider">FORMAT</span>
+                                        <span class="text-[10px] font-bold text-slate-600 bg-slate-50 px-2 py-0.5 rounded">STL</span>
                                     </div>
+                                    <button class="w-full flex items-center justify-center gap-2 bg-primary text-white py-4 rounded-xl font-bold text-[11px] tracking-widest hover:bg-blue-700 transition-colors shadow-lg shadow-blue-100 uppercase">
+                                        <span class="material-symbols-outlined text-[18px]">visibility</span>
+                                        VIEW DETAILS
+                                    </button>
                                 </div>
                             </div>
                         </div>
                             <div class="card-wrapper snap-start">
-                                <div class="card-inner bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden">
-                                <div class="relative h-64 bg-slate-200">
-                                    <img alt="Dragon Bust" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjEgzU5pHzLGvYZv6F_PU_xd_cQKiP8sHvH3_x5d8FMm3yf0TK3VgBCHbBLQe_B-Jw2L_JxCfNLJILMM7O2TaKkzaF1qNqzjxPTFBrKLgqCKP2Qgvk38dDDpS5gOSq5OaMp2yLdbS8F_G0x0AKr3c9Xc4V8-eK9jEYrXYD3_5D0yF0YwMw63MvXajg8xyJU1cFcE-32_dWOT1h6q92b9Q9hvZc_C3hQrJqBHmUvCu3f7KqPXqBHe0YPuJqLxmDt5HnPBc" />
+                                <div class="asset-card group bg-white rounded-[2rem] border border-blue-50 overflow-hidden hover:shadow-2xl hover:shadow-blue-200/40 transition-all duration-300">
+                                <div class="aspect-[4/3] overflow-hidden bg-slate-100">
+                                    <img alt="Dragon Bust" class="asset-image w-full h-full object-cover transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjEgzU5pHzLGvYZv6F_PU_xd_cQKiP8sHvH3_x5d8FMm3yf0TK3VgBCHbBLQe_B-Jw2L_JxCfNLJILMM7O2TaKkzaF1qNqzjxPTFBrKLgqCKP2Qgvk38dDDpS5gOSq5OaMp2yLdbS8F_G0x0AKr3c9Xc4V8-eK9jEYrXYD3_5D0yF0YwMw63MvXajg8xyJU1cFcE-32_dWOT1h6q92b9Q9hvZc_C3hQrJqBHmUvCu3f7KqPXqBHe0YPuJqLxmDt5HnPBc" />
                                 </div>
                                 <div class="p-6">
-                                    <span class="text-[10px] font-bold text-primary uppercase tracking-wider mb-1 block">Decor</span>
-                                    <h3 class="text-xl font-bold mb-4 dark:text-white">Dragon Bust</h3>
-                                    <div class="flex items-center justify-between">
-                                        <div>
-                                            <span class="text-[10px] text-slate-400 font-bold uppercase block">Format</span>
-                                            <span class="text-sm font-bold text-slate-700 dark:text-slate-300">OBJ</span>
-                                        </div>
-                                        <button class="bg-primary hover:bg-cobalt text-white px-5 py-2.5 rounded-xl flex items-center gap-2 text-sm font-bold transition-all shadow-lg active:scale-95">
-                                            <span class="material-symbols-outlined text-sm">download</span> DOWNLOAD
-                                        </button>
+                                    <span class="text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-1 block">Decor</span>
+                                    <h3 class="text-xl font-bold text-slate-900 mb-2">Dragon Bust</h3>
+                                    <div class="flex items-center gap-2 mb-6">
+                                        <span class="text-[10px] font-bold text-slate-400 tracking-wider">FORMAT</span>
+                                        <span class="text-[10px] font-bold text-slate-600 bg-slate-50 px-2 py-0.5 rounded">OBJ</span>
                                     </div>
+                                    <button class="w-full flex items-center justify-center gap-2 bg-primary text-white py-4 rounded-xl font-bold text-[11px] tracking-widest hover:bg-blue-700 transition-colors shadow-lg shadow-blue-100 uppercase">
+                                        <span class="material-symbols-outlined text-[18px]">visibility</span>
+                                        VIEW DETAILS
+                                    </button>
                                 </div>
                             </div>
                         </div>
                             <div class="card-wrapper snap-start">
-                                <div class="card-inner bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden">
-                                <div class="relative h-64 bg-slate-200">
-                                    <img alt="Space Suit" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPkKx7J5KzqSN9vQzZGGWgYzJfVjN5-J_hBzJ6h_qE1Jqd9Q0D-UhJsYP0qVzCZ7D0K8qJ-6mQq7bxLNfE4s9S0GVuZ0L7UF4VzBzZTMJ2VsOBxiEqVWcZvLqKfE8S9n0eYlK_k8h9JKwBj8cZmMn_YYO9Kz5oHzFHaSmN6qHM5Qq2X6VzD0FBxNqVs6x_7UkV5Y" />
+                                <div class="asset-card group bg-white rounded-[2rem] border border-blue-50 overflow-hidden hover:shadow-2xl hover:shadow-blue-200/40 transition-all duration-300">
+                                <div class="aspect-[4/3] overflow-hidden bg-slate-100">
+                                    <img alt="Space Suit" class="asset-image w-full h-full object-cover transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPkKx7J5KzqSN9vQzZGGWgYzJfVjN5-J_hBzJ6h_qE1Jqd9Q0D-UhJsYP0qVzCZ7D0K8qJ-6mQq7bxLNfE4s9S0GVuZ0L7UF4VzBzZTMJ2VsOBxiEqVWcZvLqKfE8S9n0eYlK_k8h9JKwBj8cZmMn_YYO9Kz5oHzFHaSmN6qHM5Qq2X6VzD0FBxNqVs6x_7UkV5Y" />
                                 </div>
                                 <div class="p-6">
-                                    <span class="text-[10px] font-bold text-primary uppercase tracking-wider mb-1 block">Character</span>
-                                    <h3 class="text-xl font-bold mb-4 dark:text-white">Space Suit</h3>
-                                    <div class="flex items-center justify-between">
-                                        <div>
-                                            <span class="text-[10px] text-slate-400 font-bold uppercase block">Format</span>
-                                            <span class="text-sm font-bold text-slate-700 dark:text-slate-300">STL</span>
-                                        </div>
-                                        <button class="bg-primary hover:bg-cobalt text-white px-5 py-2.5 rounded-xl flex items-center gap-2 text-sm font-bold transition-all shadow-lg active:scale-95">
-                                            <span class="material-symbols-outlined text-sm">download</span> DOWNLOAD
-                                        </button>
+                                    <span class="text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-1 block">Character</span>
+                                    <h3 class="text-xl font-bold text-slate-900 mb-2">Space Suit</h3>
+                                    <div class="flex items-center gap-2 mb-6">
+                                        <span class="text-[10px] font-bold text-slate-400 tracking-wider">FORMAT</span>
+                                        <span class="text-[10px] font-bold text-slate-600 bg-slate-50 px-2 py-0.5 rounded">STL</span>
                                     </div>
+                                    <button class="w-full flex items-center justify-center gap-2 bg-primary text-white py-4 rounded-xl font-bold text-[11px] tracking-widest hover:bg-blue-700 transition-colors shadow-lg shadow-blue-100 uppercase">
+                                        <span class="material-symbols-outlined text-[18px]">visibility</span>
+                                        VIEW DETAILS
+                                    </button>
                                 </div>
                             </div>
                         </div>
                             <div class="card-wrapper snap-start">
-                                <div class="card-inner bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden">
-                                <div class="relative h-64 bg-slate-200">
-                                    <img alt="Vintage Car" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvN7xKK9QlZQR5PZDjKz5lJkSqLvN0nF6T9aKzrwK5YzCmNg5H7j7cJqXd_7xQ3VGdVzN_KzVqH9lC4K0FxC5pN0mZ1J5U0BgLxR4bj_pJ6H0lQrV0JKl5V5q7_d5j5B9m5Z0KlL2R" />
+                                <div class="asset-card group bg-white rounded-[2rem] border border-blue-50 overflow-hidden hover:shadow-2xl hover:shadow-blue-200/40 transition-all duration-300">
+                                <div class="aspect-[4/3] overflow-hidden bg-slate-100">
+                                    <img alt="Vintage Car" class="asset-image w-full h-full object-cover transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvN7xKK9QlZQR5PZDjKz5lJkSqLvN0nF6T9aKzrwK5YzCmNg5H7j7cJqXd_7xQ3VGdVzN_KzVqH9lC4K0FxC5pN0mZ1J5U0BgLxR4bj_pJ6H0lQrV0JKl5V5q7_d5j5B9m5Z0KlL2R" />
                                 </div>
                                 <div class="p-6">
-                                    <span class="text-[10px] font-bold text-primary uppercase tracking-wider mb-1 block">Vehicles</span>
-                                    <h3 class="text-xl font-bold mb-4 dark:text-white">Vintage Car</h3>
-                                    <div class="flex items-center justify-between">
-                                        <div>
-                                            <span class="text-[10px] text-slate-400 font-bold uppercase block">Format</span>
-                                            <span class="text-sm font-bold text-slate-700 dark:text-slate-300">FBX / OBJ</span>
-                                        </div>
-                                        <button class="bg-primary hover:bg-cobalt text-white px-5 py-2.5 rounded-xl flex items-center gap-2 text-sm font-bold transition-all shadow-lg active:scale-95">
-                                            <span class="material-symbols-outlined text-sm">download</span> DOWNLOAD
-                                        </button>
+                                    <span class="text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-1 block">Vehicles</span>
+                                    <h3 class="text-xl font-bold text-slate-900 mb-2">Vintage Car</h3>
+                                    <div class="flex items-center gap-2 mb-6">
+                                        <span class="text-[10px] font-bold text-slate-400 tracking-wider">FORMAT</span>
+                                        <span class="text-[10px] font-bold text-slate-600 bg-slate-50 px-2 py-0.5 rounded">FBX / OBJ</span>
                                     </div>
+                                    <button class="w-full flex items-center justify-center gap-2 bg-primary text-white py-4 rounded-xl font-bold text-[11px] tracking-widest hover:bg-blue-700 transition-colors shadow-lg shadow-blue-100 uppercase">
+                                        <span class="material-symbols-outlined text-[18px]">visibility</span>
+                                        VIEW DETAILS
+                                    </button>
                                 </div>
                             </div>
                         </div>
                             <div class="card-wrapper snap-start">
-                                <div class="card-inner bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden">
-                                <div class="relative h-64 bg-slate-200">
-                                    <img alt="Mech Head" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1L2M3N4O5P6Q7R8S9T0U1V2W3X4Y5Z6A7B8C9D0E1F2G3H4I5J6K7" />
+                                <div class="asset-card group bg-white rounded-[2rem] border border-blue-50 overflow-hidden hover:shadow-2xl hover:shadow-blue-200/40 transition-all duration-300">
+                                <div class="aspect-[4/3] overflow-hidden bg-slate-100">
+                                    <img alt="Mech Head" class="asset-image w-full h-full object-cover transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1L2M3N4O5P6Q7R8S9T0U1V2W3X4Y5Z6A7B8C9D0E1F2G3H4I5J6K7" />
                                 </div>
                                 <div class="p-6">
-                                    <span class="text-[10px] font-bold text-primary uppercase tracking-wider mb-1 block">Robotics</span>
-                                    <h3 class="text-xl font-bold mb-4 dark:text-white">Mech Head</h3>
-                                    <div class="flex items-center justify-between">
-                                        <div>
-                                            <span class="text-[10px] text-slate-400 font-bold uppercase block">Format</span>
-                                            <span class="text-sm font-bold text-slate-700 dark:text-slate-300">STL / FBX</span>
-                                        </div>
-                                        <button class="bg-primary hover:bg-cobalt text-white px-5 py-2.5 rounded-xl flex items-center gap-2 text-sm font-bold transition-all shadow-lg active:scale-95">
-                                            <span class="material-symbols-outlined text-sm">download</span> DOWNLOAD
-                                        </button>
+                                    <span class="text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-1 block">Robotics</span>
+                                    <h3 class="text-xl font-bold text-slate-900 mb-2">Mech Head</h3>
+                                    <div class="flex items-center gap-2 mb-6">
+                                        <span class="text-[10px] font-bold text-slate-400 tracking-wider">FORMAT</span>
+                                        <span class="text-[10px] font-bold text-slate-600 bg-slate-50 px-2 py-0.5 rounded">STL / FBX</span>
                                     </div>
+                                    <button class="w-full flex items-center justify-center gap-2 bg-primary text-white py-4 rounded-xl font-bold text-[11px] tracking-widest hover:bg-blue-700 transition-colors shadow-lg shadow-blue-100 uppercase">
+                                        <span class="material-symbols-outlined text-[18px]">visibility</span>
+                                        VIEW DETAILS
+                                    </button>
                                 </div>
                             </div>
                         </div>
                             <div class="card-wrapper snap-start">
-                                <div class="card-inner bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden">
-                                <div class="relative h-64 bg-slate-200">
-                                    <img alt="Mini Drone" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8L9M0N1O2P3Q4R5S6T7U8V9W0X1Y2Z3A4B5C6D7E8F9G0H1I2J3K4" />
+                                <div class="asset-card group bg-white rounded-[2rem] border border-blue-50 overflow-hidden hover:shadow-2xl hover:shadow-blue-200/40 transition-all duration-300">
+                                <div class="aspect-[4/3] overflow-hidden bg-slate-100">
+                                    <img alt="Mini Drone" class="asset-image w-full h-full object-cover transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8L9M0N1O2P3Q4R5S6T7U8V9W0X1Y2Z3A4B5C6D7E8F9G0H1I2J3K4" />
                                 </div>
                                 <div class="p-6">
-                                    <span class="text-[10px] font-bold text-primary uppercase tracking-wider mb-1 block">Drones</span>
-                                    <h3 class="text-xl font-bold mb-4 dark:text-white">Mini Drone</h3>
-                                    <div class="flex items-center justify-between">
-                                        <div>
-                                            <span class="text-[10px] text-slate-400 font-bold uppercase block">Format</span>
-                                            <span class="text-sm font-bold text-slate-700 dark:text-slate-300">STEP / STL</span>
-                                        </div>
-                                        <button class="bg-primary hover:bg-cobalt text-white px-5 py-2.5 rounded-xl flex items-center gap-2 text-sm font-bold transition-all shadow-lg active:scale-95">
-                                            <span class="material-symbols-outlined text-sm">download</span> DOWNLOAD
-                                        </button>
+                                    <span class="text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-1 block">Drones</span>
+                                    <h3 class="text-xl font-bold text-slate-900 mb-2">Mini Drone</h3>
+                                    <div class="flex items-center gap-2 mb-6">
+                                        <span class="text-[10px] font-bold text-slate-400 tracking-wider">FORMAT</span>
+                                        <span class="text-[10px] font-bold text-slate-600 bg-slate-50 px-2 py-0.5 rounded">STEP / STL</span>
                                     </div>
+                                    <button class="w-full flex items-center justify-center gap-2 bg-primary text-white py-4 rounded-xl font-bold text-[11px] tracking-widest hover:bg-blue-700 transition-colors shadow-lg shadow-blue-100 uppercase">
+                                        <span class="material-symbols-outlined text-[18px]">visibility</span>
+                                        VIEW DETAILS
+                                    </button>
                                 </div>
                             </div>
                         </div>
                             <div class="card-wrapper snap-start">
-                                <div class="card-inner bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden">
-                                <div class="relative h-64 bg-slate-200">
-                                    <img alt="Fairy House" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuE2L3M4N5O6P7Q8R9S0T1U2V3W4X5Y6Z7A8B9C0D1E2F3G4H5I6J7K8" />
+                                <div class="asset-card group bg-white rounded-[2rem] border border-blue-50 overflow-hidden hover:shadow-2xl hover:shadow-blue-200/40 transition-all duration-300">
+                                <div class="aspect-[4/3] overflow-hidden bg-slate-100">
+                                    <img alt="Fairy House" class="asset-image w-full h-full object-cover transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuE2L3M4N5O6P7Q8R9S0T1U2V3W4X5Y6Z7A8B9C0D1E2F3G4H5I6J7K8" />
                                 </div>
                                 <div class="p-6">
-                                    <span class="text-[10px] font-bold text-primary uppercase tracking-wider mb-1 block">Miniatures</span>
-                                    <h3 class="text-xl font-bold mb-4 dark:text-white">Fairy House</h3>
-                                    <div class="flex items-center justify-between">
-                                        <div>
-                                            <span class="text-[10px] text-slate-400 font-bold uppercase block">Format</span>
-                                            <span class="text-sm font-bold text-slate-700 dark:text-slate-300">OBJ / STL</span>
-                                        </div>
-                                        <button class="bg-primary hover:bg-cobalt text-white px-5 py-2.5 rounded-xl flex items-center gap-2 text-sm font-bold transition-all shadow-lg active:scale-95">
-                                            <span class="material-symbols-outlined text-sm">download</span> DOWNLOAD
-                                        </button>
+                                    <span class="text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-1 block">Miniatures</span>
+                                    <h3 class="text-xl font-bold text-slate-900 mb-2">Fairy House</h3>
+                                    <div class="flex items-center gap-2 mb-6">
+                                        <span class="text-[10px] font-bold text-slate-400 tracking-wider">FORMAT</span>
+                                        <span class="text-[10px] font-bold text-slate-600 bg-slate-50 px-2 py-0.5 rounded">OBJ / STL</span>
                                     </div>
+                                    <button class="w-full flex items-center justify-center gap-2 bg-primary text-white py-4 rounded-xl font-bold text-[11px] tracking-widest hover:bg-blue-700 transition-colors shadow-lg shadow-blue-100 uppercase">
+                                        <span class="material-symbols-outlined text-[18px]">visibility</span>
+                                        VIEW DETAILS
+                                    </button>
                                 </div>
                             </div>
                         </div>
@@ -291,164 +293,156 @@
                         <button type="button" data-scroll-target="slider-2" data-direction="left" class="scroll-chevron absolute -left-6 top-1/2 -translate-y-1/2 w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center shadow-xl hover:scale-110 transition-transform hidden lg:flex z-10">
                             <span class="material-symbols-outlined">chevron_left</span>
                         </button>
-                        <div id="slider-2" class="flex overflow-x-auto gap-2 hide-scrollbar pb-4 pt-4 px-2 snap-x w-full">
+                        <div id="slider-2" class="flex overflow-x-auto gap-2 hide-scrollbar pb-4 pt-4 snap-x w-full">
                             <div class="card-wrapper snap-start">
-                                <div class="card-inner bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden">
-                                <div class="relative h-64 bg-slate-200">
-                                    <img alt="Cyberpunk Figurine" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlGtMyMJCc7Px7SVwTh2tNpncW46sQD06fEl-5i9Di1D7yC8RpuxB2XwOCuBoBFb2d-drnzuZvHuaqgjP93LMaE7-xJptRFrlQjCcMP5PqDoaFJKYW5GaorOMJVr6sI3dkxxRYR5roYg9geRRGgUsJSn7Qop86EGijRQx3aS6I0U55-vG8vLysCjba892LOUlQ-OcqarrfXdQqD0AB4466HIzQ-YxCTo-b1fJezO4VBqzn2cPy0Szlg2fxmu1NlwYSPeG5DFT3olc" />
+                                <div class="asset-card group bg-white rounded-[2rem] border border-blue-50 overflow-hidden hover:shadow-2xl hover:shadow-blue-200/40 transition-all duration-300">
+                                <div class="aspect-[4/3] overflow-hidden bg-slate-100">
+                                    <img alt="Cyberpunk Figurine" class="asset-image w-full h-full object-cover transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlGtMyMJCc7Px7SVwTh2tNpncW46sQD06fEl-5i9Di1D7yC8RpuxB2XwOCuBoBFb2d-drnzuZvHuaqgjP93LMaE7-xJptRFrlQjCcMP5PqDoaFJKYW5GaorOMJVr6sI3dkxxRYR5roYg9geRRGgUsJSn7Qop86EGijRQx3aS6I0U55-vG8vLysCjba892LOUlQ-OcqarrfXdQqD0AB4466HIzQ-YxCTo-b1fJezO4VBqzn2cPy0Szlg2fxmu1NlwYSPeG5DFT3olc" />
                                 </div>
                                 <div class="p-6">
-                                    <span class="text-[10px] font-bold text-primary uppercase tracking-wider mb-1 block">Premium</span>
-                                    <h3 class="text-xl font-bold mb-4 dark:text-white">Cyber Hunter</h3>
-                                    <div class="flex items-center justify-between">
-                                        <div>
-                                            <span class="text-[10px] text-slate-400 font-bold uppercase block">Format</span>
-                                            <span class="text-sm font-bold text-slate-700 dark:text-slate-300">STL High Poly</span>
-                                        </div>
-                                        <button class="bg-primary hover:bg-cobalt text-white px-5 py-2.5 rounded-xl flex items-center gap-2 text-sm font-bold transition-all shadow-lg active:scale-95">
-                                            <span class="material-symbols-outlined text-sm">download</span> DOWNLOAD
-                                        </button>
+                                    <span class="text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-1 block">Premium</span>
+                                    <h3 class="text-xl font-bold text-slate-900 mb-2">Cyber Hunter</h3>
+                                    <div class="flex items-center gap-2 mb-6">
+                                        <span class="text-[10px] font-bold text-slate-400 tracking-wider">FORMAT</span>
+                                        <span class="text-[10px] font-bold text-slate-600 bg-slate-50 px-2 py-0.5 rounded">STL High Poly</span>
                                     </div>
+                                    <button class="w-full flex items-center justify-center gap-2 bg-primary text-white py-4 rounded-xl font-bold text-[11px] tracking-widest hover:bg-blue-700 transition-colors shadow-lg shadow-blue-100 uppercase">
+                                        <span class="material-symbols-outlined text-[18px]">visibility</span>
+                                        VIEW DETAILS
+                                    </button>
                                 </div>
                             </div>
                         </div>
                             <div class="card-wrapper snap-start">
-                                <div class="card-inner bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden">
-                                <div class="relative h-64 bg-slate-200">
-                                    <img alt="Mythical Warrior" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxCGJhdeHpfw4nqHxeciizG1NHPp756VpoeEnXX4szdPG2r9Pxa40McwlJZWfUKDJJ3V3Yu-eEmHkHR4xsPCzVIfjAiao5Q4HGCucyk6c9IA-8sfJT2XzAV5QgN9gRji_cBZ98XuZTTGKK5p8ieoN0rcnpTH5SASDC5OfTfMOS6We-YdjxPorV_qV6w5jaTstHWifX0pwIkGDEF9zTXIWZcMxYcCEXiclfjg8YzRU8wDiIX0HCl0bf4zryldg1xnWNUcwOYVtccPQ" />
+                                <div class="asset-card group bg-white rounded-[2rem] border border-blue-50 overflow-hidden hover:shadow-2xl hover:shadow-blue-200/40 transition-all duration-300">
+                                <div class="aspect-[4/3] overflow-hidden bg-slate-100">
+                                    <img alt="Mythical Warrior" class="asset-image w-full h-full object-cover transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxCGJhdeHpfw4nqHxeciizG1NHPp756VpoeEnXX4szdPG2r9Pxa40McwlJZWfUKDJJ3V3Yu-eEmHkHR4xsPCzVIfjAiao5Q4HGCucyk6c9IA-8sfJT2XzAV5QgN9gRji_cBZ98XuZTTGKK5p8ieoN0rcnpTH5SASDC5OfTfMOS6We-YdjxPorV_qV6w5jaTstHWifX0pwIkGDEF9zTXIWZcMxYcCEXiclfjg8YzRU8wDiIX0HCl0bf4zryldg1xnWNUcwOYVtccPQ" />
                                 </div>
                                 <div class="p-6">
-                                    <span class="text-[10px] font-bold text-primary uppercase tracking-wider mb-1 block">Fantasy</span>
-                                    <h3 class="text-xl font-bold mb-4 dark:text-white">Elven Archer</h3>
-                                    <div class="flex items-center justify-between">
-                                        <div>
-                                            <span class="text-[10px] text-slate-400 font-bold uppercase block">Format</span>
-                                            <span class="text-sm font-bold text-slate-700 dark:text-slate-300">STL</span>
-                                        </div>
-                                        <button class="bg-primary hover:bg-cobalt text-white px-5 py-2.5 rounded-xl flex items-center gap-2 text-sm font-bold transition-all shadow-lg active:scale-95">
-                                            <span class="material-symbols-outlined text-sm">download</span> DOWNLOAD
-                                        </button>
+                                    <span class="text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-1 block">Fantasy</span>
+                                    <h3 class="text-xl font-bold text-slate-900 mb-2">Elven Archer</h3>
+                                    <div class="flex items-center gap-2 mb-6">
+                                        <span class="text-[10px] font-bold text-slate-400 tracking-wider">FORMAT</span>
+                                        <span class="text-[10px] font-bold text-slate-600 bg-slate-50 px-2 py-0.5 rounded">STL</span>
                                     </div>
+                                    <button class="w-full flex items-center justify-center gap-2 bg-primary text-white py-4 rounded-xl font-bold text-[11px] tracking-widest hover:bg-blue-700 transition-colors shadow-lg shadow-blue-100 uppercase">
+                                        <span class="material-symbols-outlined text-[18px]">visibility</span>
+                                        VIEW DETAILS
+                                    </button>
                                 </div>
                             </div>
                         </div>
                             <div class="card-wrapper snap-start">
-                                <div class="card-inner bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden">
-                                <div class="relative h-64 bg-slate-200">
-                                    <img alt="Knight Statue" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfNQJ_5D3wX5UIFHi0x78rGyh8BplmjwHc3HfGbsj6yEb-04Lg1X5JR3kEBY6LvOHHLq25hlDC_p5FMy8usYad-LQUg5s7ELGyaom3YKTryorDz8sd-R5t3kXtaI8FTDkqnw_6NDwMh8tPBsd1x4k-NQ7ojB6uInti3QT03-k4Vk-PwXRHFXI5xgcUtsbD8XLgd7mkkTi-6OCWXYxSPutUeEeaGLMhdLU0dQhW8Mc8pY1WYJMXMxWVxW2F-_fBIjWjVzv-xqhxGB8" />
+                                <div class="asset-card group bg-white rounded-[2rem] border border-blue-50 overflow-hidden hover:shadow-2xl hover:shadow-blue-200/40 transition-all duration-300">
+                                <div class="aspect-[4/3] overflow-hidden bg-slate-100">
+                                    <img alt="Knight Statue" class="asset-image w-full h-full object-cover transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfNQJ_5D3wX5UIFHi0x78rGyh8BplmjwHc3HfGbsj6yEb-04Lg1X5JR3kEBY6LvOHHLq25hlDC_p5FMy8usYad-LQUg5s7ELGyaom3YKTryorDz8sd-R5t3kXtaI8FTDkqnw_6NDwMh8tPBsd1x4k-NQ7ojB6uInti3QT03-k4Vk-PwXRHFXI5xgcUtsbD8XLgd7mkkTi-6OCWXYxSPutUeEeaGLMhdLU0dQhW8Mc8pY1WYJMXMxWVxW2F-_fBIjWjVzv-xqhxGB8" />
                                 </div>
                                 <div class="p-6">
-                                    <span class="text-[10px] font-bold text-primary uppercase tracking-wider mb-1 block">Historical</span>
-                                    <h3 class="text-xl font-bold mb-4 dark:text-white">Dark Knight</h3>
-                                    <div class="flex items-center justify-between">
-                                        <div>
-                                            <span class="text-[10px] text-slate-400 font-bold uppercase block">Format</span>
-                                            <span class="text-sm font-bold text-slate-700 dark:text-slate-300">OBJ</span>
-                                        </div>
-                                        <button class="bg-primary hover:bg-cobalt text-white px-5 py-2.5 rounded-xl flex items-center gap-2 text-sm font-bold transition-all shadow-lg active:scale-95">
-                                            <span class="material-symbols-outlined text-sm">download</span> DOWNLOAD
-                                        </button>
+                                    <span class="text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-1 block">Historical</span>
+                                    <h3 class="text-xl font-bold text-slate-900 mb-2">Dark Knight</h3>
+                                    <div class="flex items-center gap-2 mb-6">
+                                        <span class="text-[10px] font-bold text-slate-400 tracking-wider">FORMAT</span>
+                                        <span class="text-[10px] font-bold text-slate-600 bg-slate-50 px-2 py-0.5 rounded">OBJ</span>
                                     </div>
+                                    <button class="w-full flex items-center justify-center gap-2 bg-primary text-white py-4 rounded-xl font-bold text-[11px] tracking-widest hover:bg-blue-700 transition-colors shadow-lg shadow-blue-100 uppercase">
+                                        <span class="material-symbols-outlined text-[18px]">visibility</span>
+                                        VIEW DETAILS
+                                    </button>
                                 </div>
                             </div>
                         </div>
                             <div class="card-wrapper snap-start">
-                                <div class="card-inner bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden">
-                                <div class="relative h-64 bg-slate-200">
-                                    <img alt="Anime Character" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqT7Z6J4gxL7Lq5lL1P5R3M2nN8zKqH9D4bQ5C6X7_8Y9Z0A1B2C3D4E5F" />
+                                <div class="asset-card group bg-white rounded-[2rem] border border-blue-50 overflow-hidden hover:shadow-2xl hover:shadow-blue-200/40 transition-all duration-300">
+                                <div class="aspect-[4/3] overflow-hidden bg-slate-100">
+                                    <img alt="Anime Character" class="asset-image w-full h-full object-cover transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqT7Z6J4gxL7Lq5lL1P5R3M2nN8zKqH9D4bQ5C6X7_8Y9Z0A1B2C3D4E5F" />
                                 </div>
                                 <div class="p-6">
-                                    <span class="text-[10px] font-bold text-primary uppercase tracking-wider mb-1 block">Anime</span>
-                                    <h3 class="text-xl font-bold mb-4 dark:text-white">Sakura Warrior</h3>
-                                    <div class="flex items-center justify-between">
-                                        <div>
-                                            <span class="text-[10px] text-slate-400 font-bold uppercase block">Format</span>
-                                            <span class="text-sm font-bold text-slate-700 dark:text-slate-300">STL / FBX</span>
-                                        </div>
-                                        <button class="bg-primary hover:bg-cobalt text-white px-5 py-2.5 rounded-xl flex items-center gap-2 text-sm font-bold transition-all shadow-lg active:scale-95">
-                                            <span class="material-symbols-outlined text-sm">download</span> DOWNLOAD
-                                        </button>
+                                    <span class="text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-1 block">Anime</span>
+                                    <h3 class="text-xl font-bold text-slate-900 mb-2">Sakura Warrior</h3>
+                                    <div class="flex items-center gap-2 mb-6">
+                                        <span class="text-[10px] font-bold text-slate-400 tracking-wider">FORMAT</span>
+                                        <span class="text-[10px] font-bold text-slate-600 bg-slate-50 px-2 py-0.5 rounded">STL / FBX</span>
                                     </div>
+                                    <button class="w-full flex items-center justify-center gap-2 bg-primary text-white py-4 rounded-xl font-bold text-[11px] tracking-widest hover:bg-blue-700 transition-colors shadow-lg shadow-blue-100 uppercase">
+                                        <span class="material-symbols-outlined text-[18px]">visibility</span>
+                                        VIEW DETAILS
+                                    </button>
                                 </div>
                             </div>
                         </div>
                             <div class="card-wrapper snap-start">
-                                <div class="card-inner bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden">
-                                <div class="relative h-64 bg-slate-200">
-                                    <img alt="Phoenix Statue" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuF1K2L3M4N5O6P7Q8R9S0T1U2V3W4X5Y6Z7A8B9C0D1E2F3G4H5I6" />
+                                <div class="asset-card group bg-white rounded-[2rem] border border-blue-50 overflow-hidden hover:shadow-2xl hover:shadow-blue-200/40 transition-all duration-300">
+                                <div class="aspect-[4/3] overflow-hidden bg-slate-100">
+                                    <img alt="Phoenix Statue" class="asset-image w-full h-full object-cover transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuF1K2L3M4N5O6P7Q8R9S0T1U2V3W4X5Y6Z7A8B9C0D1E2F3G4H5I6" />
                                 </div>
                                 <div class="p-6">
-                                    <span class="text-[10px] font-bold text-primary uppercase tracking-wider mb-1 block">Mythical</span>
-                                    <h3 class="text-xl font-bold mb-4 dark:text-white">Phoenix Guardian</h3>
-                                    <div class="flex items-center justify-between">
-                                        <div>
-                                            <span class="text-[10px] text-slate-400 font-bold uppercase block">Format</span>
-                                            <span class="text-sm font-bold text-slate-700 dark:text-slate-300">OBJ / STL</span>
-                                        </div>
-                                        <button class="bg-primary hover:bg-cobalt text-white px-5 py-2.5 rounded-xl flex items-center gap-2 text-sm font-bold transition-all shadow-lg active:scale-95">
-                                            <span class="material-symbols-outlined text-sm">download</span> DOWNLOAD
-                                        </button>
+                                    <span class="text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-1 block">Mythical</span>
+                                    <h3 class="text-xl font-bold text-slate-900 mb-2">Phoenix Guardian</h3>
+                                    <div class="flex items-center gap-2 mb-6">
+                                        <span class="text-[10px] font-bold text-slate-400 tracking-wider">FORMAT</span>
+                                        <span class="text-[10px] font-bold text-slate-600 bg-slate-50 px-2 py-0.5 rounded">OBJ / STL</span>
                                     </div>
+                                    <button class="w-full flex items-center justify-center gap-2 bg-primary text-white py-4 rounded-xl font-bold text-[11px] tracking-widest hover:bg-blue-700 transition-colors shadow-lg shadow-blue-100 uppercase">
+                                        <span class="material-symbols-outlined text-[18px]">visibility</span>
+                                        VIEW DETAILS
+                                    </button>
                                 </div>
                             </div>
                         </div>
                             <div class="card-wrapper snap-start">
-                                <div class="card-inner bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden">
-                                <div class="relative h-64 bg-slate-200">
-                                    <img alt="Gothic Vampire" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuG5L6M7N8O9P0Q1R2S3T4U5V6W7X8Y9Z0A1B2C3D4E5F6G7H8I9J0K1" />
+                                <div class="asset-card group bg-white rounded-[2rem] border border-blue-50 overflow-hidden hover:shadow-2xl hover:shadow-blue-200/40 transition-all duration-300">
+                                <div class="aspect-[4/3] overflow-hidden bg-slate-100">
+                                    <img alt="Gothic Vampire" class="asset-image w-full h-full object-cover transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuG5L6M7N8O9P0Q1R2S3T4U5V6W7X8Y9Z0A1B2C3D4E5F6G7H8I9J0K1" />
                                 </div>
                                 <div class="p-6">
-                                    <span class="text-[10px] font-bold text-primary uppercase tracking-wider mb-1 block">Horror</span>
-                                    <h3 class="text-xl font-bold mb-4 dark:text-white">Gothic Vampire</h3>
-                                    <div class="flex items-center justify-between">
-                                        <div>
-                                            <span class="text-[10px] text-slate-400 font-bold uppercase block">Format</span>
-                                            <span class="text-sm font-bold text-slate-700 dark:text-slate-300">STL High Poly</span>
-                                        </div>
-                                        <button class="bg-primary hover:bg-cobalt text-white px-5 py-2.5 rounded-xl flex items-center gap-2 text-sm font-bold transition-all shadow-lg active:scale-95">
-                                            <span class="material-symbols-outlined text-sm">download</span> DOWNLOAD
-                                        </button>
+                                    <span class="text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-1 block">Horror</span>
+                                    <h3 class="text-xl font-bold text-slate-900 mb-2">Gothic Vampire</h3>
+                                    <div class="flex items-center gap-2 mb-6">
+                                        <span class="text-[10px] font-bold text-slate-400 tracking-wider">FORMAT</span>
+                                        <span class="text-[10px] font-bold text-slate-600 bg-slate-50 px-2 py-0.5 rounded">STL High Poly</span>
                                     </div>
+                                    <button class="w-full flex items-center justify-center gap-2 bg-primary text-white py-4 rounded-xl font-bold text-[11px] tracking-widest hover:bg-blue-700 transition-colors shadow-lg shadow-blue-100 uppercase">
+                                        <span class="material-symbols-outlined text-[18px]">visibility</span>
+                                        VIEW DETAILS
+                                    </button>
                                 </div>
                             </div>
                         </div>
                             <div class="card-wrapper snap-start">
-                                <div class="card-inner bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden">
-                                <div class="relative h-64 bg-slate-200">
-                                    <img alt="Dragon King" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuH6L7M8N9O0P1Q2R3S4T5U6V7W8X9Y0Z1A2B3C4D5E6F7G8H9I0J1K2" />
+                                <div class="asset-card group bg-white rounded-[2rem] border border-blue-50 overflow-hidden hover:shadow-2xl hover:shadow-blue-200/40 transition-all duration-300">
+                                <div class="aspect-[4/3] overflow-hidden bg-slate-100">
+                                    <img alt="Dragon King" class="asset-image w-full h-full object-cover transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuH6L7M8N9O0P1Q2R3S4T5U6V7W8X9Y0Z1A2B3C4D5E6F7G8H9I0J1K2" />
                                 </div>
                                 <div class="p-6">
-                                    <span class="text-[10px] font-bold text-primary uppercase tracking-wider mb-1 block">Fantasy</span>
-                                    <h3 class="text-xl font-bold mb-4 dark:text-white">Dragon King</h3>
-                                    <div class="flex items-center justify-between">
-                                        <div>
-                                            <span class="text-[10px] text-slate-400 font-bold uppercase block">Format</span>
-                                            <span class="text-sm font-bold text-slate-700 dark:text-slate-300">OBJ / FBX</span>
-                                        </div>
-                                        <button class="bg-primary hover:bg-cobalt text-white px-5 py-2.5 rounded-xl flex items-center gap-2 text-sm font-bold transition-all shadow-lg active:scale-95">
-                                            <span class="material-symbols-outlined text-sm">download</span> DOWNLOAD
-                                        </button>
+                                    <span class="text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-1 block">Fantasy</span>
+                                    <h3 class="text-xl font-bold text-slate-900 mb-2">Dragon King</h3>
+                                    <div class="flex items-center gap-2 mb-6">
+                                        <span class="text-[10px] font-bold text-slate-400 tracking-wider">FORMAT</span>
+                                        <span class="text-[10px] font-bold text-slate-600 bg-slate-50 px-2 py-0.5 rounded">OBJ / FBX</span>
                                     </div>
+                                    <button class="w-full flex items-center justify-center gap-2 bg-primary text-white py-4 rounded-xl font-bold text-[11px] tracking-widest hover:bg-blue-700 transition-colors shadow-lg shadow-blue-100 uppercase">
+                                        <span class="material-symbols-outlined text-[18px]">visibility</span>
+                                        VIEW DETAILS
+                                    </button>
                                 </div>
                             </div>
                         </div>
                             <div class="card-wrapper snap-start">
-                                <div class="card-inner bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden">
-                                <div class="relative h-64 bg-slate-200">
-                                    <img alt="Space Knight" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuI7L8M9N0O1P2Q3R4S5T6U7V8W9X0Y1Z2A3B4C5D6E7F8G9H0I1J2K3" />
+                                <div class="asset-card group bg-white rounded-[2rem] border border-blue-50 overflow-hidden hover:shadow-2xl hover:shadow-blue-200/40 transition-all duration-300">
+                                <div class="aspect-[4/3] overflow-hidden bg-slate-100">
+                                    <img alt="Space Knight" class="asset-image w-full h-full object-cover transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuI7L8M9N0O1P2Q3R4S5T6U7V8W9X0Y1Z2A3B4C5D6E7F8G9H0I1J2K3" />
                                 </div>
                                 <div class="p-6">
-                                    <span class="text-[10px] font-bold text-primary uppercase tracking-wider mb-1 block">Sci-Fi</span>
-                                    <h3 class="text-xl font-bold mb-4 dark:text-white">Space Knight</h3>
-                                    <div class="flex items-center justify-between">
-                                        <div>
-                                            <span class="text-[10px] text-slate-400 font-bold uppercase block">Format</span>
-                                            <span class="text-sm font-bold text-slate-700 dark:text-slate-300">STL</span>
-                                        </div>
-                                        <button class="bg-primary hover:bg-cobalt text-white px-5 py-2.5 rounded-xl flex items-center gap-2 text-sm font-bold transition-all shadow-lg active:scale-95">
-                                            <span class="material-symbols-outlined text-sm">download</span> DOWNLOAD
-                                        </button>
+                                    <span class="text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-1 block">Sci-Fi</span>
+                                    <h3 class="text-xl font-bold text-slate-900 mb-2">Space Knight</h3>
+                                    <div class="flex items-center gap-2 mb-6">
+                                        <span class="text-[10px] font-bold text-slate-400 tracking-wider">FORMAT</span>
+                                        <span class="text-[10px] font-bold text-slate-600 bg-slate-50 px-2 py-0.5 rounded">STL</span>
                                     </div>
+                                    <button class="w-full flex items-center justify-center gap-2 bg-primary text-white py-4 rounded-xl font-bold text-[11px] tracking-widest hover:bg-blue-700 transition-colors shadow-lg shadow-blue-100 uppercase">
+                                        <span class="material-symbols-outlined text-[18px]">visibility</span>
+                                        VIEW DETAILS
+                                    </button>
                                 </div>
                             </div>
                         </div>
@@ -473,144 +467,137 @@
                         <button type="button" data-scroll-target="slider-3" data-direction="left" class="scroll-chevron absolute -left-6 top-1/2 -translate-y-1/2 w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center shadow-xl hover:scale-110 transition-transform hidden lg:flex z-10">
                             <span class="material-symbols-outlined">chevron_left</span>
                         </button>
-                        <div id="slider-3" class="flex overflow-x-auto gap-2 hide-scrollbar pb-4 pt-4 px-2 snap-x w-full">
+                        <div id="slider-3" class="flex overflow-x-auto gap-2 hide-scrollbar pb-4 pt-4 snap-x w-full">
                             <div class="card-wrapper snap-start">
-                                <div class="card-inner bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden">
-                                <div class="relative h-64 bg-slate-200">
-                                    <img alt="Mechanical Part" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-VoWjJD2aqY7EUt5VVR8yJEbwkPmsCZa7tcpuNNW4_95xSZGw4CYfpQKAtxjhre_h-lkmWHsdEcjiSZ5nnCn4asiilkN2yigSM2DKFm5wdAJm6WsX-TWEXV9mJ5zdHA7I9rm8HA0Na9G4ssrfafzi4MddgrFg4Lv0Bpa3waVJxac3k6MJ7rT5jLPxzWqlbA_ax5pvmuv5pA-gSqUGm1xR58yxe0PRjOtqiHCHjQo4xcJGIPxGaceRSQnUrzGECXT4mTynEsrpyPw" />
+                                <div class="asset-card group bg-white rounded-[2rem] border border-blue-50 overflow-hidden hover:shadow-2xl hover:shadow-blue-200/40 transition-all duration-300">
+                                <div class="aspect-[4/3] overflow-hidden bg-slate-100">
+                                    <img alt="Mechanical Part" class="asset-image w-full h-full object-cover transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-VoWjJD2aqY7EUt5VVR8yJEbwkPmsCZa7tcpuNNW4_95xSZGw4CYfpQKAtxjhre_h-lkmWHsdEcjiSZ5nnCn4asiilkN2yigSM2DKFm5wdAJm6WsX-TWEXV9mJ5zdHA7I9rm8HA0Na9G4ssrfafzi4MddgrFg4Lv0Bpa3waVJxac3k6MJ7rT5jLPxzWqlbA_ax5pvmuv5pA-gSqUGm1xR58yxe0PRjOtqiHCHjQo4xcJGIPxGaceRSQnUrzGECXT4mTynEsrpyPw" />
                                 </div>
                                 <div class="p-6">
-                                    <span class="text-[10px] font-bold text-primary uppercase tracking-wider mb-1 block">Engineering</span>
-                                    <h3 class="text-xl font-bold mb-4 dark:text-white">Gear Assembly</h3>
-                                    <div class="flex items-center justify-between">
-                                        <div>
-                                            <span class="text-[10px] text-slate-400 font-bold uppercase block">Format</span>
-                                            <span class="text-sm font-bold text-slate-700 dark:text-slate-300">STEP / STL</span>
-                                        </div>
-                                        <button class="bg-primary hover:bg-cobalt text-white px-5 py-2.5 rounded-xl flex items-center gap-2 text-sm font-bold transition-all shadow-lg active:scale-95">
-                                            <span class="material-symbols-outlined text-sm">download</span> DOWNLOAD
-                                        </button>
+                                    <span class="text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-1 block">Engineering</span>
+                                    <h3 class="text-xl font-bold text-slate-900 mb-2">Gear Assembly</h3>
+                                    <div class="flex items-center gap-2 mb-6">
+                                        <span class="text-[10px] font-bold text-slate-400 tracking-wider">FORMAT</span>
+                                        <span class="text-[10px] font-bold text-slate-600 bg-slate-50 px-2 py-0.5 rounded">STEP / STL</span>
                                     </div>
+                                    <button class="w-full flex items-center justify-center gap-2 bg-primary text-white py-4 rounded-xl font-bold text-[11px] tracking-widest hover:bg-blue-700 transition-colors shadow-lg shadow-blue-100 uppercase">
+                                        <span class="material-symbols-outlined text-[18px]">visibility</span>
+                                        VIEW DETAILS
+                                    </button>
                                 </div>
                             </div>
                         </div>
                             <div class="card-wrapper snap-start">
-                                <div class="card-inner bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden">
-                                <div class="relative h-64 bg-slate-200">
-                                    <img alt="Architectural Model" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2rtNthvlUO3g0WfQGQERVDYZlJm1Olzks0Evd1hsIvRyq4FsGsd0Etyfm45JpidJGL-h2XEIIusNzgnhytIZpV79ch_jaOC8S-rCoQtyM3du_jPTcN4ZtDINqHsui9uqT9dX0aE5oPw7wFIfxGSh7eBtVxWtgysHqa9vPiPs57sJ8J-TvPSK7NCkMiYIHMkTEE9f0fajF-ekVOGeJVNg2joQwUOQMHEmm-qCItE4JAa_CdEEST3-OJ9-CGGccg4kEWYu3uTB920Y" />
+                                <div class="asset-card group bg-white rounded-[2rem] border border-blue-50 overflow-hidden hover:shadow-2xl hover:shadow-blue-200/40 transition-all duration-300">
+                                <div class="aspect-[4/3] overflow-hidden bg-slate-100">
+                                    <img alt="Architectural Model" class="asset-image w-full h-full object-cover transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2rtNthvlUO3g0WfQGQERVDYZlJm1Olzks0Evd1hsIvRyq4FsGsd0Etyfm45JpidJGL-h2XEIIusNzgnhytIZpV79ch_jaOC8S-rCoQtyM3du_jPTcN4ZtDINqHsui9uqT9dX0aE5oPw7wFIfxGSh7eBtVxWtgysHqa9vPiPs57sJ8J-TvPSK7NCkMiYIHMkTEE9f0fajF-ekVOGeJVNg2joQwUOQMHEmm-qCItE4JAa_CdEEST3-OJ9-CGGccg4kEWYu3uTB920Y" />
                                 </div>
                                 <div class="p-6">
-                                    <span class="text-[10px] font-bold text-primary uppercase tracking-wider mb-1 block">Architecture</span>
-                                    <h3 class="text-xl font-bold mb-4 dark:text-white">Modern Villa</h3>
-                                    <div class="flex items-center justify-between">
-                                        <div>
-                                            <span class="text-[10px] text-slate-400 font-bold uppercase block">Format</span>
-                                            <span class="text-sm font-bold text-slate-700 dark:text-slate-300">DWG / FBX</span>
-                                        </div>
-                                        <button class="bg-primary hover:bg-cobalt text-white px-5 py-2.5 rounded-xl flex items-center gap-2 text-sm font-bold transition-all shadow-lg active:scale-95">
-                                            <span class="material-symbols-outlined text-sm">download</span> DOWNLOAD
-                                        </button>
+                                    <span class="text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-1 block">Architecture</span>
+                                    <h3 class="text-xl font-bold text-slate-900 mb-2">Modern Villa</h3>
+                                    <div class="flex items-center gap-2 mb-6">
+                                        <span class="text-[10px] font-bold text-slate-400 tracking-wider">FORMAT</span>
+                                        <span class="text-[10px] font-bold text-slate-600 bg-slate-50 px-2 py-0.5 rounded">DWG / FBX</span>
                                     </div>
+                                    <button class="w-full flex items-center justify-center gap-2 bg-primary text-white py-4 rounded-xl font-bold text-[11px] tracking-widest hover:bg-blue-700 transition-colors shadow-lg shadow-blue-100 uppercase">
+                                        <span class="material-symbols-outlined text-[18px]">visibility</span>
+                                        VIEW DETAILS
+                                    </button>
                                 </div>
                             </div>
                         </div>
                             <div class="card-wrapper snap-start">
-                                <div class="card-inner bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden">
-                                <div class="relative h-64 bg-slate-200">
-                                    <img alt="Mechanical Robot" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmN3O4P5Q6R7S8T9U0V1W2X3Y4Z5A6B7C8D9E0F1G2H3I4J5K6L" />
+                                <div class="asset-card group bg-white rounded-[2rem] border border-blue-50 overflow-hidden hover:shadow-2xl hover:shadow-blue-200/40 transition-all duration-300">
+                                <div class="aspect-[4/3] overflow-hidden bg-slate-100">
+                                    <img alt="Mechanical Robot" class="asset-image w-full h-full object-cover transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmN3O4P5Q6R7S8T9U0V1W2X3Y4Z5A6B7C8D9E0F1G2H3I4J5K6L" />
                                 </div>
                                 <div class="p-6">
-                                    <span class="text-[10px] font-bold text-primary uppercase tracking-wider mb-1 block">Robotics</span>
-                                    <h3 class="text-xl font-bold mb-4 dark:text-white">Industrial Bot</h3>
-                                    <div class="flex items-center justify-between">
-                                        <div>
-                                            <span class="text-[10px] text-slate-400 font-bold uppercase block">Format</span>
-                                            <span class="text-sm font-bold text-slate-700 dark:text-slate-300">STEP / IGES</span>
-                                        </div>
-                                        <button class="bg-primary hover:bg-cobalt text-white px-5 py-2.5 rounded-xl flex items-center gap-2 text-sm font-bold transition-all shadow-lg active:scale-95">
-                                            <span class="material-symbols-outlined text-sm">download</span> DOWNLOAD
-                                        </button>
+                                    <span class="text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-1 block">Robotics</span>
+                                    <h3 class="text-xl font-bold text-slate-900 mb-2">Industrial Bot</h3>
+                                    <div class="flex items-center gap-2 mb-6">
+                                        <span class="text-[10px] font-bold text-slate-400 tracking-wider">FORMAT</span>
+                                        <span class="text-[10px] font-bold text-slate-600 bg-slate-50 px-2 py-0.5 rounded">STEP / IGES</span>
                                     </div>
+                                    <button class="w-full flex items-center justify-center gap-2 bg-primary text-white py-4 rounded-xl font-bold text-[11px] tracking-widest hover:bg-blue-700 transition-colors shadow-lg shadow-blue-100 uppercase">
+                                        <span class="material-symbols-outlined text-[18px]">visibility</span>
+                                        VIEW DETAILS
+                                    </button>
                                 </div>
                             </div>
                         </div>
                             <div class="card-wrapper snap-start">
-                                <div class="card-inner bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden">
-                                <div class="relative h-64 bg-slate-200">
-                                    <img alt="Steampunk Engine" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuEpM7N8O9P0Q1R2S3T4U5V6W7X8Y9Z0A1B2C3D4E5F6G7H8I9J0K1L2" />
+                                <div class="asset-card group bg-white rounded-[2rem] border border-blue-50 overflow-hidden hover:shadow-2xl hover:shadow-blue-200/40 transition-all duration-300">
+                                <div class="aspect-[4/3] overflow-hidden bg-slate-100">
+                                    <img alt="Steampunk Engine" class="asset-image w-full h-full object-cover transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuEpM7N8O9P0Q1R2S3T4U5V6W7X8Y9Z0A1B2C3D4E5F6G7H8I9J0K1L2" />
                                 </div>
                                 <div class="p-6">
-                                    <span class="text-[10px] font-bold text-primary uppercase tracking-wider mb-1 block">Steampunk</span>
-                                    <h3 class="text-xl font-bold mb-4 dark:text-white">Vintage Engine</h3>
-                                    <div class="flex items-center justify-between">
-                                        <div>
-                                            <span class="text-[10px] text-slate-400 font-bold uppercase block">Format</span>
-                                            <span class="text-sm font-bold text-slate-700 dark:text-slate-300">FBX / OBJ</span>
-                                        </div>
-                                        <button class="bg-primary hover:bg-cobalt text-white px-5 py-2.5 rounded-xl flex items-center gap-2 text-sm font-bold transition-all shadow-lg active:scale-95">
-                                            <span class="material-symbols-outlined text-sm">download</span> DOWNLOAD
-                                        </button>
+                                    <span class="text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-1 block">Steampunk</span>
+                                    <h3 class="text-xl font-bold text-slate-900 mb-2">Vintage Engine</h3>
+                                    <div class="flex items-center gap-2 mb-6">
+                                        <span class="text-[10px] font-bold text-slate-400 tracking-wider">FORMAT</span>
+                                        <span class="text-[10px] font-bold text-slate-600 bg-slate-50 px-2 py-0.5 rounded">FBX / OBJ</span>
                                     </div>
+                                    <button class="w-full flex items-center justify-center gap-2 bg-primary text-white py-4 rounded-xl font-bold text-[11px] tracking-widest hover:bg-blue-700 transition-colors shadow-lg shadow-blue-100 uppercase">
+                                        <span class="material-symbols-outlined text-[18px]">visibility</span>
+                                        VIEW DETAILS
+                                    </button>
                                 </div>
                             </div>
                         </div>
                             <div class="card-wrapper snap-start">
-                                <div class="card-inner bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden">
-                                <div class="relative h-64 bg-slate-200">
-                                    <img alt="Quantum Core" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuJ8M9N0O1P2Q3R4S5T6U7V8W9X0Y1Z2A3B4C5D6E7F8G9H0I1J2K3L4" />
+                                <div class="asset-card group bg-white rounded-[2rem] border border-blue-50 overflow-hidden hover:shadow-2xl hover:shadow-blue-200/40 transition-all duration-300">
+                                <div class="aspect-[4/3] overflow-hidden bg-slate-100">
+                                    <img alt="Quantum Core" class="asset-image w-full h-full object-cover transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuJ8M9N0O1P2Q3R4S5T6U7V8W9X0Y1Z2A3B4C5D6E7F8G9H0I1J2K3L4" />
                                 </div>
                                 <div class="p-6">
-                                    <span class="text-[10px] font-bold text-primary uppercase tracking-wider mb-1 block">Sci-Fi</span>
-                                    <h3 class="text-xl font-bold mb-4 dark:text-white">Quantum Core</h3>
-                                    <div class="flex items-center justify-between">
-                                        <div>
-                                            <span class="text-[10px] text-slate-400 font-bold uppercase block">Format</span>
-                                            <span class="text-sm font-bold text-slate-700 dark:text-slate-300">STEP / IGES</span>
-                                        </div>
-                                        <button class="bg-primary hover:bg-cobalt text-white px-5 py-2.5 rounded-xl flex items-center gap-2 text-sm font-bold transition-all shadow-lg active:scale-95">
-                                            <span class="material-symbols-outlined text-sm">download</span> DOWNLOAD
-                                        </button>
+                                    <span class="text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-1 block">Sci-Fi</span>
+                                    <h3 class="text-xl font-bold text-slate-900 mb-2">Quantum Core</h3>
+                                    <div class="flex items-center gap-2 mb-6">
+                                        <span class="text-[10px] font-bold text-slate-400 tracking-wider">FORMAT</span>
+                                        <span class="text-[10px] font-bold text-slate-600 bg-slate-50 px-2 py-0.5 rounded">STEP / IGES</span>
                                     </div>
+                                    <button class="w-full flex items-center justify-center gap-2 bg-primary text-white py-4 rounded-xl font-bold text-[11px] tracking-widest hover:bg-blue-700 transition-colors shadow-lg shadow-blue-100 uppercase">
+                                        <span class="material-symbols-outlined text-[18px]">visibility</span>
+                                        VIEW DETAILS
+                                    </button>
                                 </div>
                             </div>
                         </div>
                             <div class="card-wrapper snap-start">
-                                <div class="card-inner bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden">
-                                <div class="relative h-64 bg-slate-200">
-                                    <img alt="Crystal Monument" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuK9N0O1P2Q3R4S5T6U7V8W9X0Y1Z2A3B4C5D6E7F8G9H0I1J2K3L4M5" />
+                                <div class="asset-card group bg-white rounded-[2rem] border border-blue-50 overflow-hidden hover:shadow-2xl hover:shadow-blue-200/40 transition-all duration-300">
+                                <div class="aspect-[4/3] overflow-hidden bg-slate-100">
+                                    <img alt="Crystal Monument" class="asset-image w-full h-full object-cover transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuK9N0O1P2Q3R4S5T6U7V8W9X0Y1Z2A3B4C5D6E7F8G9H0I1J2K3L4M5" />
                                 </div>
                                 <div class="p-6">
-                                    <span class="text-[10px] font-bold text-primary uppercase tracking-wider mb-1 block">Sculpture</span>
-                                    <h3 class="text-xl font-bold mb-4 dark:text-white">Crystal Monument</h3>
-                                    <div class="flex items-center justify-between">
-                                        <div>
-                                            <span class="text-[10px] text-slate-400 font-bold uppercase block">Format</span>
-                                            <span class="text-sm font-bold text-slate-700 dark:text-slate-300">OBJ / FBX</span>
-                                        </div>
-                                        <button class="bg-primary hover:bg-cobalt text-white px-5 py-2.5 rounded-xl flex items-center gap-2 text-sm font-bold transition-all shadow-lg active:scale-95">
-                                            <span class="material-symbols-outlined text-sm">download</span> DOWNLOAD
-                                        </button>
+                                    <span class="text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-1 block">Sculpture</span>
+                                    <h3 class="text-xl font-bold text-slate-900 mb-2">Crystal Monument</h3>
+                                    <div class="flex items-center gap-2 mb-6">
+                                        <span class="text-[10px] font-bold text-slate-400 tracking-wider">FORMAT</span>
+                                        <span class="text-[10px] font-bold text-slate-600 bg-slate-50 px-2 py-0.5 rounded">OBJ / FBX</span>
                                     </div>
+                                    <button class="w-full flex items-center justify-center gap-2 bg-primary text-white py-4 rounded-xl font-bold text-[11px] tracking-widest hover:bg-blue-700 transition-colors shadow-lg shadow-blue-100 uppercase">
+                                        <span class="material-symbols-outlined text-[18px]">visibility</span>
+                                        VIEW DETAILS
+                                    </button>
                                 </div>
                             </div>
                         </div>
                             <div class="card-wrapper snap-start">
-                                <div class="card-inner bg-white dark:bg-slate-800 rounded-2xl card-shadow overflow-hidden">
-                                <div class="relative h-64 bg-slate-200">
-                                    <img alt="Nexus Station" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuL0O1P2Q3R4S5T6U7V8W9X0Y1Z2A3B4C5D6E7F8G9H0I1J2K3L4M5N6" />
+                                <div class="asset-card group bg-white rounded-[2rem] border border-blue-50 overflow-hidden hover:shadow-2xl hover:shadow-blue-200/40 transition-all duration-300">
+                                <div class="aspect-[4/3] overflow-hidden bg-slate-100">
+                                    <img alt="Nexus Station" class="asset-image w-full h-full object-cover transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuL0O1P2Q3R4S5T6U7V8W9X0Y1Z2A3B4C5D6E7F8G9H0I1J2K3L4M5N6" />
                                 </div>
                                 <div class="p-6">
-                                    <span class="text-[10px] font-bold text-primary uppercase tracking-wider mb-1 block">Architecture</span>
-                                    <h3 class="text-xl font-bold mb-4 dark:text-white">Nexus Station</h3>
-                                    <div class="flex items-center justify-between">
-                                        <div>
-                                            <span class="text-[10px] text-slate-400 font-bold uppercase block">Format</span>
-                                            <span class="text-sm font-bold text-slate-700 dark:text-slate-300">STEP / STL</span>
-                                        </div>
-                                        <button class="bg-primary hover:bg-cobalt text-white px-5 py-2.5 rounded-xl flex items-center gap-2 text-sm font-bold transition-all shadow-lg active:scale-95">
-                                            <span class="material-symbols-outlined text-sm">download</span> DOWNLOAD
-                                        </button>
+                                    <span class="text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-1 block">Architecture</span>
+                                    <h3 class="text-xl font-bold text-slate-900 mb-2">Nexus Station</h3>
+                                    <div class="flex items-center gap-2 mb-6">
+                                        <span class="text-[10px] font-bold text-slate-400 tracking-wider">FORMAT</span>
+                                        <span class="text-[10px] font-bold text-slate-600 bg-slate-50 px-2 py-0.5 rounded">STEP / STL</span>
                                     </div>
+                                    <button class="w-full flex items-center justify-center gap-2 bg-primary text-white py-4 rounded-xl font-bold text-[11px] tracking-widest hover:bg-blue-700 transition-colors shadow-lg shadow-blue-100 uppercase">
+                                        <span class="material-symbols-outlined text-[18px]">visibility</span>
+                                        VIEW DETAILS
+                                    </button>
                                 </div>
                             </div>
                         </div>
@@ -625,13 +612,13 @@
                 </section>
 
                 <!-- CTA -->
-                <section class="relative glass-effect rounded-[3rem] p-16 text-center overflow-hidden border border-white/50 shadow-2xl">
+                <section class="relative bg-white rounded-[3rem] p-16 text-center overflow-hidden border border-white/50 shadow-2xl">
                     <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary via-teal-accent to-primary"></div>
                     <div class="relative z-10 flex flex-col items-center gap-6">
                         <h2 class="text-4xl md:text-5xl font-black mb-2 tracking-tight">Need a Bespoke Asset?</h2>
                         <p class="text-slate-600 dark:text-slate-400 mb-6 max-w-2xl mx-auto text-lg">Our library is just the beginning. We offer custom design services for gaming, manufacturing, and collectors.</p>
                         <div class="flex flex-wrap justify-center gap-6">
-                            <button class="bg-primary text-white px-10 py-5 rounded-2xl font-black text-lg hover:shadow-2xl hover:shadow-primary/40 hover:-translate-y-1 transition-all">My PortFolio</button>
+                            <a href="/gallery.html" class="bg-primary text-white px-10 py-5 rounded-2xl font-black text-lg hover:shadow-2xl hover:shadow-primary/40 hover:-translate-y-1 transition-all inline-block">My PortFolio</a>
                             <button class="bg-white dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 px-10 py-5 rounded-2xl font-black text-lg hover:bg-slate-50 transition-all">View Pricing</button>
                         </div>
                     </div>
@@ -639,56 +626,30 @@
             </main>
 
             <!-- Footer -->
-            <footer class="bg-primary text-white py-16 px-6 md:px-20 lg:px-40 mt-auto">
-                <div class="max-w-[1200px] mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
-                    <div class="col-span-1 md:col-span-1">
-                        <div class="flex items-center gap-3 mb-6">
-                            <div class="size-6 text-white">
-                                <svg fill="currentColor" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M44 4H30.6666V17.3334H17.3334V30.6666H4V44H44V4Z"></path>
-                                </svg>
-                            </div>
-                            <h2 class="text-xl font-bold tracking-tight">Smilecrafts3d</h2>
-                        </div>
-                        <p class="text-blue-100 text-sm leading-relaxed">
-                            Bringing high-quality 3D printed collectibles and custom models to your shelves since 2019.
-                        </p>
-                    </div>
-                    <div>
-                        <h3 class="font-bold mb-6">Quick Links</h3>
-                        <ul class="space-y-4 text-blue-100 text-sm">
-                            <li><a class="hover:text-white transition-colors" href="/">Home</a></li>
-                            <li><a class="hover:text-white transition-colors" href="/about.html">Gallery</a></li>
-                            <li><a class="hover:text-white transition-colors" href="/library.html">Shop</a></li>
-                            <li><a class="hover:text-white transition-colors" href="/about.html">About</a></li>
-                        </ul>
-                    </div>
-                    <div>
-                        <h3 class="font-bold mb-6">Support</h3>
-                        <ul class="space-y-4 text-blue-100 text-sm">
-                            <li><a class="hover:text-white transition-colors" href="#">Shipping Policy</a></li>
-                            <li><a class="hover:text-white transition-colors" href="#">Returns</a></li>
-                            <li><a class="hover:text-white transition-colors" href="#">Custom Quotes</a></li>
-                            <li><a class="hover:text-white transition-colors" href="#">FAQ</a></li>
-                        </ul>
-                    </div>
-                    <div>
-                        <h3 class="font-bold mb-6">Connect</h3>
-                        <div class="flex gap-4 mb-6">
-                            <a class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors" href="#">
-                                <span class="material-symbols-outlined text-sm">alternate_email</span>
-                            </a>
-                            <a class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors" href="#">
-                                <span class="material-symbols-outlined text-sm">share</span>
-                            </a>
-                            <a class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors" href="#">
-                                <span class="material-symbols-outlined text-sm">rss_feed</span>
-                            </a>
-                        </div>
-                        <p class="text-blue-100 text-xs">© 2024 Smilecrafts3d. All rights reserved.</p>
-                    </div>
-                </div>
-            </footer>
+<footer class="bg-white border-t border-blue-50 py-8 mt-auto">
+<div class="max-w-[1200px] mx-auto px-4 md:px-10 flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="flex items-center gap-2">
+<div class="size-5 text-primary">
+<svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M44 4H30.6666V17.3334H17.3334V30.6666H4V44H44V4Z" fill="currentColor"></path>
+</svg>
+</div>
+<h2 class="text-lg font-bold text-primary">Smilecrafts3d</h2>
+</div>
+<div class="flex items-center gap-6">
+<a class="text-slate-400 hover:text-primary transition-colors flex items-center gap-1.5" href="#">
+<svg class="size-5" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path></svg>
+</a>
+<a class="text-slate-400 hover:text-primary transition-colors flex items-center gap-1.5" href="#">
+<svg class="size-5" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1 .05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.04-.1z"></path></svg>
+</a>
+<a class="text-slate-400 hover:text-primary transition-colors flex items-center gap-1.5" href="#">
+<svg class="size-4" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+</a>
+</div>
+<p class="text-xs text-slate-400">© 2024 Smilecrafts3d</p>
+</div>
+</footer>
 
         <script>
             // Improved card-linking: robustly match titles, image names, and substrings
@@ -794,7 +755,7 @@
                     function updateButtonVisibility() {
                         const scrollLeft = slider.scrollLeft;
                         const hasScroll = slider.scrollWidth > slider.clientWidth;
-                        const isAtStart = scrollLeft === 0;
+                        const isAtStart = scrollLeft <= 1;
                         const isAtEnd = scrollLeft >= slider.scrollWidth - slider.clientWidth - 10;
                         
                         // Show/hide left button based on scroll position AND if right arrow was clicked
@@ -843,7 +804,55 @@
                     }
                 }
             });
-        </script>
+            
+            // Make cards clickable
+            document.addEventListener('DOMContentLoaded', function() {
+                // Add click handlers to all card wrappers
+                const cards = document.querySelectorAll('.card-wrapper');
+                cards.forEach(card => {
+                    // Make cards look clickable
+                    card.style.cursor = 'pointer';
+                    
+                    card.addEventListener('click', function(e) {
+                        // Don't navigate if clicking the button
+                        if (e.target.closest('button')) return;
+                        
+                        // Extract card info from the card content
+                        const cardElement = this.querySelector('.asset-card');
+                        const title = cardElement.querySelector('h3').textContent.trim();
+                        const category = cardElement.querySelector('.text-primary').textContent.trim();
+                        const format = cardElement.querySelector('.text-slate-600.bg-slate-50').textContent.trim();
+                        
+                        // Navigate to asset detail page with parameters
+                        const url = `/asset.html?title=${encodeURIComponent(title)}&category=${encodeURIComponent(category)}&format=${encodeURIComponent(format)}`;
+                        window.location.href = url;
+                    });
+                });
+            });            
+            // Make cards clickable
+            document.addEventListener('DOMContentLoaded', function() {
+                // Add click handlers to all card wrappers
+                const cards = document.querySelectorAll('.card-wrapper');
+                cards.forEach(card => {
+                    // Make cards look clickable
+                    card.style.cursor = 'pointer';
+                    
+                    card.addEventListener('click', function(e) {
+                        // Don't navigate if clicking the button
+                        if (e.target.closest('button')) return;
+                        
+                        // Extract card info from the card content
+                        const cardElement = this.querySelector('.asset-card');
+                        const title = cardElement.querySelector('h3').textContent.trim();
+                        const category = cardElement.querySelector('.text-primary').textContent.trim();
+                        const format = cardElement.querySelector('.text-slate-600.bg-slate-50').textContent.trim();
+                        
+                        // Navigate to asset detail page with parameters
+                        const url = `/asset.html?title=${encodeURIComponent(title)}&category=${encodeURIComponent(category)}&format=${encodeURIComponent(format)}`;
+                        window.location.href = url;
+                    });
+                });
+            });        </script>
         <script src="/main.js"></script>
     </body>
 </html>

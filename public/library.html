@@ -1,38 +1,51 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Library — Smilecrafts3d</title>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <script id="tailwind-config">
-      tailwind.config = {
-        darkMode: 'class',
-        theme: {
-          extend: {
-            colors: {
-              primary: '#135bec',
-              'teal-accent': '#2dd4bf',
-              cobalt: '#1e40af',
-              'background-light': '#f6f6f8',
-              'background-dark': '#0f172a',
-            },
-            fontFamily: { display: ['Manrope', 'sans-serif'] },
-          }
-        }
-      }
-    </script>
-    <style>
-      .glass-effect { background: rgba(255,255,255,0.06); backdrop-filter: blur(10px); }
-      .frost-bg { background: radial-gradient(circle at top right, #e0f2fe 0%, #f6f6f8 100%); }
-      .dark .frost-bg { background: radial-gradient(circle at top right, #1e293b 0%, #101622 100%); }
-      .hide-scrollbar::-webkit-scrollbar { display: none; }
-      .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-      .card-shadow { box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05); }
-    </style>
-  </head>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Asset Library - Smilecrafts3d</title>
+        <!-- Google Fonts -->
+        <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+        <!-- Tailwind CDN (good for prototypes) -->
+        <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+        <script id="tailwind-config">
+            tailwind.config = {
+                darkMode: 'class',
+                theme: {
+                    extend: {
+                        colors: {
+                            primary: '#135bec',
+                            'teal-accent': '#2dd4bf',
+                            cobalt: '#1e40af',
+                            'background-light': '#f6f6f8',
+                            'background-dark': '#0f172a',
+                        },
+                        fontFamily: { display: ['Manrope', 'sans-serif'] },
+                    }
+                }
+            }
+        </script>
+        <style>
+            body {
+                font-family: 'Manrope', sans-serif;
+                background: linear-gradient(180deg, #f8fbff 0%, #e8f2fe 100%);
+            }
+            header nav a, header a {
+                font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+                font-size: 14px;
+                font-weight: 500;
+                line-height: 20px;
+                color: rgb(26, 90, 218);
+            }
+            .material-symbols-outlined {
+                font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            }
+            .asset-card:hover .asset-image {
+                transform: scale(1.05);
+            }
+        </style>
+    </head>
     <body class="text-slate-900 min-h-screen flex flex-col">
         <header class="bg-white px-10 py-4 sticky top-0 z-50 shadow-sm border-b border-blue-50">
 <div class="max-w-[1200px] mx-auto flex items-center justify-between whitespace-nowrap">
@@ -47,9 +60,10 @@
 <div class="hidden md:flex items-center gap-10">
 <a class="text-sm font-medium text-slate-600 hover:text-primary transition-colors" href="/">Home</a>
 <a class="text-sm font-medium text-slate-600 hover:text-primary transition-colors" href="/about.html">About</a>
-<a class="text-sm font-medium text-slate-600 hover:text-primary transition-colors" href="/showcase.html">Custom Requests</a>
-<a class="text-sm font-medium text-slate-600 hover:text-primary transition-colors" href="#">Socials</a>
-<a class="text-sm font-medium text-slate-600 hover:text-primary transition-colors" href="/library.html">Library</a>
+<a class="text-sm font-medium text-slate-600 hover:text-primary transition-colors" href="/custom-request.html">Custom Requests</a>
+<a class="text-sm font-medium text-slate-600 hover:text-primary transition-colors" href="/socials.html">Socials</a>
+<a class="text-sm font-bold text-primary transition-colors" href="/library.html">Library</a>
+<a class="text-sm font-medium text-slate-600 hover:text-primary transition-colors" href="/gallery.html">Gallery</a>
 <a href="/buy.html" class="bg-primary text-white px-6 py-2 rounded-lg text-sm font-bold hover:bg-blue-700 transition-colors shadow-lg shadow-blue-200">
                     Buy Now
                 </a>
@@ -57,25 +71,603 @@
 </div>
 </header>
 
-    <main class="max-w-[1200px] mx-auto px-6 py-12 flex-grow">
-      <h2 class="text-4xl font-black mb-4">Library</h2>
-      <p class="text-slate-600 mb-8">Browse all assets. (This is a placeholder page — asset filtering and listing will be added.)</p>
+<main class="flex-grow">
+<div class="max-w-[1200px] mx-auto px-4 md:px-10 py-16">
+<div class="max-w-2xl mb-12">
+<h1 class="text-5xl font-bold tracking-tight text-slate-900 mb-6">Asset Library</h1>
+<p class="text-lg text-slate-500 leading-relaxed">Browse our complete collection of high-quality 3D assets, optimized for printing and digital rendering.</p>
+</div>
+<div class="flex flex-wrap items-center gap-4 mb-12 bg-white p-2 rounded-2xl border border-blue-50 shadow-sm">
+<button class="filter-btn active px-8 py-3 rounded-xl font-bold text-sm transition-all" data-category="all">All</button>
+<button class="filter-btn px-8 py-3 rounded-xl font-bold text-sm text-slate-500 hover:bg-blue-50 hover:text-primary transition-all" data-category="downloadables">Downloadables</button>
+<button class="filter-btn px-8 py-3 rounded-xl font-bold text-sm text-slate-500 hover:bg-blue-50 hover:text-primary transition-all" data-category="collectables">Collectables & Figurines</button>
+<button class="filter-btn px-8 py-3 rounded-xl font-bold text-sm text-slate-500 hover:bg-blue-50 hover:text-primary transition-all" data-category="custom">Custom 3D Designs</button>
+<div class="ml-auto hidden lg:flex items-center px-4 border-l border-slate-100">
+<span class="material-symbols-outlined text-slate-400 mr-2">search</span>
+<input id="searchInput" class="border-none focus:ring-0 text-sm text-slate-600 w-48" placeholder="Search models..." type="text"/>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8" id="asset-grid">
+<div class="asset-card group bg-white rounded-[2rem] border border-blue-50 overflow-hidden hover:shadow-2xl hover:shadow-blue-200/40 transition-all duration-300" data-category="collectables" data-search="elite guard collectables figurines collectibles mini figures statues mini collects display figures tough resin">
+<div class="aspect-[4/3] overflow-hidden bg-slate-100">
+<img alt="Dragon Bust" class="asset-image w-full h-full object-cover transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmgxQa0tewITF1ViCYS_pLGIUwpjTCtXahUmzl2Z24hYzS7ItH3t29w1tU8f7A2U566fPR4NUkOJghjb6Boo5CG5o8I77-Vgrj0JCxwJbMh9WgDIpgNF4H9Th1yp-FPIiQnapTVhYDUPbRf8kq_n1ReHw6IFrvrNNTxIJ0o86aeki9YkOnurWm_jQTTSjcZVGmaClSV0WGfVTAQXNFhy5szZAuROtJ8XRe2vjWh1CIY6LM3mFQQWKO_Y_KVE-Kiz4G4HDyyNqfvA4"/>
+</div>
+<div class="p-6">
+<span class="text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-1 block">Collectables & Figurines</span>
+<h3 class="text-xl font-bold text-slate-900 mb-2">Dragon Bust</h3>
+<div class="flex items-center gap-2 mb-6">
+<span class="text-[10px] font-bold text-slate-400 tracking-wider">MATERIAL</span>
+<span class="text-[10px] font-bold text-slate-600 bg-slate-50 px-2 py-0.5 rounded">Standard Resin</span>
+</div>
+<button class="w-full flex items-center justify-center gap-2 bg-primary text-white py-4 rounded-xl font-bold text-[11px] tracking-widest hover:bg-blue-700 transition-colors shadow-lg shadow-blue-100 uppercase">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+                            VIEW DETAILS
+                        </button>
+</div>
+</div>
+<div class="asset-card group bg-white rounded-[2rem] border border-blue-50 overflow-hidden hover:shadow-2xl hover:shadow-blue-200/40 transition-all duration-300" data-category="collectables" data-search="cyber hunter collectables figurines collectibles mini figures statues mini collects display figures">
+<div class="aspect-[4/3] overflow-hidden bg-slate-100">
+<img alt="Cyber Hunter" class="asset-image w-full h-full object-cover transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAJgB4E-Fbv-KbK-APuUv5jjoXn65ZOt9RfLupyUr7FfapgoOvDMJx9rgG0OvJN1inUDySu9wJ89LpWZMSnLIHoVGxgn0DQ4m5HvKZTSILOo9v44WVKH2ZTB3R0DBKQEE_oldzg-X-6gWXSF-1yTw2FjHB6lasr_11Qq5z6uHYWmXqLzymp2jrDATubINaB6iDOPuiDbYKsx5cQgaGrjO2NFws8x2NbU0rPL2uqS4j4CXlyMlZanhEs5bYUZl1RvRWbuBKa8bQKPk"/>
+</div>
+<div class="p-6">
+<span class="text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-1 block">Collectables & Figurines</span>
+<h3 class="text-xl font-bold text-slate-900 mb-2">Cyber Hunter</h3>
+<div class="flex items-center gap-2 mb-6">
+<span class="text-[10px] font-bold text-slate-400 tracking-wider">MATERIAL</span>
+<span class="text-[10px] font-bold text-slate-600 bg-slate-50 px-2 py-0.5 rounded">ABS-like Resin</span>
+</div>
+<button class="w-full flex items-center justify-center gap-2 bg-primary text-white py-4 rounded-xl font-bold text-[11px] tracking-widest hover:bg-blue-700 transition-colors shadow-lg shadow-blue-100 uppercase">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+                            VIEW DETAILS
+                        </button>
+</div>
+</div>
+<div class="asset-card group bg-white rounded-[2rem] border border-blue-50 overflow-hidden hover:shadow-2xl hover:shadow-blue-200/40 transition-all duration-300" data-category="collectables" data-search="wolverine v2 collectables figurines collectibles mini figures statues mini collects display figures">
+<div class="aspect-[4/3] overflow-hidden bg-slate-100">
+<img alt="Wolverine" class="asset-image w-full h-full object-cover transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxjGopHbOe2CNgVkP_9pkGQARgNZjmMei2uK5BD4wH-d0WFVNOZxvQifMG8d5isjiTWdtjHkH5xbTKfP2-zLsZhwElm2VRGmMweEX_izAybgx0PZXhcXnU8YXwJWU72mrXF18MlU5hYKNQUpemb8GCkw4tr0aInr6Xag80cJh6D8l607VHXps-vW6gNry4_z44l3cHMb5gpa1ayeQ4EFk1jFp5ftPCahn9AbWQETdAvV9Q7IVgD6PHwby3tzchgOB9tCYxVLUIgUY"/>
+</div>
+<div class="p-6">
+<span class="text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-1 block">Collectables & Figurines</span>
+<h3 class="text-xl font-bold text-slate-900 mb-2">Wolverine V2</h3>
+<div class="flex items-center gap-2 mb-6">
+<span class="text-[10px] font-bold text-slate-400 tracking-wider">FORMAT</span>
+<span class="text-[10px] font-bold text-slate-600 bg-slate-50 px-2 py-0.5 rounded">STL / OBJ</span>
+</div>
+<button class="w-full flex items-center justify-center gap-2 bg-primary text-white py-4 rounded-xl font-bold text-[11px] tracking-widest hover:bg-blue-700 transition-colors shadow-lg shadow-blue-100 uppercase">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+                            VIEW DETAILS
+                        </button>
+</div>
+</div>
+<div class="asset-card group bg-white rounded-[2rem] border border-blue-50 overflow-hidden hover:shadow-2xl hover:shadow-blue-200/40 transition-all duration-300" data-category="downloadables" data-search="flexi-dragon downloadables digital toys printable toys 3d toy files toy downloads virtual toys">
+<div class="aspect-[4/3] overflow-hidden bg-slate-100">
+<img alt="Articulating Dragon" class="asset-image w-full h-full object-cover transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLHoklFdWEI8utldb8ocOFFexmy8ZgiEXez2POesrYP9R4dQ6BZOTm2gJQQ1iqnEYO4-3g1KNJSWvSzsOOqoqw07tqgzNRoBTCU3OTCNglGY8v0YBVDFWGbo1ue-UgLfLguDd-uwE-K9vu8K4ySxGja9SJI8meVVthBjLo3Cy5MOHZEPUIfc0Q-yUrtwYsFhB6X1R-8AY5WGLLiVcEb8Ic7fEP_pJCRtFiCYtUHuGdW0kMWvF-5VoCXMYSUw4X9FQ9JtiC4HP0Mp8"/>
+</div>
+<div class="p-6">
+<span class="text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-1 block">Downloadables</span>
+<h3 class="text-xl font-bold text-slate-900 mb-2">Flexi-Dragon</h3>
+<div class="flex items-center gap-2 mb-6">
+<span class="text-[10px] font-bold text-slate-400 tracking-wider">MATERIAL</span>
+<span class="text-[10px] font-bold text-slate-600 bg-slate-50 px-2 py-0.5 rounded">TPU (Flexible)</span>
+</div>
+<button class="w-full flex items-center justify-center gap-2 bg-primary text-white py-4 rounded-xl font-bold text-[11px] tracking-widest hover:bg-blue-700 transition-colors shadow-lg shadow-blue-100 uppercase">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+                            VIEW DETAILS
+                        </button>
+</div>
+</div>
+<div class="asset-card group bg-white rounded-[2rem] border border-blue-50 overflow-hidden hover:shadow-2xl hover:shadow-blue-200/40 transition-all duration-300" data-category="custom" data-search="mech knight custom 3d designs custom 3d 3d customs bespoke 3d 3d creations custom models">
+<div class="aspect-[4/3] overflow-hidden bg-slate-100">
+<img alt="Mech Knight" class="asset-image w-full h-full object-cover transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsuHo0OFCqP_EDnvN0_HWy-srntSMLVngEA4HoNll2fZYGNPoa5vbeo-ZzvXKQz1YESakSNMqPqYuHfhDTE_Q8Qhuw-I3ujL_Si-TWyn96F2Rdoh7kk4bAcLPMsVlb3MBIvfKMu0c-ySnYZk1YSonB_0jAzFD4ncUptTaqfb6aixG3NKMJfD3uFI_QB_WlN5_WqIdZW12qXglb_Q5eFoKJqw1qQhH2f_BQN-QYF7U37KC7u2wke5xr3cgbk-WWyQWUU6s80OrzwAY"/>
+</div>
+<div class="p-6">
+<span class="text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-1 block">Custom 3D Designs</span>
+<h3 class="text-xl font-bold text-slate-900 mb-2">Mech Knight</h3>
+<div class="flex items-center gap-2 mb-6">
+<span class="text-[10px] font-bold text-slate-400 tracking-wider">MATERIAL</span>
+<span class="text-[10px] font-bold text-slate-600 bg-slate-50 px-2 py-0.5 rounded">PLA / ABS</span>
+</div>
+<button class="w-full flex items-center justify-center gap-2 bg-primary text-white py-4 rounded-xl font-bold text-[11px] tracking-widest hover:bg-blue-700 transition-colors shadow-lg shadow-blue-100 uppercase">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+                            VIEW DETAILS
+                        </button>
+</div>
+</div>
+<div class="asset-card group bg-white rounded-[2rem] border border-blue-50 overflow-hidden hover:shadow-2xl hover:shadow-blue-200/40 transition-all duration-300" data-category="custom" data-search="space suit custom 3d designs custom 3d 3d customs bespoke 3d 3d creations custom models nylon">
+<div class="aspect-[4/3] overflow-hidden bg-slate-100">
+<img alt="Fantasy Ruins" class="asset-image w-full h-full object-cover transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfYT28yQLBHwIW2eHOYlwTTXiu6vhqEEH3wouvr7MoEZNpOOV_TS-jDYVG6bJaZmJ7urMTkQIrlBUByIS7glpSKeSDP0l4zxHOWDNS95I-ec_dgPddyIqlIGOZ05nXxByj-TwJjZfq5mEjf-AsfL4UTlxHiSl3-Zt1aFRfhtWwcIGt-rNILBeQD0XPPoVdu9XMb0kHc2wSqYKorMsEHgUYNqFR_tR_0Pp_4d-4L8yaahgAfd1DBlRkB5Yc8c7mZcZA6k8CZfOLN9I"/>
+</div>
+<div class="p-6">
+<span class="text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-1 block">Custom 3D Designs</span>
+<h3 class="text-xl font-bold text-slate-900 mb-2">Fantasy Ruins</h3>
+<div class="flex items-center gap-2 mb-6">
+<span class="text-[10px] font-bold text-slate-400 tracking-wider">FORMAT</span>
+<span class="text-[10px] font-bold text-slate-600 bg-slate-50 px-2 py-0.5 rounded">STL / OBJ</span>
+</div>
+<button class="w-full flex items-center justify-center gap-2 bg-primary text-white py-4 rounded-xl font-bold text-[11px] tracking-widest hover:bg-blue-700 transition-colors shadow-lg shadow-blue-100 uppercase">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+                            VIEW DETAILS
+                        </button>
+</div>
+</div>
+<div class="asset-card group bg-white rounded-[2rem] border border-blue-50 overflow-hidden hover:shadow-2xl hover:shadow-blue-200/40 transition-all duration-300" data-category="downloadables" data-search="cargo pods downloadables digital toys printable toys 3d toy files toy downloads virtual toys">
+<div class="aspect-[4/3] overflow-hidden bg-slate-100">
+<img alt="Sci-Fi Container" class="asset-image w-full h-full object-cover transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmgxQa0tewITF1ViCYS_pLGIUwpjTCtXahUmzl2Z24hYzS7ItH3t29w1tU8f7A2U566fPR4NUkOJghjb6Boo5CG5o8I77-Vgrj0JCxwJbMh9WgDIpgNF4H9Th1yp-FPIiQnapTVhYDUPbRf8kq_n1ReHw6IFrvrNNTxIJ0o86aeki9YkOnurWm_jQTTSjcZVGmaClSV0WGfVTAQXNFhy5szZAuROtJ8XRe2vjWh1CIY6LM3mFQQWKO_Y_KVE-Kiz4G4HDyyNqfvA4"/>
+</div>
+<div class="p-6">
+<span class="text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-1 block">Downloadables</span>
+<h3 class="text-xl font-bold text-slate-900 mb-2">Cargo Pods</h3>
+<div class="flex items-center gap-2 mb-6">
+<span class="text-[10px] font-bold text-slate-400 tracking-wider">MATERIAL</span>
+<span class="text-[10px] font-bold text-slate-600 bg-slate-50 px-2 py-0.5 rounded">PETG</span>
+</div>
+<button class="w-full flex items-center justify-center gap-2 bg-primary text-white py-4 rounded-xl font-bold text-[11px] tracking-widest hover:bg-blue-700 transition-colors shadow-lg shadow-blue-100 uppercase">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+                            VIEW DETAILS
+                        </button>
+</div>
+</div>
+<div class="asset-card group bg-white rounded-[2rem] border border-blue-50 overflow-hidden hover:shadow-2xl hover:shadow-blue-200/40 transition-all duration-300" data-category="collectables" data-search="elite guard collectables figurines collectibles mini figures statues mini collects display figures">
+<div class="aspect-[4/3] overflow-hidden bg-slate-100">
+<img alt="Warrior Hero" class="asset-image w-full h-full object-cover transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAJgB4E-Fbv-KbK-APuUv5jjoXn65ZOt9RfLupyUr7FfapgoOvDMJx9rgG0OvJN1inUDySu9wJ89LpWZMSnLIHoVGxgn0DQ4m5HvKZTSILOo9v44WVKH2ZTB3R0DBKQEE_oldzg-X-6gWXSF-1yTw2FjHB6lasr_11Qq5z6uHYWmXqLzymp2jrDATubINaB6iDOPuiDbYKsx5cQgaGrjO2NFws8x2NbU0rPL2uqS4j4CXlyMlZanhEs5bYUZl1RvRWbuBKa8bQKPk"/>
+</div>
+<div class="p-6">
+<span class="text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-1 block">Collectables & Figurines</span>
+<h3 class="text-xl font-bold text-slate-900 mb-2">Elite Guard</h3>
+<div class="flex items-center gap-2 mb-6">
+<span class="text-[10px] font-bold text-slate-400 tracking-wider">MATERIAL</span>
+<span class="text-[10px] font-bold text-slate-600 bg-slate-50 px-2 py-0.5 rounded">Tough Resin</span>
+</div>
+<button class="w-full flex items-center justify-center gap-2 bg-primary text-white py-4 rounded-xl font-bold text-[11px] tracking-widest hover:bg-blue-700 transition-colors shadow-lg shadow-blue-100 uppercase">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+                            VIEW DETAILS
+                        </button>
+</div>
+</div>
+<!-- New Cards -->
+<div class="asset-card group bg-white rounded-[2rem] border border-blue-50 overflow-hidden hover:shadow-2xl hover:shadow-blue-200/40 transition-all duration-300" data-category="downloadables" data-search="mini drone downloadables digital toys printable toys 3d toy files toy downloads virtual toys pla">
+<div class="aspect-[4/3] overflow-hidden bg-slate-100">
+<img alt="Mini Drone" class="asset-image w-full h-full object-cover transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLHoklFdWEI8utldb8ocOFFexmy8ZgiEXez2POesrYP9R4dQ6BZOTm2gJQQ1iqnEYO4-3g1KNJSWvSzsOOqoqw07tqgzNRoBTCU3OTCNglGY8v0YBVDFWGbo1ue-UgLfLguDd-uwE-K9vu8K4ySxGja9SJI8meVVthBjLo3Cy5MOHZEPUIfc0Q-yUrtwYsFhB6X1R-8AY5WGLLiVcEb8Ic7fEP_pJCRtFiCYtUHuGdW0kMWvF-5VoCXMYSUw4X9FQ9JtiC4HP0Mp8"/>
+</div>
+<div class="p-6">
+<span class="text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-1 block">Downloadables</span>
+<h3 class="text-xl font-bold text-slate-900 mb-2">Mini Drone</h3>
+<div class="flex items-center gap-2 mb-6">
+<span class="text-[10px] font-bold text-slate-400 tracking-wider">MATERIAL</span>
+<span class="text-[10px] font-bold text-slate-600 bg-slate-50 px-2 py-0.5 rounded">PLA</span>
+</div>
+<button class="w-full flex items-center justify-center gap-2 bg-primary text-white py-4 rounded-xl font-bold text-[11px] tracking-widest hover:bg-blue-700 transition-colors shadow-lg shadow-blue-100 uppercase">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+                            VIEW DETAILS
+                        </button>
+</div>
+</div>
+<div class="asset-card group bg-white rounded-[2rem] border border-blue-50 overflow-hidden hover:shadow-2xl hover:shadow-blue-200/40 transition-all duration-300" data-category="custom" data-search="space suit custom 3d designs custom 3d 3d customs bespoke 3d 3d creations custom models">
+<div class="aspect-[4/3] overflow-hidden bg-slate-100">
+<img alt="Space Suit" class="asset-image w-full h-full object-cover transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsuHo0OFCqP_EDnvN0_HWy-srntSMLVngEA4HoNll2fZYGNPoa5vbeo-ZzvXKQz1YESakSNMqPqYuHfhDTE_Q8Qhuw-I3ujL_Si-TWyn96F2Rdoh7kk4bAcLPMsVlb3MBIvfKMu0c-ySnYZk1YSonB_0jAzFD4ncUptTaqfb6aixG3NKMJfD3uFI_QB_WlN5_WqIdZW12qXglb_Q5eFoKJqw1qQhH2f_BQN-QYF7U37KC7u2wke5xr3cgbk-WWyQWUU6s80OrzwAY"/>
+</div>
+<div class="p-6">
+<span class="text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-1 block">Custom 3D Designs</span>
+<h3 class="text-xl font-bold text-slate-900 mb-2">Space Suit</h3>
+<div class="flex items-center gap-2 mb-6">
+<span class="text-[10px] font-bold text-slate-400 tracking-wider">MATERIAL</span>
+<span class="text-[10px] font-bold text-slate-600 bg-slate-50 px-2 py-0.5 rounded">Nylon</span>
+</div>
+<button class="w-full flex items-center justify-center gap-2 bg-primary text-white py-4 rounded-xl font-bold text-[11px] tracking-widest hover:bg-blue-700 transition-colors shadow-lg shadow-blue-100 uppercase">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+                            VIEW DETAILS
+                        </button>
+</div>
+</div>
+<div class="asset-card group bg-white rounded-[2rem] border border-blue-50 overflow-hidden hover:shadow-2xl hover:shadow-blue-200/40 transition-all duration-300" data-category="collectables" data-search="retro robot collectables figurines collectibles mini figures statues mini collects display figures abs-like resin">
+<div class="aspect-[4/3] overflow-hidden bg-slate-100">
+<img alt="Retro Robot" class="asset-image w-full h-full object-cover transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAJgB4E-Fbv-KbK-APuUv5jjoXn65ZOt9RfLupyUr7FfapgoOvDMJx9rgG0OvJN1inUDySu9wJ89LpWZMSnLIHoVGxgn0DQ4m5HvKZTSILOo9v44WVKH2ZTB3R0DBKQEE_oldzg-X-6gWXSF-1yTw2FjHB6lasr_11Qq5z6uHYWmXqLzymp2jrDATubINaB6iDOPuiDbYKsx5cQgaGrjO2NFws8x2NbU0rPL2uqS4j4CXlyMlZanhEs5bYUZl1RvRWbuBKa8bQKPk"/>
+</div>
+<div class="p-6">
+<span class="text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-1 block">Collectables & Figurines</span>
+<h3 class="text-xl font-bold text-slate-900 mb-2">Retro Robot</h3>
+<div class="flex items-center gap-2 mb-6">
+<span class="text-[10px] font-bold text-slate-400 tracking-wider">MATERIAL</span>
+<span class="text-[10px] font-bold text-slate-600 bg-slate-50 px-2 py-0.5 rounded">ABS-like Resin</span>
+</div>
+<button class="w-full flex items-center justify-center gap-2 bg-primary text-white py-4 rounded-xl font-bold text-[11px] tracking-widest hover:bg-blue-700 transition-colors shadow-lg shadow-blue-100 uppercase">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+                            VIEW DETAILS
+                        </button>
+</div>
+</div>
+<div class="asset-card group bg-white rounded-[2rem] border border-blue-50 overflow-hidden hover:shadow-2xl hover:shadow-blue-200/40 transition-all duration-300" data-category="downloadables" data-search="flexi-dragon downloadables digital toys printable toys 3d toy files toy downloads virtual toys tpu flexible flexible resin">
+<div class="aspect-[4/3] overflow-hidden bg-slate-100">
+<img alt="Fairy House" class="asset-image w-full h-full object-cover transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfYT28yQLBHwIW2eHOYlwTTXiu6vhqEEH3wouvr7MoEZNpOOV_TS-jDYVG6bJaZmJ7urMTkQIrlBUByIS7glpSKeSDP0l4zxHOWDNS95I-ec_dgPddyIqlIGOZ05nXxByj-TwJjZfq5mEjf-AsfL4UTlxHiSl3-Zt1aFRfhtWwcIGt-rNILBeQD0XPPoVdu9XMb0kHc2wSqYKorMsEHgUYNqFR_tR_0Pp_4d-4L8yaahgAfd1DBlRkB5Yc8c7mZcZA6k8CZfOLN9I"/>
+</div>
+<div class="p-6">
+<span class="text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-1 block">Downloadables</span>
+<h3 class="text-xl font-bold text-slate-900 mb-2">Fairy House</h3>
+<div class="flex items-center gap-2 mb-6">
+<span class="text-[10px] font-bold text-slate-400 tracking-wider">FORMAT</span>
+<span class="text-[10px] font-bold text-slate-600 bg-slate-50 px-2 py-0.5 rounded">STL</span>
+</div>
+<button class="w-full flex items-center justify-center gap-2 bg-primary text-white py-4 rounded-xl font-bold text-[11px] tracking-widest hover:bg-blue-700 transition-colors shadow-lg shadow-blue-100 uppercase">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+                            VIEW DETAILS
+                        </button>
+</div>
+</div>
+<div class="asset-card group bg-white rounded-[2rem] border border-blue-50 overflow-hidden hover:shadow-2xl hover:shadow-blue-200/40 transition-all duration-300" data-category="custom" data-search="vintage car custom 3d designs custom 3d 3d customs bespoke 3d 3d creations custom models">
+<div class="aspect-[4/3] overflow-hidden bg-slate-100">
+<img alt="Vintage Car" class="asset-image w-full h-full object-cover transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmgxQa0tewITF1ViCYS_pLGIUwpjTCtXahUmzl2Z24hYzS7ItH3t29w1tU8f7A2U566fPR4NUkOJghjb6Boo5CG5o8I77-Vgrj0JCxwJbMh9WgDIpgNF4H9Th1yp-FPIiQnapTVhYDUPbRf8kq_n1ReHw6IFrvrNNTxIJ0o86aeki9YkOnurWm_jQTTSjcZVGmaClSV0WGfVTAQXNFhy5szZAuROtJ8XRe2vjWh1CIY6LM3mFQQWKO_Y_KVE-Kiz4G4HDyyNqfvA4"/>
+</div>
+<div class="p-6">
+<span class="text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-1 block">Custom 3D Designs</span>
+<h3 class="text-xl font-bold text-slate-900 mb-2">Vintage Car</h3>
+<div class="flex items-center gap-2 mb-6">
+<span class="text-[10px] font-bold text-slate-400 tracking-wider">FORMAT</span>
+<span class="text-[10px] font-bold text-slate-600 bg-slate-50 px-2 py-0.5 rounded">STL / OBJ</span>
+</div>
+<button class="w-full flex items-center justify-center gap-2 bg-primary text-white py-4 rounded-xl font-bold text-[11px] tracking-widest hover:bg-blue-700 transition-colors shadow-lg shadow-blue-100 uppercase">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+                            VIEW DETAILS
+                        </button>
+</div>
+</div>
+<div class="asset-card group bg-white rounded-[2rem] border border-blue-50 overflow-hidden hover:shadow-2xl hover:shadow-blue-200/40 transition-all duration-300" data-category="collectables" data-search="mech head collectables figurines collectibles mini figures statues mini collects display figures carbon fiber reinforced">
+<div class="aspect-[4/3] overflow-hidden bg-slate-100">
+<img alt="Mech Head" class="asset-image w-full h-full object-cover transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxjGopHbOe2CNgVkP_9pkGQARgNZjmMei2uK5BD4wH-d0WFVNOZxvQifMG8d5isjiTWdtjHkH5xbTKfP2-zLsZhwElm2VRGmMweEX_izAybgx0PZXhcXnU8YXwJWU72mrXF18MlU5hYKNQUpemb8GCkw4tr0aInr6Xag80cJh6D8l607VHXps-vW6gNry4_z44l3cHMb5gpa1ayeQ4EFk1jFp5ftPCahn9AbWQETdAvV9Q7IVgD6PHwby3tzchgOB9tCYxVLUIgUY"/>
+</div>
+<div class="p-6">
+<span class="text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-1 block">Collectables & Figurines</span>
+<h3 class="text-xl font-bold text-slate-900 mb-2">Mech Head</h3>
+<div class="flex items-center gap-2 mb-6">
+<span class="text-[10px] font-bold text-slate-400 tracking-wider">MATERIAL</span>
+<span class="text-[10px] font-bold text-slate-600 bg-slate-50 px-2 py-0.5 rounded">Carbon Fiber</span>
+</div>
+<button class="w-full flex items-center justify-center gap-2 bg-primary text-white py-4 rounded-xl font-bold text-[11px] tracking-widest hover:bg-blue-700 transition-colors shadow-lg shadow-blue-100 uppercase">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+                            VIEW DETAILS
+                        </button>
+</div>
+</div>
+<div class="asset-card group bg-white rounded-[2rem] border border-blue-50 overflow-hidden hover:shadow-2xl hover:shadow-blue-200/40 transition-all duration-300" data-category="custom" data-search="architectural model custom 3d designs custom 3d 3d customs bespoke 3d 3d creations custom models">
+<div class="aspect-[4/3] overflow-hidden bg-slate-100">
+<img alt="Architectural Model" class="asset-image w-full h-full object-cover transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfYT28yQLBHwIW2eHOYlwTTXiu6vhqEEH3wouvr7MoEZNpOOV_TS-jDYVG6bJaZmJ7urMTkQIrlBUByIS7glpSKeSDP0l4zxHOWDNS95I-ec_dgPddyIqlIGOZ05nXxByj-TwJjZfq5mEjf-AsfL4UTlxHiSl3-Zt1aFRfhtWwcIGt-rNILBeQD0XPPoVdu9XMb0kHc2wSqYKorMsEHgUYNqFR_tR_0Pp_4d-4L8yaahgAfd1DBlRkB5Yc8c7mZcZA6k8CZfOLN9I"/>
+</div>
+<div class="p-6">
+<span class="text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-1 block">Custom 3D Designs</span>
+<h3 class="text-xl font-bold text-slate-900 mb-2">Architectural Model</h3>
+<div class="flex items-center gap-2 mb-6">
+<span class="text-[10px] font-bold text-slate-400 tracking-wider">FORMAT</span>
+<span class="text-[10px] font-bold text-slate-600 bg-slate-50 px-2 py-0.5 rounded">STL / OBJ</span>
+</div>
+<button class="w-full flex items-center justify-center gap-2 bg-primary text-white py-4 rounded-xl font-bold text-[11px] tracking-widest hover:bg-blue-700 transition-colors shadow-lg shadow-blue-100 uppercase">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+                            VIEW DETAILS
+                        </button>
+</div>
+</div>
+<div class="asset-card group bg-white rounded-[2rem] border border-blue-50 overflow-hidden hover:shadow-2xl hover:shadow-blue-200/40 transition-all duration-300" data-category="downloadables" data-search="game token pack downloadables digital toys printable toys 3d toy files toy downloads virtual toys">
+<div class="aspect-[4/3] overflow-hidden bg-slate-100">
+<img alt="Game Token Pack" class="asset-image w-full h-full object-cover transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLHoklFdWEI8utldb8ocOFFexmy8ZgiEXez2POesrYP9R4dQ6BZOTm2gJQQ1iqnEYO4-3g1KNJSWvSzsOOqoqw07tqgzNRoBTCU3OTCNglGY8v0YBVDFWGbo1ue-UgLfLguDd-uwE-K9vu8K4ySxGja9SJI8meVVthBjLo3Cy5MOHZEPUIfc0Q-yUrtwYsFhB6X1R-8AY5WGLLiVcEb8Ic7fEP_pJCRtFiCYtUHuGdW0kMWvF-5VoCXMYSUw4X9FQ9JtiC4HP0Mp8"/>
+</div>
+<div class="p-6">
+<span class="text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-1 block">Downloadables</span>
+<h3 class="text-xl font-bold text-slate-900 mb-2">Game Token Pack</h3>
+<div class="flex items-center gap-2 mb-6">
+<span class="text-[10px] font-bold text-slate-400 tracking-wider">FORMAT</span>
+<span class="text-[10px] font-bold text-slate-600 bg-slate-50 px-2 py-0.5 rounded">STL</span>
+</div>
+<button class="w-full flex items-center justify-center gap-2 bg-primary text-white py-4 rounded-xl font-bold text-[11px] tracking-widest hover:bg-blue-700 transition-colors shadow-lg shadow-blue-100 uppercase">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+                            VIEW DETAILS
+                        </button>
+</div>
+</div>
+<!-- Page 2 Cards -->
+<div class="asset-card group bg-white rounded-[2rem] border border-blue-50 overflow-hidden hover:shadow-2xl hover:shadow-blue-200/40 transition-all duration-300" data-category="collectables" data-search="steampunk bust collectables figurines collectibles mini figures statues mini collects display figures clear resin">
+<div class="aspect-[4/3] overflow-hidden bg-slate-100">
+<img alt="Steampunk Bust" class="asset-image w-full h-full object-cover transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmgxQa0tewITF1ViCYS_pLGIUwpjTCtXahUmzl2Z24hYzS7ItH3t29w1tU8f7A2U566fPR4NUkOJghjb6Boo5CG5o8I77-Vgrj0JCxwJbMh9WgDIpgNF4H9Th1yp-FPIiQnapTVhYDUPbRf8kq_n1ReHw6IFrvrNNTxIJ0o86aeki9YkOnurWm_jQTTSjcZVGmaClSV0WGfVTAQXNFhy5szZAuROtJ8XRe2vjWh1CIY6LM3mFQQWKO_Y_KVE-Kiz4G4HDyyNqfvA4"/>
+</div>
+<div class="p-6">
+<span class="text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-1 block">Collectables & Figurines</span>
+<h3 class="text-xl font-bold text-slate-900 mb-2">Steampunk Bust</h3>
+<div class="flex items-center gap-2 mb-6">
+<span class="text-[10px] font-bold text-slate-400 tracking-wider">MATERIAL</span>
+<span class="text-[10px] font-bold text-slate-600 bg-slate-50 px-2 py-0.5 rounded">Clear Resin</span>
+</div>
+<button class="w-full flex items-center justify-center gap-2 bg-primary text-white py-4 rounded-xl font-bold text-[11px] tracking-widest hover:bg-blue-700 transition-colors shadow-lg shadow-blue-100 uppercase">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+                            VIEW DETAILS
+                        </button>
+</div>
+</div>
+<div class="asset-card group bg-white rounded-[2rem] border border-blue-50 overflow-hidden hover:shadow-2xl hover:shadow-blue-200/40 transition-all duration-300" data-category="custom" data-search="tech gadget custom 3d designs custom 3d 3d customs bespoke 3d 3d creations custom models petg abs">
+<div class="aspect-[4/3] overflow-hidden bg-slate-100">
+<img alt="Tech Gadget" class="asset-image w-full h-full object-cover transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsuHo0OFCqP_EDnvN0_HWy-srntSMLVngEA4HoNll2fZYGNPoa5vbeo-ZzvXKQz1YESakSNMqPqYuHfhDTE_Q8Qhuw-I3ujL_Si-TWyn96F2Rdoh7kk4bAcLPMsVlb3MBIvfKMu0c-ySnYZk1YSonB_0jAzFD4ncUptTaqfb6aixG3NKMJfD3uFI_QB_WlN5_WqIdZW12qXglb_Q5eFoKJqw1qQhH2f_BQN-QYF7U37KC7u2wke5xr3cgbk-WWyQWUU6s80OrzwAY"/>
+</div>
+<div class="p-6">
+<span class="text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-1 block">Custom 3D Designs</span>
+<h3 class="text-xl font-bold text-slate-900 mb-2">Tech Gadget</h3>
+<div class="flex items-center gap-2 mb-6">
+<span class="text-[10px] font-bold text-slate-400 tracking-wider">MATERIAL</span>
+<span class="text-[10px] font-bold text-slate-600 bg-slate-50 px-2 py-0.5 rounded">PETG / ABS</span>
+</div>
+<button class="w-full flex items-center justify-center gap-2 bg-primary text-white py-4 rounded-xl font-bold text-[11px] tracking-widest hover:bg-blue-700 transition-colors shadow-lg shadow-blue-100 uppercase">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+                            VIEW DETAILS
+                        </button>
+</div>
+</div>
+<div class="asset-card group bg-white rounded-[2rem] border border-blue-50 overflow-hidden hover:shadow-2xl hover:shadow-blue-200/40 transition-all duration-300" data-category="downloadables" data-search="terrain pack downloadables digital toys printable toys 3d toy files toy downloads virtual toys pla petg">
+<div class="aspect-[4/3] overflow-hidden bg-slate-100">
+<img alt="Terrain Pack" class="asset-image w-full h-full object-cover transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfYT28yQLBHwIW2eHOYlwTTXiu6vhqEEH3wouvr7MoEZNpOOV_TS-jDYVG6bJaZmJ7urMTkQIrlBUByIS7glpSKeSDP0l4zxHOWDNS95I-ec_dgPddyIqlIGOZ05nXxByj-TwJjZfq5mEjf-AsfL4UTlxHiSl3-Zt1aFRfhtWwcIGt-rNILBeQD0XPPoVdu9XMb0kHc2wSqYKorMsEHgUYNqFR_tR_0Pp_4d-4L8yaahgAfd1DBlRkB5Yc8c7mZcZA6k8CZfOLN9I"/>
+</div>
+<div class="p-6">
+<span class="text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-1 block">Downloadables</span>
+<h3 class="text-xl font-bold text-slate-900 mb-2">Terrain Pack</h3>
+<div class="flex items-center gap-2 mb-6">
+<span class="text-[10px] font-bold text-slate-400 tracking-wider">MATERIAL</span>
+<span class="text-[10px] font-bold text-slate-600 bg-slate-50 px-2 py-0.5 rounded">PLA / PETG</span>
+</div>
+<button class="w-full flex items-center justify-center gap-2 bg-primary text-white py-4 rounded-xl font-bold text-[11px] tracking-widest hover:bg-blue-700 transition-colors shadow-lg shadow-blue-100 uppercase">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+                            VIEW DETAILS
+                        </button>
+</div>
+</div>
+<div class="asset-card group bg-white rounded-[2rem] border border-blue-50 overflow-hidden hover:shadow-2xl hover:shadow-blue-200/40 transition-all duration-300" data-category="collectables" data-search="dragon bust collectables figurines collectibles mini figures statues mini collects display figures standard resin tough resin">
+<div class="aspect-[4/3] overflow-hidden bg-slate-100">
+<img alt="Knight Statue" class="asset-image w-full h-full object-cover transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxjGopHbOe2CNgVkP_9pkGQARgNZjmMei2uK5BD4wH-d0WFVNOZxvQifMG8d5isjiTWdtjHkH5xbTKfP2-zLsZhwElm2VRGmMweEX_izAybgx0PZXhcXnU8YXwJWU72mrXF18MlU5hYKNQUpemb8GCkw4tr0aInr6Xag80cJh6D8l607VHXps-vW6gNry4_z44l3cHMb5gpa1ayeQ4EFk1jFp5ftPCahn9AbWQETdAvV9Q7IVgD6PHwby3tzchgOB9tCYxVLUIgUY"/>
+</div>
+<div class="p-6">
+<span class="text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-1 block">Collectables & Figurines</span>
+<h3 class="text-xl font-bold text-slate-900 mb-2">Knight Statue</h3>
+<div class="flex items-center gap-2 mb-6">
+<span class="text-[10px] font-bold text-slate-400 tracking-wider">FORMAT</span>
+<span class="text-[10px] font-bold text-slate-600 bg-slate-50 px-2 py-0.5 rounded">STL / OBJ</span>
+</div>
+<button class="w-full flex items-center justify-center gap-2 bg-primary text-white py-4 rounded-xl font-bold text-[11px] tracking-widest hover:bg-blue-700 transition-colors shadow-lg shadow-blue-100 uppercase">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+                            VIEW DETAILS
+                        </button>
+</div>
+</div>
+<div class="asset-card group bg-white rounded-[2rem] border border-blue-50 overflow-hidden hover:shadow-2xl hover:shadow-blue-200/40 transition-all duration-300" data-category="custom" data-search="mech knight custom 3d designs custom 3d 3d customs bespoke 3d 3d creations custom models pla abs">
+<div class="aspect-[4/3] overflow-hidden bg-slate-100">
+<img alt="Modern Sculpture" class="asset-image w-full h-full object-cover transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLHoklFdWEI8utldb8ocOFFexmy8ZgiEXez2POesrYP9R4dQ6BZOTm2gJQQ1iqnEYO4-3g1KNJSWvSzsOOqoqw07tqgzNRoBTCU3OTCNglGY8v0YBVDFWGbo1ue-UgLfLguDd-uwE-K9vu8K4ySxGja9SJI8meVVthBjLo3Cy5MOHZEPUIfc0Q-yUrtwYsFhB6X1R-8AY5WGLLiVcEb8Ic7fEP_pJCRtFiCYtUHuGdW0kMWvF-5VoCXMYSUw4X9FQ9JtiC4HP0Mp8"/>
+</div>
+<div class="p-6">
+<span class="text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-1 block">Custom 3D Designs</span>
+<h3 class="text-xl font-bold text-slate-900 mb-2">Modern Sculpture</h3>
+<div class="flex items-center gap-2 mb-6">
+<span class="text-[10px] font-bold text-slate-400 tracking-wider">FORMAT</span>
+<span class="text-[10px] font-bold text-slate-600 bg-slate-50 px-2 py-0.5 rounded">STL / OBJ</span>
+</div>
+<button class="w-full flex items-center justify-center gap-2 bg-primary text-white py-4 rounded-xl font-bold text-[11px] tracking-widest hover:bg-blue-700 transition-colors shadow-lg shadow-blue-100 uppercase">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+                            VIEW DETAILS
+                        </button>
+</div>
+</div>
+<div class="asset-card group bg-white rounded-[2rem] border border-blue-50 overflow-hidden hover:shadow-2xl hover:shadow-blue-200/40 transition-all duration-300" data-category="downloadables" data-search="cargo pods downloadables digital toys printable toys 3d toy files toy downloads virtual toys petg">
+<div class="aspect-[4/3] overflow-hidden bg-slate-100">
+<img alt="Decorative Gears" class="asset-image w-full h-full object-cover transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAJgB4E-Fbv-KbK-APuUv5jjoXn65ZOt9RfLupyUr7FfapgoOvDMJx9rgG0OvJN1inUDySu9wJ89LpWZMSnLIHoVGxgn0DQ4m5HvKZTSILOo9v44WVKH2ZTB3R0DBKQEE_oldzg-X-6gWXSF-1yTw2FjHB6lasr_11Qq5z6uHYWmXqLzymp2jrDATubINaB6iDOPuiDbYKsx5cQgaGrjO2NFws8x2NbU0rPL2uqS4j4CXlyMlZanhEs5bYUZl1RvRWbuBKa8bQKPk"/>
+</div>
+<div class="p-6">
+<span class="text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-1 block">Downloadables</span>
+<h3 class="text-xl font-bold text-slate-900 mb-2">Decorative Gears</h3>
+<div class="flex items-center gap-2 mb-6">
+<span class="text-[10px] font-bold text-slate-400 tracking-wider">FORMAT</span>
+<span class="text-[10px] font-bold text-slate-600 bg-slate-50 px-2 py-0.5 rounded">STL</span>
+</div>
+<button class="w-full flex items-center justify-center gap-2 bg-primary text-white py-4 rounded-xl font-bold text-[11px] tracking-widest hover:bg-blue-700 transition-colors shadow-lg shadow-blue-100 uppercase">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+                            VIEW DETAILS
+                        </button>
+</div>
+</div>
+<div class="asset-card group bg-white rounded-[2rem] border border-blue-50 overflow-hidden hover:shadow-2xl hover:shadow-blue-200/40 transition-all duration-300" data-category="custom" data-search="industrial parts custom 3d designs custom 3d 3d customs bespoke 3d 3d creations custom models">
+<div class="aspect-[4/3] overflow-hidden bg-slate-100">
+<img alt="Industrial Parts" class="asset-image w-full h-full object-cover transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmgxQa0tewITF1ViCYS_pLGIUwpjTCtXahUmzl2Z24hYzS7ItH3t29w1tU8f7A2U566fPR4NUkOJghjb6Boo5CG5o8I77-Vgrj0JCxwJbMh9WgDIpgNF4H9Th1yp-FPIiQnapTVhYDUPbRf8kq_n1ReHw6IFrvrNNTxIJ0o86aeki9YkOnurWm_jQTTSjcZVGmaClSV0WGfVTAQXNFhy5szZAuROtJ8XRe2vjWh1CIY6LM3mFQQWKO_Y_KVE-Kiz4G4HDyyNqfvA4"/>
+</div>
+<div class="p-6">
+<span class="text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-1 block">Custom 3D Designs</span>
+<h3 class="text-xl font-bold text-slate-900 mb-2">Industrial Parts</h3>
+<div class="flex items-center gap-2 mb-6">
+<span class="text-[10px] font-bold text-slate-400 tracking-wider">FORMAT</span>
+<span class="text-[10px] font-bold text-slate-600 bg-slate-50 px-2 py-0.5 rounded">STL / OBJ</span>
+</div>
+<button class="w-full flex items-center justify-center gap-2 bg-primary text-white py-4 rounded-xl font-bold text-[11px] tracking-widest hover:bg-blue-700 transition-colors shadow-lg shadow-blue-100 uppercase">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+                            VIEW DETAILS
+                        </button>
+</div>
+</div>
+<div class="asset-card group bg-white rounded-[2rem] border border-blue-50 overflow-hidden hover:shadow-2xl hover:shadow-blue-200/40 transition-all duration-300" data-category="collectables" data-search="cyber hunter collectables figurines collectibles mini figures statues mini collects display figures abs-like resin clear resin">
+<div class="aspect-[4/3] overflow-hidden bg-slate-100">
+<img alt="Fantasy Creature" class="asset-image w-full h-full object-cover transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsuHo0OFCqP_EDnvN0_HWy-srntSMLVngEA4HoNll2fZYGNPoa5vbeo-ZzvXKQz1YESakSNMqPqYuHfhDTE_Q8Qhuw-I3ujL_Si-TWyn96F2Rdoh7kk4bAcLPMsVlb3MBIvfKMu0c-ySnYZk1YSonB_0jAzFD4ncUptTaqfb6aixG3NKMJfD3uFI_QB_WlN5_WqIdZW12qXglb_Q5eFoKJqw1qQhH2f_BQN-QYF7U37KC7u2wke5xr3cgbk-WWyQWUU6s80OrzwAY"/>
+</div>
+<div class="p-6">
+<span class="text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-1 block">Collectables & Figurines</span>
+<h3 class="text-xl font-bold text-slate-900 mb-2">Fantasy Creature</h3>
+<div class="flex items-center gap-2 mb-6">
+<span class="text-[10px] font-bold text-slate-400 tracking-wider">FORMAT</span>
+<span class="text-[10px] font-bold text-slate-600 bg-slate-50 px-2 py-0.5 rounded">STL / OBJ</span>
+</div>
+<button class="w-full flex items-center justify-center gap-2 bg-primary text-white py-4 rounded-xl font-bold text-[11px] tracking-widest hover:bg-blue-700 transition-colors shadow-lg shadow-blue-100 uppercase">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+                            VIEW DETAILS
+                        </button>
+</div>
+</div>
+</div>
+<div class="mt-16 flex justify-center items-center gap-2" id="pagination">
+<button class="pagination-btn w-10 h-10 flex items-center justify-center rounded-lg border border-slate-200 text-slate-400 hover:border-primary hover:text-primary transition-all" data-page="prev">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="pagination-btn w-10 h-10 flex items-center justify-center rounded-lg bg-primary text-white font-bold" data-page="1">1</button>
+<button class="pagination-btn w-10 h-10 flex items-center justify-center rounded-lg border border-slate-200 text-slate-600 hover:border-primary hover:text-primary transition-all" data-page="2">2</button>
+<button class="pagination-btn w-10 h-10 flex items-center justify-center rounded-lg border border-slate-200 text-slate-400 hover:border-primary hover:text-primary transition-all" data-page="next">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</main>
+<footer class="bg-white border-t border-blue-50 py-8 mt-auto">
+<div class="max-w-[1200px] mx-auto px-4 md:px-10 flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="flex items-center gap-2">
+<div class="size-5 text-primary">
+<svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M44 4H30.6666V17.3334H17.3334V30.6666H4V44H44V4Z" fill="currentColor"></path>
+</svg>
+</div>
+<h2 class="text-lg font-bold text-primary">Smilecrafts3d</h2>
+</div>
+<div class="flex items-center gap-6">
+<a class="text-slate-400 hover:text-primary transition-colors flex items-center gap-1.5" href="#">
+<svg class="size-5" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path></svg>
+</a>
+<a class="text-slate-400 hover:text-primary transition-colors flex items-center gap-1.5" href="#">
+<svg class="size-5" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1 .05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.04-.1z"></path></svg>
+</a>
+<a class="text-slate-400 hover:text-primary transition-colors flex items-center gap-1.5" href="#">
+<svg class="size-4" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+</a>
+</div>
+<p class="text-xs text-slate-400">© 2024 Smilecrafts3d</p>
+</div>
+</footer>
 
-      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-        <!-- Simple placeholders to show page structure -->
-        <div class="glass-effect p-6 rounded-2xl">Placeholder card</div>
-        <div class="glass-effect p-6 rounded-2xl">Placeholder card</div>
-        <div class="glass-effect p-6 rounded-2xl">Placeholder card</div>
-      </section>
-    </main>
+<script>
+// Global state
+let currentPage = 1;
+let currentCategory = 'all';
+let currentSearchTerm = '';
+const itemsPerPage = 12;
 
-    <footer class="w-full max-w-[1440px] mx-auto border-t border-slate-200 dark:border-slate-800 mt-12 py-16 px-8 flex flex-col gap-12">
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
-        <div class="col-span-1 md:col-span-1">
-          <h4 class="font-black">Smilecrafts3d</h4>
-        </div>
-        <div class="col-span-3 text-sm text-slate-500">© Smilecrafts3d</div>
-      </div>
-    </footer>
-  </body>
-</html>
+// Get elements
+const filterButtons = document.querySelectorAll('.filter-btn');
+const allAssetCards = document.querySelectorAll('.asset-card');
+const paginationButtons = document.querySelectorAll('.pagination-btn');
+const searchInput = document.getElementById('searchInput');
+
+// Filter and pagination functions
+function getFilteredCards() {
+    let cards = Array.from(allAssetCards);
+    
+    // Filter by category
+    if (currentCategory !== 'all') {
+        cards = cards.filter(card => card.getAttribute('data-category') === currentCategory);
+    }
+    
+    // Filter by search term
+    if (currentSearchTerm.trim() !== '') {
+        const searchLower = currentSearchTerm.toLowerCase().trim();
+        cards = cards.filter(card => {
+            const searchData = card.getAttribute('data-search') || '';
+            return searchData.toLowerCase().includes(searchLower);
+        });
+    }
+    
+    return cards;
+}
+
+function showPage(page) {
+    const filteredCards = getFilteredCards();
+    const totalPages = Math.ceil(filteredCards.length / itemsPerPage);
+    
+    // Validate page number
+    if (page < 1) page = 1;
+    if (page > totalPages) page = totalPages;
+    currentPage = page;
+    
+    // Hide all cards first
+    allAssetCards.forEach(card => card.style.display = 'none');
+    
+    // Calculate which cards to show
+    const startIndex = (currentPage - 1) * itemsPerPage;
+    const endIndex = startIndex + itemsPerPage;
+    const cardsToShow = filteredCards.slice(startIndex, endIndex);
+    
+    // Show the cards for current page
+    cardsToShow.forEach(card => card.style.display = 'block');
+    
+    // Update pagination buttons
+    updatePaginationButtons(totalPages);
+}
+
+function updatePaginationButtons(totalPages) {
+    paginationButtons.forEach(btn => {
+        const page = btn.getAttribute('data-page');
+        
+        if (page === 'prev' || page === 'next') {
+            // Keep prev/next buttons as they are
+            return;
+        }
+        
+        // Update active state
+        if (parseInt(page) === currentPage) {
+            btn.classList.add('bg-primary', 'text-white', 'font-bold');
+            btn.classList.remove('border', 'border-slate-200', 'text-slate-600');
+        } else {
+            btn.classList.remove('bg-primary', 'text-white', 'font-bold');
+            btn.classList.add('border', 'border-slate-200', 'text-slate-600');
+        }
+        
+        // Hide/show page buttons based on total pages
+        if (parseInt(page) > totalPages) {
+            btn.style.display = 'none';
+        } else {
+            btn.style.display = 'flex';
+        }
+    });
+}
+
+// Filter functionality
+filterButtons.forEach(button => {
+    button.addEventListener('click', () => {
+        // Remove active class from all buttons
+        filterButtons.forEach(btn => {
+            btn.classList.remove('active', 'bg-primary', 'text-white', 'shadow-lg', 'shadow-blue-200');
+            btn.classList.add('text-slate-500');
+        });
+        
+        // Add active class to clicked button
+        button.classList.add('active', 'bg-primary', 'text-white', 'shadow-lg', 'shadow-blue-200');
+        button.classList.remove('text-slate-500');
+        
+        currentCategory = button.getAttribute('data-category');
+        currentPage = 1; // Reset to page 1 when filtering
+        showPage(currentPage);
+    });
+});
+
+// Pagination functionality
+paginationButtons.forEach(button => {
+    button.addEventListener('click', () => {
+        const page = button.getAttribute('data-page');
+        
+        if (page === 'prev') {
+            showPage(currentPage - 1);
+        } else if (page === 'next') {
+            showPage(currentPage + 1);
+        } else {
+            showPage(parseInt(page));
+        }
+    });
+});
+
+// Search functionality with debouncing
+let searchTimeout;
+searchInput.addEventListener('input', (e) => {
+    clearTimeout(searchTimeout);
+    searchTimeout = setTimeout(() => {
+        currentSearchTerm = e.target.value;
+        currentPage = 1; // Reset to page 1 when searching
+        showPage(currentPage);
+    }, 300); // 300ms debounce delay
+});
+
+// Initialize - show first page
+showPage(1);
+</script>
+
+</body></html>
